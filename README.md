@@ -123,4 +123,4 @@ This is a community template. It isn't made or endorsed by Anthropic (the makers
 
 Made by Clint · CodeCommerce
 
-Skool: `YOUR_SKOOL_LINK` · YouTube: `YOUR_YOUTUBE_LINK`
+Skool: https://www.skool.com/codecommerce-builders-7248 · YouTube: https://www.youtube.com/@codecommerce
