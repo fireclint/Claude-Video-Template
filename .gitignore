@@ -1,0 +1,50 @@
+# Your footage, renders and everything made from them stay on your machine.
+
+# Dependencies and build output
+node_modules
+dist
+build
+.DS_Store
+*.log
+
+# Secrets. Copy .env.example to .env for local values; .env is never committed.
+.env
+.env.*
+!.env.example
+
+# Your raw exports and screen recordings (the folder itself is kept)
+/inbox/*
+!/inbox/.gitkeep
+
+# Rendered videos, thumbnails and graphics
+/out
+
+# Footage, cutouts and sound effects. `npm run starter` rebuilds the starter's.
+/public/*
+!/public/.gitkeep
+
+# Video and audio, anywhere
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.m4v
+*.webm
+*.mkv
+*.avi
+*.m4a
+*.wav
+*.WAV
+*.mp3
+*.aac
+*.aif
+*.aiff
+*.flac
+*.ogg
+
+# Whisper's raw transcripts (the cleaned captions.json next to them is kept)
+*.raw.json
+
+# Whisper's install and model, temp audio, frames and caches
+.cache
+whisper.cpp

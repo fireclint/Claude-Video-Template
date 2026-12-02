@@ -1,0 +1,126 @@
+# Claude Video Template
+
+Turn a selfie video and a script into a finished vertical video, with animated graphics, captions, sound effects and a thumbnail. Use it for TikToks, Reels and YouTube Shorts, or for ads.
+
+You film yourself reading your script and cut out the mistakes in any editor. [Claude Code](https://claude.com/claude-code) does the rest. It transcribes your words, pitches you a plan, then builds everything on top as code with [Remotion](https://www.remotion.dev), each graphic timed to the exact word you say it on. If you re-cut the video later, everything re-syncs itself.
+
+## What's inside
+
+- **Word-level transcription** with Whisper, run on your own computer. No uploads, no accounts.
+- **Three layouts** a video switches between: you full-screen, a split screen with a graphic panel above you, and full-screen inserts such as screen recordings.
+- **A kit of animated pieces:** huge hook words, number counters, fact cards, source lines, an end card with your call to action, screen-recording inserts, captions that highlight the word you're saying, scribble wipes that hide your cuts, and hand-drawn circles that sit *behind* you.
+- **A starter video** that shows every piece, using a generated silhouette instead of real footage.
+- **`CLAUDE.md`**, the step-by-step instructions Claude Code follows, from your script to the finished render, including the checks it runs before it calls a video done.
+
+## What you need
+
+- **A Mac.** Cutting you out of the background and finding your face use Apple's Vision framework, and the starter's demo voice uses macOS's `say`.
+- **Node.js** 20.19 or later: [nodejs.org](https://nodejs.org)
+- **ffmpeg:** `brew install ffmpeg` (if you don't have Homebrew, get it at [brew.sh](https://brew.sh))
+- **Xcode Command Line Tools:** `xcode-select --install`
+- **[Claude Code](https://claude.com/claude-code)**
+- About **2 GB of free disk** for Whisper's speech model, which downloads the first time you transcribe a video.
+
+## Install
+
+1. Download `claude-video-template.zip` and unzip it, or clone this repo.
+2. Open Terminal in that folder. For example, if it's in Downloads:
+
+   ```bash
+   cd ~/Downloads/claude-video-template
+   ```
+
+3. Install and try the starter:
+
+   ```bash
+   npm install
+   npm run starter   # builds the starter's demo footage and its five sound effects
+   npm run dev       # opens Remotion Studio in your browser
+   ```
+
+In Studio, open the `starter` folder and play `Starter-Final`. That's the 10-second demo every new video is built from.
+
+## One-time setup: your colors and fonts
+
+The template ships with placeholder colors, fonts and name, all in `src/shared/theme.ts`. In the same folder, start Claude Code by typing `claude`, then paste this:
+
+```text
+Set up this template with my look. Ask me these one at a time, and wait for each answer:
+
+1. The name to show on the end card (mine, my brand's or my channel's).
+2. My colors, as hex codes (or describe them and suggest hex codes):
+   - background, for panels and cards
+   - text on that background
+   - accent: the word being spoken and anything emphasized. White text sits on it, so it must be dark enough for that.
+   - a lighter accent, for small labels on the background
+   - a highlight color I'll use rarely, for wins
+3. My fonts, both from Google Fonts: one for headlines and captions, and a monospace one for numbers
+   and labels. If I'm not sure, suggest three pairs.
+
+Then update src/shared/theme.ts: replace every PLACEHOLDER, swap the two font imports for mine with
+weights each font actually has, and remove the PLACEHOLDER markers. Warn me if any text won't be
+readable on its background. Run npm run lint, render the starter with ./render.sh starter final, and
+show me the thumbnail so I can see the new look.
+```
+
+## Make your first video
+
+1. **Write your script,** or ask Claude Code to help you write one. Short and spoken: one idea, a strong first line, a clear ask at the end.
+2. **Film it** on your phone, vertical (9:16) at 30 fps, at eye level, with your face in the upper half of the frame.
+3. **Cut out mistakes and long pauses** in any editor (CapCut, DaVinci Resolve, iMovie…) and export one file **at 30 fps** into this folder's `inbox/`, for example `inbox/my-first-video.mp4`. If you have a screen recording for it, put it beside it as `inbox/my-first-video-screen.mov`.
+4. **Open Claude Code** in this folder (`claude`) and paste this, filled in:
+
+```text
+New video: <short name, e.g. my-first-video>
+Footage: inbox/<file>
+Screen recording: inbox/<file> (or: none)
+Is it an ad? <no / yes: the product, the offer, who it's for, and where it will run>
+End card call to action: <one line, e.g. "Follow for more" or "Book a free call">
+My script:
+<paste the script you read>
+
+Follow CLAUDE.md. Load the footage with ./sync.sh, check the transcript against my script, look at
+the footage, and pitch me the concept before you build anything. Once I approve it, build it from
+src/starter, hide every cut between takes, run the checks, render it, and tell me what to watch and
+listen for.
+```
+
+Re-cut a video later? Export it again to `inbox/` and tell Claude Code: `I re-cut <name>: inbox/<file>. Re-sync it and fix anything that moved.`
+
+## Render
+
+```bash
+./render.sh <video>              # the finished video, a version without captions, the thumbnail, and every graphic on its own
+./render.sh <video> final        # just the finished video, the version without captions, and the thumbnail
+./render.sh <video> <GraphicId>  # one graphic, by its id in Studio
+```
+
+Try it now with `./render.sh starter final`. Everything lands in `out/<video>/`:
+
+- `<Name>-FINAL.mp4` and `<Name>-thumbnail.png`: ready to post.
+- `<Name>-FINAL-nocaptions.mp4`: for platforms that add their own captions.
+- `overlays-alpha/`: each graphic as ProRes 4444 with transparency, to stack on your footage in an editor.
+- `overlays-greenscreen/`: the same graphics on green, for editors that can't read transparency.
+- `inserts/`: full-screen cutaways.
+
+The first render downloads Remotion's headless browser, so it takes a little longer.
+
+## What stays on your machine
+
+`.gitignore` keeps your footage, audio, renders and any `.env` file out of git, so you can put your copy on GitHub without publishing your videos. This template needs no API keys. If you add something that does, copy `.env.example` to `.env` and keep the key there.
+
+## Licenses
+
+The code in this template is MIT licensed: see [LICENSE](LICENSE).
+
+**Remotion has its own license.** It's free for individuals and for companies of up to 3 people. Bigger companies need a company license from Remotion. Read [remotion.dev/license](https://www.remotion.dev/license) before you use this for a business.
+
+Whisper and its model download the first time you transcribe a video, under their own licenses. Fonts come from Google Fonts. The starter's sound effects are synthesized on your machine by `npm run starter`. If you add your own sounds or music, check each one's license before you publish, especially in an ad.
+
+This is a community template. It isn't made or endorsed by Anthropic (the makers of Claude) or by Remotion.
+
+---
+
+Made by Clint · CodeCommerce
+
+Skool: `YOUR_SKOOL_LINK` · YouTube: `YOUR_YOUTUBE_LINK`
