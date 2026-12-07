@@ -10,7 +10,7 @@ You film yourself reading your script and cut out the mistakes in any editor. [C
 - **Three layouts** a video switches between: you full-screen, a split screen with a graphic panel above you, and full-screen inserts such as screen recordings.
 - **A kit of animated pieces:** huge hook words, number counters, fact cards, source lines, an end card with your call to action, screen-recording inserts, captions that highlight the word you're saying, scribble wipes that hide your cuts, and hand-drawn circles that sit *behind* you.
 - **A starter video** that shows every piece, using a generated silhouette instead of real footage.
-- **`CLAUDE.md`**, the step-by-step instructions Claude Code follows, from your script to the finished render, including the checks it runs before it calls a video done.
+- **`AGENTS.md`**, the step-by-step instructions your AI agent follows, from your script to the finished render, including the checks it runs before it calls a video done. `CLAUDE.md` points Claude Code to the same file.
 
 ## What you need
 
@@ -18,7 +18,7 @@ You film yourself reading your script and cut out the mistakes in any editor. [C
 - **Node.js** 20.19 or later: [nodejs.org](https://nodejs.org)
 - **ffmpeg:** `brew install ffmpeg` (if you don't have Homebrew, get it at [brew.sh](https://brew.sh))
 - **Xcode Command Line Tools:** `xcode-select --install`
-- **[Claude Code](https://claude.com/claude-code)**
+- **[Claude Code](https://claude.com/claude-code)**, or another AI coding agent: see [Using another AI agent](#using-another-ai-agent)
 - About **2 GB of free disk** for Whisper's speech model, which downloads the first time you transcribe a video.
 
 ## Install
@@ -79,13 +79,22 @@ End card call to action: <one line, e.g. "Follow for more" or "Book a free call"
 My script:
 <paste the script you read>
 
-Follow CLAUDE.md. Load the footage with ./sync.sh, check the transcript against my script, look at
+Follow AGENTS.md. Load the footage with ./sync.sh, check the transcript against my script, look at
 the footage, and pitch me the concept before you build anything. Once I approve it, build it from
 src/starter, hide every cut between takes, run the checks, render it, and tell me what to watch and
 listen for.
 ```
 
 Re-cut a video later? Export it again to `inbox/` and tell Claude Code: `I re-cut <name>: inbox/<file>. Re-sync it and fix anything that moved.`
+
+## Using another AI agent
+
+The template was built around Claude Code, but its instructions are in `AGENTS.md`, a plain-text file that most AI coding agents read on their own. To use a different one, open it in this folder and paste the same prompts:
+
+- **OpenAI Codex** (you can sign in with a ChatGPT plan): type `codex` in this folder instead of `claude`.
+- **Cursor, GitHub Copilot and other agents that read `AGENTS.md`:** open this folder and paste the prompts into the agent's chat.
+
+The agent has to run commands on your computer, so the ChatGPT website or app can't do this on its own. Use a coding agent that works in this folder.
 
 ## Render
 

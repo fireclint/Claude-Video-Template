@@ -1,7 +1,7 @@
 // Screenshots a web page (a news report, say) for on-screen receipts, with ads, trackers and consent
 // pop-ups blocked so the capture doesn't stall, at 2x so the text stays crisp when zoomed.
 //   node scripts/capture-page.mjs <url> <out.png> [height in CSS px, default 4000]
-// Crop what you show to the text: leave out site logos and article photos (CLAUDE.md: no real logos).
+// Crop what you show to the text: leave out site logos and article photos (AGENTS.md: no real logos).
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
