@@ -3,7 +3,19 @@ import { Composition, Folder } from "remotion";
 import { GraphicFolders } from "../shared/register";
 import { FPS, HEIGHT, WIDTH } from "../shared/theme";
 import { Ad15, ad15Schema, calcAd15 } from "./Ad15";
+import { Audiogram, audiogramSchema, calcAudiogram } from "./layouts/Audiogram";
 import { BRoll, bRollSchema, calcBRoll } from "./layouts/BRoll";
+import { Captions, calcCaptions, captionsSchema } from "./layouts/Captions";
+import { ChatStory, calcChatStory, chatStorySchema } from "./layouts/ChatStory";
+import { DayInLife, calcDayInLife, dayInLifeSchema } from "./layouts/DayInLife";
+import { FacelessStory, calcFacelessStory, facelessStorySchema } from "./layouts/FacelessStory";
+import { FreezeFrame, calcFreezeFrame, freezeFrameSchema } from "./layouts/FreezeFrame";
+import { HowTo, calcHowTo, howToSchema } from "./layouts/HowTo";
+import { PhotoDump, calcPhotoDump, photoDumpSchema } from "./layouts/PhotoDump";
+import { Quiz, calcQuiz, quizSchema } from "./layouts/Quiz";
+import { TierList, calcTierList, tierListSchema } from "./layouts/TierList";
+import { TopCaption, calcTopCaption, topCaptionSchema } from "./layouts/TopCaption";
+import { Workout, calcWorkout, workoutSchema } from "./layouts/Workout";
 import { BeforeAfter, beforeAfterSchema, calcBeforeAfter } from "./layouts/BeforeAfter";
 import { DemoSplit, calcDemoSplit, demoSplitSchema } from "./layouts/DemoSplit";
 import { Duet, calcDuet, duetSchema } from "./layouts/Duet";
@@ -16,6 +28,19 @@ import { TwoUp, calcTwoUp, twoUpSchema } from "./layouts/TwoUp";
 import { TemplatePreview, templatePreviewSchema } from "./Preview";
 import {
   AD15_DEFAULTS,
+  AUDIOGRAM_DEFAULTS,
+  CAPTIONS_DEFAULTS,
+  CAPTION_IDS,
+  CHAT_STORY_DEFAULTS,
+  DAY_IN_LIFE_DEFAULTS,
+  FACELESS_STORY_DEFAULTS,
+  FREEZE_FRAME_DEFAULTS,
+  HOW_TO_DEFAULTS,
+  PHOTO_DUMP_DEFAULTS,
+  QUIZ_DEFAULTS,
+  TIER_LIST_DEFAULTS,
+  TOP_CAPTION_DEFAULTS,
+  WORKOUT_DEFAULTS,
   BEFORE_AFTER_DEFAULTS,
   B_ROLL_DEFAULTS,
   DEMO_FULL_DEFAULTS,
@@ -171,6 +196,144 @@ export const TemplateCompositions: React.FC = () => (
         width={WIDTH}
         height={HEIGHT}
       />
+      <Composition
+        id="Template-FacelessStory"
+        component={FacelessStory}
+        schema={facelessStorySchema}
+        defaultProps={FACELESS_STORY_DEFAULTS}
+        calculateMetadata={calcFacelessStory}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-ChatStory"
+        component={ChatStory}
+        schema={chatStorySchema}
+        defaultProps={CHAT_STORY_DEFAULTS}
+        calculateMetadata={calcChatStory}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-Audiogram"
+        component={Audiogram}
+        schema={audiogramSchema}
+        defaultProps={AUDIOGRAM_DEFAULTS}
+        calculateMetadata={calcAudiogram}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-TopCaption"
+        component={TopCaption}
+        schema={topCaptionSchema}
+        defaultProps={TOP_CAPTION_DEFAULTS}
+        calculateMetadata={calcTopCaption}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-PhotoDump"
+        component={PhotoDump}
+        schema={photoDumpSchema}
+        defaultProps={PHOTO_DUMP_DEFAULTS}
+        calculateMetadata={calcPhotoDump}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-DayInLife"
+        component={DayInLife}
+        schema={dayInLifeSchema}
+        defaultProps={DAY_IN_LIFE_DEFAULTS}
+        calculateMetadata={calcDayInLife}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-HowTo"
+        component={HowTo}
+        schema={howToSchema}
+        defaultProps={HOW_TO_DEFAULTS}
+        calculateMetadata={calcHowTo}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-Workout"
+        component={Workout}
+        schema={workoutSchema}
+        defaultProps={WORKOUT_DEFAULTS}
+        calculateMetadata={calcWorkout}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-TierList"
+        component={TierList}
+        schema={tierListSchema}
+        defaultProps={TIER_LIST_DEFAULTS}
+        calculateMetadata={calcTierList}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-Quiz"
+        component={Quiz}
+        schema={quizSchema}
+        defaultProps={QUIZ_DEFAULTS}
+        calculateMetadata={calcQuiz}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-FreezeFrame"
+        component={FreezeFrame}
+        schema={freezeFrameSchema}
+        defaultProps={FREEZE_FRAME_DEFAULTS}
+        calculateMetadata={calcFreezeFrame}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+    </Folder>
+    {/* Caption looks: the same clip with each style. Any layout with captions takes a `look`. */}
+    <Folder name="templates-Captions">
+      {CAPTION_IDS.map((id) => (
+        <Composition
+          key={id}
+          id={id}
+          component={Captions}
+          schema={captionsSchema}
+          defaultProps={CAPTIONS_DEFAULTS[id]}
+          calculateMetadata={calcCaptions}
+          durationInFrames={10 * FPS}
+          fps={FPS}
+          width={WIDTH}
+          height={HEIGHT}
+        />
+      ))}
     </Folder>
     <GraphicFolders video="templates" gfx={TEMPLATES} />
     <Folder name="templates-Previews">

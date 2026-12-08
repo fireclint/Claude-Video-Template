@@ -221,6 +221,237 @@
       "captions"
     ]
   },
+  "Template-FacelessStory": {
+    "name": "Faceless story",
+    "kind": "layout",
+    "poster": 1.2,
+    "about": "Story time without showing your face: your voiceover over a looping background clip, big captions, and the story's title on a post card at frame 0.",
+    "props": [
+      "voiceover",
+      "background video or picture",
+      "dim",
+      "post card (name, handle, title)",
+      "caption look",
+      "captions"
+    ]
+  },
+  "Template-ChatStory": {
+    "name": "Text story",
+    "kind": "layout",
+    "poster": 8.6,
+    "about": "A story told as a text thread: messages pop in on cue, typing dots before theirs, and the thread scrolls as it fills. Real chats only with permission, or clearly made up.",
+    "props": [
+      "contact name + status",
+      "messages (me / them + at)",
+      "typing time",
+      "voiceover or music",
+      "sound effects"
+    ]
+  },
+  "Template-Audiogram": {
+    "name": "Audiogram",
+    "kind": "layout",
+    "poster": 3.0,
+    "about": "A podcast or voice clip with no video: cover art, the title, a waveform that moves with the sound, captions and a progress bar.",
+    "props": [
+      "audio + start",
+      "cover picture",
+      "title + subtitle",
+      "bars",
+      "caption look",
+      "captions"
+    ]
+  },
+  "Template-TopCaption": {
+    "name": "Top caption",
+    "kind": "layout",
+    "poster": 2.0,
+    "about": "The meme format: one line in a band across the top, the clip under it. For reactions and relatable moments.",
+    "props": [
+      "clip (focus, zoom, start, speed, sound)",
+      "caption",
+      "light or dark band",
+      "band height",
+      "captions"
+    ]
+  },
+  "Template-PhotoDump": {
+    "name": "Photo dump",
+    "kind": "layout",
+    "poster": 4.0,
+    "about": "Photos land on a pile like prints (or fill the frame one by one), on the beat of your song, each with a handwritten caption and a shutter click.",
+    "props": [
+      "photos (+ caption)",
+      "stack or full",
+      "beats or every",
+      "hook",
+      "counter",
+      "music"
+    ]
+  },
+  "Template-DayInLife": {
+    "name": "Day in my life",
+    "kind": "layout",
+    "poster": 2.6,
+    "about": "Your clips one after another with a clock in the corner that rolls forward to each one's time, a bar for how far through the day it is, and a label.",
+    "props": [
+      "clips (time, label, seconds, motion, sound)",
+      "hook",
+      "voiceover or music",
+      "caption look",
+      "captions"
+    ]
+  },
+  "Template-HowTo": {
+    "name": "How-to",
+    "kind": "layout",
+    "poster": 3.6,
+    "about": "For recipes and tutorials: a \"you'll need\" card ticks things off as you name them, \"Step 2 of 4\" up top, and a timer that runs down fast for anything that takes a while.",
+    "props": [
+      "footage",
+      "hook",
+      "needs (title + items)",
+      "steps (at + text)",
+      "timers",
+      "caption look",
+      "captions"
+    ]
+  },
+  "Template-Workout": {
+    "name": "Workout",
+    "kind": "layout",
+    "poster": 3.0,
+    "about": "Over your workout footage: the exercise, a ring counting down each interval (work in the accent, rest in green), what's next, and the whole workout as a bar across the top.",
+    "props": [
+      "footage",
+      "hook",
+      "start",
+      "intervals (name, seconds, work / rest)",
+      "label",
+      "caption look",
+      "captions"
+    ]
+  },
+  "Template-TierList": {
+    "name": "Tier list",
+    "kind": "layout",
+    "poster": 9.0,
+    "about": "The board fills the top half while you talk below it. Each thing pops up big, then flies into its row as you give your verdict.",
+    "props": [
+      "face video",
+      "hook",
+      "tiers (label + color)",
+      "items (at, text, tier)",
+      "hold",
+      "shift",
+      "captions"
+    ]
+  },
+  "Template-Quiz": {
+    "name": "Quiz",
+    "kind": "layout",
+    "poster": 7.6,
+    "about": "Questions fill the panel above you, a ring counts down the thinking time, then the right answer lights up green. Ends on a line that asks for comments. Check every answer.",
+    "props": [
+      "face video",
+      "hook",
+      "questions (options, answer, think)",
+      "outro",
+      "shift",
+      "captions"
+    ]
+  },
+  "Template-FreezeFrame": {
+    "name": "Freeze frame",
+    "kind": "layout",
+    "poster": 4.0,
+    "about": "For comedy beats: the video stops on a moment, goes grey and punches in, with a hand-drawn ring and a label, then carries on from where it stopped.",
+    "props": [
+      "face video",
+      "hook",
+      "freezes (at, seconds, label, point, zoom, ring)",
+      "label height",
+      "captions"
+    ]
+  },
+  "Template-CaptionsMarker": {
+    "name": "Marker captions",
+    "kind": "captions",
+    "poster": 2.4,
+    "about": "The project's default: a few words at a time, the word being said lit in the accent with a marker swipe. Every layout with captions can switch to it.",
+    "props": [
+      "face video",
+      "look",
+      "hook",
+      "captions",
+      "caption top"
+    ]
+  },
+  "Template-CaptionsPop": {
+    "name": "Pop captions",
+    "kind": "captions",
+    "poster": 2.4,
+    "about": "Each word pops in as it's said, building the line. Every layout with captions can switch to it.",
+    "props": [
+      "face video",
+      "look",
+      "hook",
+      "captions",
+      "caption top"
+    ]
+  },
+  "Template-CaptionsBox": {
+    "name": "Box captions",
+    "kind": "captions",
+    "poster": 2.4,
+    "about": "A whole line up at once, with an accent box sliding behind the word being said. Every layout with captions can switch to it.",
+    "props": [
+      "face video",
+      "look",
+      "hook",
+      "captions",
+      "caption top"
+    ]
+  },
+  "Template-CaptionsKaraoke": {
+    "name": "Karaoke captions",
+    "kind": "captions",
+    "poster": 2.4,
+    "about": "The line fills with the accent from left to right as you say it. Every layout with captions can switch to it.",
+    "props": [
+      "face video",
+      "look",
+      "hook",
+      "captions",
+      "caption top"
+    ]
+  },
+  "Template-CaptionsSingle": {
+    "name": "Single captions",
+    "kind": "captions",
+    "poster": 2.4,
+    "about": "One big word at a time, punched in. The fast, loud look. Every layout with captions can switch to it.",
+    "props": [
+      "face video",
+      "look",
+      "hook",
+      "captions",
+      "caption top"
+    ]
+  },
+  "Template-CaptionsBold": {
+    "name": "Bold captions",
+    "kind": "captions",
+    "poster": 2.4,
+    "about": "Three uppercase words at a time, the one being said in the highlight color. Every layout with captions can switch to it.",
+    "props": [
+      "face video",
+      "look",
+      "hook",
+      "captions",
+      "caption top"
+    ]
+  },
   "Template-LowerThird": {
     "name": "Lower third",
     "kind": "overlay",
@@ -490,6 +721,53 @@
       "y"
     ]
   },
+  "Template-NextPart": {
+    "name": "Next part",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A teaser for the next part of a series: \"Part 2\" on an accent block, what's in it, and how far through the series it is.",
+    "props": [
+      "part",
+      "total",
+      "title",
+      "note",
+      "top"
+    ]
+  },
+  "Template-QuestionBanner": {
+    "name": "Question banner",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "The street-interview banner: the question everyone's answering, held across the top, with a mic tab.",
+    "props": [
+      "label",
+      "question",
+      "top"
+    ]
+  },
+  "Template-AskMe": {
+    "name": "Ask me",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "The question sticker for answering a viewer's question on camera. Real questions only, word for word.",
+    "props": [
+      "label",
+      "question",
+      "from",
+      "top",
+      "rotate"
+    ]
+  },
+  "Template-VideoProgress": {
+    "name": "Progress bar",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A bar that fills across the whole video, with chapter marks that flash their name as it reaches them. Keeps people watching to the end.",
+    "props": [
+      "top or bottom",
+      "chapters (at + label)"
+    ]
+  },
   "Template-Checklist": {
     "name": "Checklist",
     "kind": "overlay",
@@ -634,6 +912,35 @@
       "query",
       "suggestions",
       "type seconds",
+      "top"
+    ]
+  },
+  "Template-StreakCalendar": {
+    "name": "Streak calendar",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "A month's calendar crossed off day by day in marker, a ring round today, and the streak counting up. Real days only.",
+    "props": [
+      "month",
+      "days",
+      "first weekday",
+      "today",
+      "missed",
+      "label",
+      "top"
+    ]
+  },
+  "Template-RouteLine": {
+    "name": "Route line",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "A plane, car or train travels a dotted line from one place to the next, for travel videos.",
+    "props": [
+      "from (name + detail)",
+      "to (name + detail)",
+      "mode",
+      "detail",
+      "travel time",
       "top"
     ]
   },

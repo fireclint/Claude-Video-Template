@@ -1,11 +1,11 @@
-// Builds the starter's stand-in footage and the five sound effects it uses, so the template renders
+// Builds the starter's stand-in footage and the sound effects the templates use, so the template renders
 // without anyone's real video. Everything it writes is gitignored.
 //   npm run starter
 // Writes public/starter/aroll.mp4, aroll-last.png and cutout.webm: a flat silhouette that jump-cuts
 // three times, reading the starter's script aloud with macOS's `say`. Each sentence is stretched to the
 // word timings in src/starter/data/captions.json, so the starter's captions and cues line up without
 // running Whisper. Without `say` (not on a Mac) the footage is silent.
-// Also writes public/sfx/{marker,whip,whoosh,scribble,ding}.wav, synthesized with ffmpeg, so they carry
+// Also writes public/sfx/{marker,whip,whoosh,scribble,ding,pop,tick,shutter}.wav, synthesized with ffmpeg, so they carry
 // no license. Swap in your own sounds whenever you like.
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -222,6 +222,12 @@ const SFX = {
     "aevalsrc=exprs='0.5*sin(2*PI*1318.5*t)*exp(-5*t)+0.2*sin(2*PI*2637*t)*exp(-9*t)+0.1*sin(2*PI*3955.5*t)*exp(-13*t)':s=48000:d=1.2",
     "afade=t=in:d=0.004",
   ],
+  // A soft bubble pop, for a chat message or a word landing.
+  pop: ["aevalsrc=exprs='0.8*sin(2*PI*(320*t+20*(1-exp(-40*t))))*exp(-28*t)':s=48000:d=0.16", "afade=t=in:d=0.003,afade=t=out:st=0.1:d=0.06"],
+  // A clock tick, for timers and countdowns.
+  tick: ["aevalsrc=exprs='0.9*sin(2*PI*1900*t)*exp(-140*t)+0.4*sin(2*PI*3700*t)*exp(-200*t)':s=48000:d=0.06", "highpass=f=600"],
+  // A camera shutter, for photos: two quick clicks.
+  shutter: ["aevalsrc=exprs='(random(0)*2-1)*(exp(-260*t)+0.7*gte(t,0.075)*exp(-260*(t-0.075)))':s=48000:d=0.18", "highpass=f=1200,lowpass=f=9000"],
 };
 for (const [name, [source, filter]] of Object.entries(SFX)) {
   const raw = path.join(work, `${name}.wav`);

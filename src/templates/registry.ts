@@ -2,7 +2,19 @@ import type React from "react";
 import { z } from "zod";
 import { CHANNEL_NAME } from "../shared/theme";
 import type { Ad15Props } from "./Ad15";
+import type { AudiogramProps } from "./layouts/Audiogram";
 import type { BRollProps } from "./layouts/BRoll";
+import type { CaptionsProps } from "./layouts/Captions";
+import type { ChatStoryProps } from "./layouts/ChatStory";
+import type { DayInLifeProps } from "./layouts/DayInLife";
+import type { FacelessStoryProps } from "./layouts/FacelessStory";
+import type { FreezeFrameProps } from "./layouts/FreezeFrame";
+import type { HowToProps } from "./layouts/HowTo";
+import type { PhotoDumpProps } from "./layouts/PhotoDump";
+import type { QuizProps } from "./layouts/Quiz";
+import type { TierListProps } from "./layouts/TierList";
+import type { TopCaptionProps } from "./layouts/TopCaption";
+import type { WorkoutProps } from "./layouts/Workout";
 import type { BeforeAfterProps } from "./layouts/BeforeAfter";
 import type { DemoSplitProps } from "./layouts/DemoSplit";
 import type { DuetProps } from "./layouts/Duet";
@@ -14,6 +26,7 @@ import type { LandscapeClipProps } from "./layouts/LandscapeClip";
 import type { TwoUpProps } from "./layouts/TwoUp";
 import catalog from "./catalog.json";
 import { Achievement, achievementSchema } from "./overlays/Achievement";
+import { AskMe, askMeSchema } from "./overlays/AskMe";
 import { ArrowPoint, arrowPointSchema } from "./overlays/ArrowPoint";
 import { Callout, calloutSchema } from "./overlays/Callout";
 import { ChatBubbles, chatBubblesSchema } from "./overlays/ChatBubbles";
@@ -28,10 +41,13 @@ import { LinkSticker, linkStickerSchema } from "./overlays/LinkSticker";
 import { LoadingBar, loadingBarSchema } from "./overlays/LoadingBar";
 import { LocationPin, locationPinSchema } from "./overlays/LocationPin";
 import { LowerThird, lowerThirdSchema } from "./overlays/LowerThird";
+import { NextPart, nextPartSchema } from "./overlays/NextPart";
 import { PriceBreakdown, priceBreakdownSchema } from "./overlays/PriceBreakdown";
 import { PriceTag, priceTagSchema } from "./overlays/PriceTag";
+import { QuestionBanner, questionBannerSchema } from "./overlays/QuestionBanner";
 import { QuoteCard, quoteCardSchema } from "./overlays/QuoteCard";
 import { Rating, ratingSchema } from "./overlays/Rating";
+import { RouteLine, routeLineSchema } from "./overlays/RouteLine";
 import { StatReveal, statRevealSchema } from "./overlays/StatReveal";
 import { Steps, stepsSchema } from "./overlays/Steps";
 import { DayCounter, dayCounterSchema } from "./overlays/DayCounter";
@@ -42,9 +58,11 @@ import { Spotlight, spotlightSchema } from "./overlays/Spotlight";
 import { Stamp, stampSchema } from "./overlays/Stamp";
 import { Sticker, stickerSchema } from "./overlays/Sticker";
 import { Stopwatch, stopwatchSchema } from "./overlays/Stopwatch";
+import { StreakCalendar, streakCalendarSchema } from "./overlays/StreakCalendar";
 import { TagCloud, tagCloudSchema } from "./overlays/TagCloud";
 import { Terminal, terminalSchema } from "./overlays/Terminal";
 import { Versus, versusSchema } from "./overlays/Versus";
+import { VideoProgress, videoProgressSchema } from "./overlays/VideoProgress";
 import { WordSlam, wordSlamSchema } from "./overlays/WordSlam";
 import { BarChart, barChartSchema } from "./scenes/BarChart";
 import { ChapterTitle, chapterTitleSchema } from "./scenes/ChapterTitle";
@@ -72,6 +90,8 @@ import { IRIS_WIPE, IrisWipe, irisWipeSchema } from "./transitions/IrisWipe";
 
 // The overlays and scenes. The full videos (the ad and the layouts) have their own compositions.
 export type TemplateId = Exclude<keyof typeof catalog, "Template-Ad15" | LayoutId>;
+// The caption looks, each shown over the stand-in as a full video of its own.
+export const CAPTION_IDS = ["Template-CaptionsMarker", "Template-CaptionsPop", "Template-CaptionsBox", "Template-CaptionsKaraoke", "Template-CaptionsSingle", "Template-CaptionsBold"] as const;
 export const LAYOUT_IDS = [
   "Template-DemoSplit",
   "Template-DemoFull",
@@ -84,6 +104,18 @@ export const LAYOUT_IDS = [
   "Template-BRoll",
   "Template-PhoneDemo",
   "Template-Listicle",
+  "Template-FacelessStory",
+  "Template-ChatStory",
+  "Template-Audiogram",
+  "Template-TopCaption",
+  "Template-PhotoDump",
+  "Template-DayInLife",
+  "Template-HowTo",
+  "Template-Workout",
+  "Template-TierList",
+  "Template-Quiz",
+  "Template-FreezeFrame",
+  ...CAPTION_IDS,
 ] as const;
 type LayoutId = (typeof LAYOUT_IDS)[number];
 
@@ -160,6 +192,42 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
   ),
   "Template-Achievement": entry("overlay", Achievement, achievementSchema, { bg: "transparent", label: "Achievement unlocked", title: "First 1,000 followers" }, 3.5),
   "Template-IconBurst": entry("overlay", IconBurst, iconBurstSchema, { bg: "transparent", icon: "heart", tone: "red", count: 16 }, 2),
+  "Template-NextPart": entry(
+    "overlay",
+    NextPart,
+    nextPartSchema,
+    { bg: "transparent", part: 2, total: 3, title: "How I *priced* it", note: "Follow so you don't miss it" },
+    4,
+  ),
+  "Template-QuestionBanner": entry(
+    "overlay",
+    QuestionBanner,
+    questionBannerSchema,
+    { bg: "transparent", label: "Asking strangers", question: "What's the *best advice* you've ever had?" },
+    4,
+  ),
+  "Template-AskMe": entry(
+    "overlay",
+    AskMe,
+    askMeSchema,
+    { bg: "transparent", label: "Ask me anything", question: "Paste a real question here, word for word", from: "from @viewer_name" },
+    4,
+  ),
+  "Template-VideoProgress": entry(
+    "overlay",
+    VideoProgress,
+    videoProgressSchema,
+    {
+      bg: "transparent",
+      position: "top",
+      chapters: [
+        { at: 1.2, label: "The setup" },
+        { at: 3.2, label: "The twist" },
+        { at: 5.2, label: "The payoff" },
+      ],
+    },
+    7,
+  ),
 
   // ── Overlays for the SPLIT panel (also readable straight over footage) ─────────────────────
   "Template-Checklist": entry(
@@ -299,6 +367,27 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
       decimals: 0,
       totalLabel: "Total",
       stagger: 0.45,
+    },
+    4.5,
+  ),
+  "Template-StreakCalendar": entry(
+    "overlay",
+    StreakCalendar,
+    streakCalendarSchema,
+    { bg: "transparent", month: "March", days: 31, firstWeekday: 5, today: 18, missed: [9], label: "day streak" },
+    5,
+  ),
+  "Template-RouteLine": entry(
+    "overlay",
+    RouteLine,
+    routeLineSchema,
+    {
+      bg: "transparent",
+      from: { name: "Lisbon", detail: "8:05 AM" },
+      to: { name: "Porto", detail: "11:15 AM" },
+      mode: "train",
+      detail: "3h 10m by train",
+      travel: 2.2,
     },
     4.5,
   ),
@@ -581,6 +670,203 @@ export const TWO_UP_DEFAULTS: TwoUpProps = {
   hook: { text: "The answer *nobody* expected", seconds: 2 },
   captions: "",
   seconds: 0,
+};
+
+const STAND_IN_FACE = { src: "", focusY: 0.3, zoom: 1 };
+
+// The caption looks: the same stand-in clip, a different `look` each.
+const captionsDefaults = (look: CaptionsProps["look"]): CaptionsProps => ({
+  face: STAND_IN_FACE,
+  look,
+  hook: { text: "", seconds: 0 },
+  captions: "",
+  captionTop: 1000,
+  seconds: 0,
+});
+export const CAPTIONS_DEFAULTS: Record<(typeof CAPTION_IDS)[number], CaptionsProps> = {
+  "Template-CaptionsMarker": captionsDefaults("marker"),
+  "Template-CaptionsPop": captionsDefaults("pop"),
+  "Template-CaptionsBox": captionsDefaults("box"),
+  "Template-CaptionsKaraoke": captionsDefaults("karaoke"),
+  "Template-CaptionsSingle": captionsDefaults("single"),
+  "Template-CaptionsBold": captionsDefaults("bold"),
+};
+
+export const FACELESS_STORY_DEFAULTS: FacelessStoryProps = {
+  voice: "",
+  background: { src: "", focusX: 0.5, focusY: 0.5, dim: 0.35 },
+  post: { name: "Story time", handle: "@yourhandle", title: "The day I almost *quit*", seconds: 2.4 },
+  look: "bold",
+  captions: "",
+  captionTop: 900,
+  seconds: 0,
+};
+
+export const CHAT_STORY_DEFAULTS: ChatStoryProps = {
+  sfx: true,
+  contact: { name: "Sam", status: "online" },
+  messages: [
+    { from: "them", text: "are you up?", at: 0 },
+    { from: "me", text: "yeah why", at: 1.8 },
+    { from: "them", text: "ok don't freak out", at: 3.3 },
+    { from: "them", text: "but I think I found it", at: 4.6 },
+    { from: "me", text: "found WHAT", at: 5.6 },
+    { from: "them", text: "the thing you lost in 2019", at: 7.2 },
+    { from: "me", text: "no way.", at: 8.4 },
+  ],
+  typing: 0.9,
+  voice: "",
+  seconds: 0,
+};
+
+export const AUDIOGRAM_DEFAULTS: AudiogramProps = {
+  audio: "",
+  start: 0,
+  cover: "",
+  title: "The one edit that changed everything",
+  subtitle: "Your Show · Episode 12",
+  look: "karaoke",
+  captions: "",
+  bars: 40,
+  seconds: 0,
+};
+
+export const TOP_CAPTION_DEFAULTS: TopCaptionProps = {
+  clip: { src: "", focusX: 0.5, focusY: 0.3, zoom: 1, start: 0, speed: 1, sound: true },
+  caption: "When the client says *\"just one small change\"*",
+  band: "light",
+  bandBottom: 640,
+  look: "pop",
+  captions: "",
+  captionTop: 1200,
+  seconds: 0,
+};
+
+export const PHOTO_DUMP_DEFAULTS: PhotoDumpProps = {
+  sfx: true,
+  photos: [
+    { src: "", caption: "day one" },
+    { src: "", caption: "the view" },
+    { src: "", caption: "too much coffee" },
+    { src: "", caption: "lost, again" },
+    { src: "", caption: "worth it" },
+    { src: "", caption: "home" },
+  ],
+  style: "stack",
+  beats: [],
+  every: 1.1,
+  hook: { text: "My March, *in photos*", seconds: 2 },
+  counter: true,
+  music: "",
+  seconds: 0,
+};
+
+export const DAY_IN_LIFE_DEFAULTS: DayInLifeProps = {
+  sfx: true,
+  clips: [
+    { src: "", time: "6:45 AM", label: "Up before the alarm", seconds: 2, sound: false, motion: "in" },
+    { src: "", time: "7:30 AM", label: "First coffee", seconds: 2, sound: false, motion: "right" },
+    { src: "", time: "12:15 PM", label: "Deep work", seconds: 2, sound: false, motion: "out" },
+    { src: "", time: "6:00 PM", label: "Gym", seconds: 2, sound: false, motion: "left" },
+    { src: "", time: "10:30 PM", label: "Lights out", seconds: 2, sound: false, motion: "in" },
+  ],
+  hook: { text: "A day in my life as a *video editor*", seconds: 1.8 },
+  voice: "",
+  look: "pop",
+  captions: "",
+  captionTop: 1150,
+  seconds: 0,
+};
+
+export const HOW_TO_DEFAULTS: HowToProps = {
+  sfx: true,
+  footage: STAND_IN_FACE,
+  hook: { text: "The *5-minute* version", seconds: 1.6 },
+  needs: {
+    title: "You'll need",
+    from: 1.8,
+    seconds: 3.4,
+    items: [
+      { text: "Your phone", at: 2.4 },
+      { text: "A window", at: 3.1 },
+      { text: "One take", at: 3.8 },
+    ],
+  },
+  steps: [
+    { at: 5.4, text: "Face the light" },
+    { at: 7.8, text: "Say it in one breath" },
+  ],
+  timers: [{ at: 6.2, label: "Rest", minutes: 10, seconds: 1.6 }],
+  look: "box",
+  captions: "",
+  captionTop: 1150,
+  seconds: 0,
+};
+
+export const WORKOUT_DEFAULTS: WorkoutProps = {
+  sfx: true,
+  footage: STAND_IN_FACE,
+  hook: { text: "10 minutes, *no equipment*", seconds: 1.6 },
+  start: 1.6,
+  intervals: [
+    { name: "Squats", seconds: 3.5, kind: "work" },
+    { name: "Rest", seconds: 1.5, kind: "rest" },
+    { name: "Push-ups", seconds: 3.5, kind: "work" },
+  ],
+  label: "Round 1 of 3",
+  look: "bold",
+  captions: "",
+  captionTop: 1150,
+  seconds: 0,
+};
+
+export const TIER_LIST_DEFAULTS: TierListProps = {
+  sfx: true,
+  face: STAND_IN_FACE,
+  hook: { text: "Ranking every *editing app*", seconds: 1.5 },
+  tiers: [
+    { label: "S", tone: "highlight" },
+    { label: "A", tone: "accent" },
+    { label: "B", tone: "light" },
+    { label: "C", tone: "muted" },
+  ],
+  items: [
+    { at: 2.0, text: "Phone app", tier: "A" },
+    { at: 3.8, text: "Desktop editor", tier: "S" },
+    { at: 5.6, text: "Free online one", tier: "C" },
+    { at: 7.4, text: "Templates", tier: "B" },
+  ],
+  hold: 0.9,
+  shift: 680,
+  look: "marker",
+  captions: "",
+  seconds: 0,
+};
+
+export const QUIZ_DEFAULTS: QuizProps = {
+  sfx: true,
+  face: STAND_IN_FACE,
+  hook: { text: "Can you get *both* right?", seconds: 1.5 },
+  questions: [
+    { at: 1.6, question: "A 30 fps video: how many frames in 2 seconds?", options: ["30", "60", "90"], answer: 1, think: 2 },
+    { at: 5.0, question: "What shape is a vertical video?", options: ["16:9", "1:1", "9:16", "4:3"], answer: 2, think: 2 },
+  ],
+  outro: { text: "How many did you *get?*", at: 8.6 },
+  shift: 680,
+  look: "marker",
+  captions: "",
+  seconds: 0,
+};
+
+export const FREEZE_FRAME_DEFAULTS: FreezeFrameProps = {
+  sfx: true,
+  face: STAND_IN_FACE,
+  hook: { text: "", seconds: 0 },
+  freezes: [{ at: 3.0, seconds: 2.2, label: "Yep. *That's me.*", sub: "3 hours into a 10-minute edit", x: 0.5, y: 0.3, zoom: 1.35, ring: true }],
+  look: "pop",
+  captions: "",
+  captionTop: 1150,
+  labelTop: 1050,
 };
 
 export const CATALOG = catalog;

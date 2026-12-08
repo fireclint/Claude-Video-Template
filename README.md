@@ -34,7 +34,7 @@ You film yourself reading your script and cut out the mistakes in any editor. [C
 
    ```bash
    npm install
-   npm run starter   # builds the starter's demo footage and its five sound effects
+   npm run starter   # builds the starter's demo footage and its eight sound effects
    npm run dev       # opens Remotion Studio in your browser
    ```
 
@@ -89,9 +89,9 @@ Re-cut a video later? Export it again to `inbox/` and tell Claude Code: `I re-cu
 
 ## Templates
 
-`src/templates/` holds ready-made graphics for ads, Shorts and Reels, all in your theme:
+`src/templates/` holds ready-made graphics and formats for TikToks, Reels, Shorts and ads, all in your theme:
 
-- **Overlays** that sit on your footage: a lower third, a sticker, a call-to-action button, a callout, a word slam, a spotlight, a day counter, a stopwatch, a checklist, a stat that counts up, a quote card, "how it works" steps, chat bubbles, a notification stack, a poll, a search bar, a comment reply, a follow prompt, a price tag, a star rating, a hand-drawn arrow, a rubber stamp, a loading bar, a tag cloud, a 3-2-1 countdown, a terminal, a location pin, a link-in-bio sticker, an A-vs-B slam, a gauge, a price breakdown, an achievement toast and a burst of hearts or stars.
+- **Overlays** that sit on your footage: a lower third, a sticker, a call-to-action button, a callout, a word slam, a spotlight, a day counter, a stopwatch, a checklist, a stat that counts up, a quote card, "how it works" steps, chat bubbles, a notification stack, a poll, a search bar, a comment reply, a follow prompt, a price tag, a star rating, a hand-drawn arrow, a rubber stamp, a loading bar, a tag cloud, a 3-2-1 countdown, a terminal, a location pin, a link-in-bio sticker, an A-vs-B slam, a gauge, a price breakdown, an achievement toast, a burst of hearts or stars, a "next part" teaser, a street-interview question banner, an "ask me" question sticker, a progress bar with chapters, a streak calendar crossed off in marker, and a travel route line.
 - **Transitions** that hide a cut between two clips: a block wipe and an iris wipe.
 - **Full-screen scenes:** a headline, old way vs new way, an offer with its price, a bar chart, a countdown number, a donut chart, a line chart, myth vs fact, a timeline, a top-5 ranking and a chapter title.
 - **A complete 15-second ad** built from them, with no filming: hook, comparison, proof, offer and call to action.
@@ -105,7 +105,19 @@ Re-cut a video later? Export it again to `inbox/` and tell Claude Code: `I re-cu
   - a before/after slider;
   - your own B-roll cutting in while you talk;
   - a phone that pops up beside you with your screen recording;
-  - a "top 5" list with a header, progress bar and numbered items.
+  - a "top 5" list with a header, progress bar and numbered items;
+  - a faceless story: your voiceover over a background clip, with big captions;
+  - a story told as a text-message thread;
+  - an audiogram for podcast clips, with cover art and a moving waveform;
+  - the meme format: a caption band on top, the clip below;
+  - a photo dump that lands prints on the beat;
+  - a day in my life, with a clock that rolls forward to each clip's time;
+  - a how-to or recipe, with a "you'll need" list, steps and timers;
+  - a workout with interval timers;
+  - a tier list you fill in as you talk;
+  - a quiz with a countdown and the answer reveal;
+  - a freeze frame that stops on a moment with a label, for comedy.
+- **Six caption styles** (marker, pop, box, karaoke, one big word, bold), and every layout with captions can use any of them.
 
 Open them in Studio (`npm run dev`, then the `templates` folder), change the words in the right-hand panel and press Render. Or ask Claude Code to use one in a video, on the words you say. `./render.sh templates` exports them all as files for CapCut, Premiere or Resolve, and `node scripts/template-gallery.mjs` builds a page of looping previews you can publish as an artifact. Their words and numbers are samples: put in your own real ones before you post.
 

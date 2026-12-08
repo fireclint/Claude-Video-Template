@@ -6,8 +6,8 @@ import { C, fontFamily } from "./theme";
 import { joinShadows } from "./Stage";
 import { outline } from "./ui";
 
-type Word = { text: string; from: number; to: number };
-type Page = { from: number; to: number; words: Word[] };
+export type Word = { text: string; from: number; to: number };
+export type Page = { from: number; to: number; words: Word[] };
 export type Window = { from: number; to: number };
 
 // 2-4 words a page, on one line.
@@ -26,7 +26,8 @@ const clean = (s: string) => s.trim().replace(/[.,:;]+$/, "");
 const endsSentence = (s: string) => /[.?!]["”]?$/.test(s.trim());
 const endsClause = (s: string) => /[,:;]$/.test(s.trim());
 
-export const buildPages = (captions: Caption[]): Page[] => {
+// `maxWords` and `maxChars` set how much fits on a page: wider or bigger type wants fewer.
+export const buildPages = (captions: Caption[], maxWords = MAX_WORDS, maxChars = MAX_CHARS): Page[] => {
   const pages: Page[] = [];
   let line: Caption[] = [];
   const chars = (ws: Caption[]) => ws.reduce((a, w) => a + clean(w.text).length + 1, -1);
@@ -43,9 +44,9 @@ export const buildPages = (captions: Caption[]): Page[] => {
     const text = clean(word.text);
     const length = chars(line) + 1 + text.length;
     const gap = line.length ? word.startMs / 1000 - line[line.length - 1].endMs / 1000 : 0;
-    if (line.length && (line.length >= MAX_WORDS || length > MAX_CHARS || gap > MAX_GAP)) {
+    if (line.length && (line.length >= maxWords || length > maxChars || gap > MAX_GAP)) {
       // A short word that ends the sentence is better squeezed on than left alone on its own page.
-      const squeeze = gap <= MAX_GAP && endsSentence(word.text) && text.length <= 4 && line.length < MAX_WORDS && length <= MAX_CHARS + 3;
+      const squeeze = gap <= MAX_GAP && endsSentence(word.text) && text.length <= 4 && line.length < maxWords && length <= maxChars + 3;
       if (squeeze) {
         line.push(word);
         flush();
@@ -69,6 +70,20 @@ export const buildPages = (captions: Caption[]): Page[] => {
   return pages;
 };
 
+// The page on screen at `t` seconds, if any.
+export const pageAt = (pages: Page[], t: number, off: Window[]): Page | null => {
+  if (off.some((w) => t >= w.from && t < w.to)) return null;
+  const index = pages.filter((p) => t >= p.from).length - 1;
+  if (index < 0) return null;
+  const page = pages[index];
+  const next = pages[index + 1];
+  // A page stays up through a short pause, then gets out of the way.
+  if (t > page.to + 0.4 && (!next || t < next.from)) return null;
+  // A page that began while captions were off stays off, rather than flashing up at the end.
+  if (off.some((w) => page.from >= w.from && page.from < w.to)) return null;
+  return page;
+};
+
 // Captions: the headline font in bold, in the text color with a thin dark outline, and the word being said in the accent.
 // `top` can follow the layout (see captionTop in layout.tsx), so captions sit in the split panel during SPLIT.
 export const MarkerCaptions: React.FC<{ captions: Caption[]; off: Window[]; top: number | ((t: number) => number) }> = ({
@@ -80,16 +95,8 @@ export const MarkerCaptions: React.FC<{ captions: Caption[]; off: Window[]; top:
   const { fps } = useVideoConfig();
   const pages = useMemo(() => buildPages(captions), [captions]);
   const t = frame / fps;
-  if (off.some((w) => t >= w.from && t < w.to)) return null;
-
-  const index = pages.filter((p) => t >= p.from).length - 1;
-  if (index < 0) return null;
-  const page = pages[index];
-  const next = pages[index + 1];
-  // A page stays up through a short pause, then gets out of the way.
-  if (t > page.to + 0.4 && (!next || t < next.from)) return null;
-  // A page that began while captions were off stays off, rather than flashing up at the end.
-  if (off.some((w) => page.from >= w.from && page.from < w.to)) return null;
+  const page = pageAt(pages, t, off);
+  if (!page) return null;
 
   const pop = interpolate(t, [page.from, page.from + 0.1], [0.92, 1], clamp);
   const y = typeof top === "function" ? top(t) : top;

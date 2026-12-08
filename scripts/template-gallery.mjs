@@ -28,7 +28,7 @@ const run = (cmd, args) => execFileSync(cmd, args, { stdio: ["ignore", "inherit"
 
 if (!pageOnly) {
   // The previews use the starter's stand-in footage and sound effects.
-  if (!fs.existsSync("public/starter/aroll.mp4") || !fs.existsSync("public/sfx/whoosh.wav")) run("node", ["scripts/make-starter.mjs"]);
+  if (!fs.existsSync("public/starter/aroll.mp4") || !fs.existsSync("public/sfx/shutter.wav")) run("node", ["scripts/make-starter.mjs"]);
   const browser = `--browser-executable=${root}/scripts/chrome.sh`;
   run("npx", ["remotion", "browser", "ensure", "--log=error"]);
   console.log("Bundling…");

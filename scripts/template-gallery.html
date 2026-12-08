@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video templates</title>
-<meta name="claude:search" content="A gallery of Remotion templates for vertical ads, YouTube Shorts and Reels. Each template plays as a looping 9:16 preview in a phone-shaped frame, with what it is for, the props you can edit and a button that copies its render command. A complete 15-second ad plays at the top beside a clickable scene timeline. Dark editing-suite look; like a motion graphics template library or a storyboard wall.">
+<meta name="claude:search" content="A gallery of Remotion templates for vertical TikToks, Reels, YouTube Shorts and ads. Each template plays as a looping 9:16 preview in a phone-shaped frame, with what it is for, the props you can edit and a button that copies its render command. A complete 15-second ad plays at the top beside a clickable scene timeline. Dark editing-suite look; like a motion graphics template library or a storyboard wall.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="__FONTS_URL__" rel="stylesheet">
@@ -73,7 +73,7 @@ footer{color:var(--muted);font-size:14px;padding-top:0}
 <body>
 <header class="band top wrap">
   <h1>Video templates</h1>
-  <p class="lede"><b><span id="count">Fifteen</span> Remotion templates for ads, Shorts and Reels</b>, drawn in your theme. Every preview here is the real render, at half size. Edit the words in Studio, use them in a video, or export them for any editor.</p>
+  <p class="lede"><b><span id="count">Fifteen</span> Remotion templates for TikToks, Reels, Shorts and ads</b>, drawn in your theme. Every preview here is the real render, at half size. Edit the words in Studio, use them in a video, or export them for any editor.</p>
 </header>
 
 <section class="band wrap hero" aria-label="The 15-second ad">
@@ -93,6 +93,11 @@ footer{color:var(--muted);font-size:14px;padding-top:0}
 <section class="band wrap">
   <div class="sec-head"><h2>Layouts</h2><p>Your own footage, framed. Point one at your files and it sizes itself to them; the previews use stand-ins.</p></div>
   <div class="grid" id="layouts"></div>
+</section>
+
+<section class="band wrap">
+  <div class="sec-head"><h2>Caption styles</h2><p>The same words, six ways. Every layout with captions takes any of them.</p></div>
+  <div class="grid" id="captions"></div>
 </section>
 
 <section class="band wrap">
@@ -119,7 +124,7 @@ footer{color:var(--muted);font-size:14px;padding-top:0}
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const fmt = (s) => `0:${String(Math.floor(s)).padStart(2, "0")}`;
   const WHERE = { face: "Over you", split: "On the split panel", transition: "Between two clips" };
-  const where = (t) => (t.kind === "overlay" ? WHERE[t.preview] || "Overlay" : t.kind === "layout" ? "Your footage" : "Full screen");
+  const where = (t) => (t.kind === "overlay" ? WHERE[t.preview] || "Overlay" : t.kind === "layout" ? "Your footage" : t.kind === "captions" ? "Over you" : "Full screen");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const entries = Object.entries(CATALOG);
 
@@ -132,6 +137,7 @@ footer{color:var(--muted);font-size:14px;padding-top:0}
   </article>`;
 
   document.getElementById("layouts").innerHTML = entries.filter(([, t]) => t.kind === "layout").map(card).join("");
+  document.getElementById("captions").innerHTML = entries.filter(([, t]) => t.kind === "captions").map(card).join("");
   document.getElementById("overlays").innerHTML = entries.filter(([, t]) => t.kind === "overlay" && t.preview !== "transition").map(card).join("");
   document.getElementById("transitions").innerHTML = entries.filter(([, t]) => t.preview === "transition").map(card).join("");
   document.getElementById("scenes").innerHTML = entries.filter(([, t]) => t.kind === "insert").map(card).join("");
