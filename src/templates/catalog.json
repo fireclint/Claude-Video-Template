@@ -145,6 +145,82 @@
       "seam"
     ]
   },
+  "Template-Duet": {
+    "name": "Duet",
+    "kind": "layout",
+    "poster": 5.6,
+    "about": "You and another video side by side, for duets, reactions and \"watch this with me\": a title above, tags on each side, captions across them.",
+    "props": [
+      "face video",
+      "other video",
+      "side",
+      "tags",
+      "title",
+      "captions"
+    ]
+  },
+  "Template-BeforeAfter": {
+    "name": "Before / after",
+    "kind": "layout",
+    "poster": 3.4,
+    "about": "Two pictures or videos of the same thing with a slider that wipes between them on cue while you talk. For edits, makeovers and redesigns.",
+    "props": [
+      "before",
+      "after",
+      "labels",
+      "start",
+      "slides (at + x)",
+      "voice",
+      "hook",
+      "captions"
+    ]
+  },
+  "Template-BRoll": {
+    "name": "B-roll cutaways",
+    "kind": "layout",
+    "poster": 3.4,
+    "about": "You talking, with your own pictures and clips cutting in on cue while your voice carries on: full screen, or in the top half while you slide down below. Each one pushes in slowly.",
+    "props": [
+      "face video",
+      "cutaways (at, seconds, src)",
+      "style (full / split)",
+      "motion",
+      "label",
+      "hook",
+      "captions"
+    ]
+  },
+  "Template-PhoneDemo": {
+    "name": "Phone demo",
+    "kind": "layout",
+    "poster": 6.8,
+    "about": "A phone pops up beside you playing your screen recording while you slide aside to make room. Scroll, zoom and tap the screen on cue.",
+    "props": [
+      "face video",
+      "screen recording",
+      "shows (from / to)",
+      "side",
+      "scroll",
+      "zooms",
+      "taps",
+      "hook",
+      "captions"
+    ]
+  },
+  "Template-Listicle": {
+    "name": "Listicle",
+    "kind": "layout",
+    "poster": 5.6,
+    "about": "The \"top 5\" Short: the title is big at frame 0, then shrinks into a header with a progress bar, and each item slams in with its number as you get to it.",
+    "props": [
+      "face video",
+      "title",
+      "items (at + text)",
+      "countdown",
+      "item top",
+      "captions"
+    ]
+  },
   "Template-LowerThird": {
     "name": "Lower third",
     "kind": "overlay",
@@ -339,6 +415,81 @@
       "top"
     ]
   },
+  "Template-Countdown": {
+    "name": "Countdown",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "3, 2, 1, go: each number slams into a ring that runs down before the next.",
+    "props": [
+      "from",
+      "step",
+      "go",
+      "label",
+      "y"
+    ]
+  },
+  "Template-LocationPin": {
+    "name": "Location pin",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A map pin drops onto a tag and the place's name slides out beside it.",
+    "props": [
+      "place",
+      "detail",
+      "top",
+      "left"
+    ]
+  },
+  "Template-LinkSticker": {
+    "name": "Link sticker",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A white \"Link in bio\" sticker slaps on, with an arrow that nudges toward the link.",
+    "props": [
+      "text",
+      "x",
+      "y",
+      "rotate",
+      "arrow"
+    ]
+  },
+  "Template-Versus": {
+    "name": "Versus",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "Two names slide in from both sides, a VS badge slams between them, then one can win.",
+    "props": [
+      "left",
+      "right",
+      "winner",
+      "winner at",
+      "top"
+    ]
+  },
+  "Template-Achievement": {
+    "name": "Achievement",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A game-style toast drops in: a trophy, a ring bursting off it, and what was unlocked. Real milestones only.",
+    "props": [
+      "label",
+      "title",
+      "top"
+    ]
+  },
+  "Template-IconBurst": {
+    "name": "Icon burst",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "One big heart, star, flame or sparkle pops and a burst of small ones flies out of it.",
+    "props": [
+      "icon",
+      "tone",
+      "count",
+      "x",
+      "y"
+    ]
+  },
   "Template-Checklist": {
     "name": "Checklist",
     "kind": "overlay",
@@ -432,6 +583,44 @@
     "props": [
       "title",
       "tags",
+      "stagger",
+      "top"
+    ]
+  },
+  "Template-Terminal": {
+    "name": "Terminal",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "A terminal window where commands type themselves out and their output appears under them.",
+    "props": [
+      "title",
+      "lines (at, text, kind)",
+      "top"
+    ]
+  },
+  "Template-Gauge": {
+    "name": "Gauge",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "A dial whose needle swings up to a reading, overshoots a little and settles.",
+    "props": [
+      "label",
+      "value",
+      "reading",
+      "low / high",
+      "top"
+    ]
+  },
+  "Template-PriceBreakdown": {
+    "name": "Price breakdown",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "Costs appear line by line, a rule draws and the total counts up. Real figures only.",
+    "props": [
+      "title",
+      "items (label + amount)",
+      "prefix / suffix",
+      "total label",
       "stagger",
       "top"
     ]

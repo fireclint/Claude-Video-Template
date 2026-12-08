@@ -350,3 +350,49 @@ export const ZoomSfx: React.FC<{ zooms: Zooms; on: boolean }> = ({ zooms, on }) 
 
 // A thin accent line, e.g. between two halves of the frame.
 export const Seam: React.FC<{ y: number }> = ({ y }) => <div style={{ position: "absolute", left: 0, width: WIDTH, top: y - 4, height: 8, background: C.accent }} />;
+
+// ---- Footage
+
+export type FileShape = { seconds: number; width: number; height: number };
+
+// Your face video covering a w×h box: `focusY` (how far down the footage your face is) lands at
+// `anchor` of the box's height. `left` overrides where it sits across, for sliding you aside.
+export const FaceVideo: React.FC<{
+  src: string;
+  file: FileShape;
+  w: number;
+  h: number;
+  focusY: number;
+  zoom: number;
+  anchor?: number;
+  left?: number;
+  muted?: boolean;
+  mirror?: boolean;
+}> = ({ src, file, w, h, focusY, zoom, anchor = 0.36, left, muted = false, mirror = false }) => {
+  const { fps } = useVideoConfig();
+  const box = cover(file.width, file.height, w, h, focusY, anchor, zoom);
+  return (
+    <div style={{ position: "absolute", ...box, left: left ?? box.left, transform: mirror ? "scaleX(-1)" : undefined }}>
+      <HoldAtEnd end={Math.floor(file.seconds * fps)}>
+        <OffthreadVideo src={staticFile(src)} muted={muted} style={{ width: "100%", height: "100%", display: "block" }} />
+      </HoldAtEnd>
+    </div>
+  );
+};
+
+// A slow push across a picture while it's up (`p` 0→1): in, out, or drifting left or right.
+export const pushStyle = (motion: "in" | "out" | "left" | "right" | "none", p: number): React.CSSProperties => {
+  const k = 0.12;
+  switch (motion) {
+    case "in":
+      return { transform: `scale(${1 + k * p})` };
+    case "out":
+      return { transform: `scale(${1 + k * (1 - p)})` };
+    case "left":
+      return { transform: `scale(${1 + k}) translateX(${(0.5 - p) * k * 100 * 0.8}%)` };
+    case "right":
+      return { transform: `scale(${1 + k}) translateX(${(p - 0.5) * k * 100 * 0.8}%)` };
+    default:
+      return {};
+  }
+};

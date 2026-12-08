@@ -1,6 +1,5 @@
-import { Audio } from "@remotion/media";
 import React from "react";
-import { AbsoluteFill, CalculateMetadataFunction, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, CalculateMetadataFunction, Html5Audio, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { MarkerCaptions } from "../../shared/MarkerCaptions";
 import { C, FPS, HEIGHT, SAFE_TOP, WIDTH, fontFamily } from "../../shared/theme";
@@ -150,7 +149,8 @@ export const GreenScreen: React.FC<GreenScreenProps> = (p) => {
           <OffthreadVideo src={staticFile(cutout)} transparent muted style={{ width: "100%", height: "100%", display: "block" }} />
         </HoldAtEnd>
       </div>
-      {voice ? <Audio src={staticFile(voice)} /> : null}
+      {/* Html5Audio mixes the voice like footage does (a mono voice -3 dB per side), so it matches the other layouts. */}
+      {voice ? <Html5Audio src={staticFile(voice)} /> : null}
 
       <Hook text={p.hook.text} seconds={p.hook.seconds} top={SAFE_TOP + 20} bottom={hookBottom} scrim={false} />
       {captions.length ? <MarkerCaptions captions={captions} off={[]} top={p.captionTop} /> : null}

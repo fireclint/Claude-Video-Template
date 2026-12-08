@@ -2,21 +2,33 @@ import type React from "react";
 import { z } from "zod";
 import { CHANNEL_NAME } from "../shared/theme";
 import type { Ad15Props } from "./Ad15";
+import type { BRollProps } from "./layouts/BRoll";
+import type { BeforeAfterProps } from "./layouts/BeforeAfter";
 import type { DemoSplitProps } from "./layouts/DemoSplit";
+import type { DuetProps } from "./layouts/Duet";
+import type { ListicleProps } from "./layouts/Listicle";
+import type { PhoneDemoProps } from "./layouts/PhoneDemo";
 import type { FaceBubbleProps } from "./layouts/FaceBubble";
 import type { GreenScreenProps } from "./layouts/GreenScreen";
 import type { LandscapeClipProps } from "./layouts/LandscapeClip";
 import type { TwoUpProps } from "./layouts/TwoUp";
 import catalog from "./catalog.json";
+import { Achievement, achievementSchema } from "./overlays/Achievement";
 import { ArrowPoint, arrowPointSchema } from "./overlays/ArrowPoint";
 import { Callout, calloutSchema } from "./overlays/Callout";
 import { ChatBubbles, chatBubblesSchema } from "./overlays/ChatBubbles";
 import { Checklist, checklistSchema } from "./overlays/Checklist";
 import { CommentReply, commentReplySchema } from "./overlays/CommentReply";
+import { Countdown, countdownSchema } from "./overlays/Countdown";
 import { CtaButton, ctaButtonSchema } from "./overlays/CtaButton";
 import { FollowPrompt, followPromptSchema } from "./overlays/FollowPrompt";
+import { Gauge, gaugeSchema } from "./overlays/Gauge";
+import { IconBurst, iconBurstSchema } from "./overlays/IconBurst";
+import { LinkSticker, linkStickerSchema } from "./overlays/LinkSticker";
 import { LoadingBar, loadingBarSchema } from "./overlays/LoadingBar";
+import { LocationPin, locationPinSchema } from "./overlays/LocationPin";
 import { LowerThird, lowerThirdSchema } from "./overlays/LowerThird";
+import { PriceBreakdown, priceBreakdownSchema } from "./overlays/PriceBreakdown";
 import { PriceTag, priceTagSchema } from "./overlays/PriceTag";
 import { QuoteCard, quoteCardSchema } from "./overlays/QuoteCard";
 import { Rating, ratingSchema } from "./overlays/Rating";
@@ -31,6 +43,8 @@ import { Stamp, stampSchema } from "./overlays/Stamp";
 import { Sticker, stickerSchema } from "./overlays/Sticker";
 import { Stopwatch, stopwatchSchema } from "./overlays/Stopwatch";
 import { TagCloud, tagCloudSchema } from "./overlays/TagCloud";
+import { Terminal, terminalSchema } from "./overlays/Terminal";
+import { Versus, versusSchema } from "./overlays/Versus";
 import { WordSlam, wordSlamSchema } from "./overlays/WordSlam";
 import { BarChart, barChartSchema } from "./scenes/BarChart";
 import { ChapterTitle, chapterTitleSchema } from "./scenes/ChapterTitle";
@@ -58,7 +72,19 @@ import { IRIS_WIPE, IrisWipe, irisWipeSchema } from "./transitions/IrisWipe";
 
 // The overlays and scenes. The full videos (the ad and the layouts) have their own compositions.
 export type TemplateId = Exclude<keyof typeof catalog, "Template-Ad15" | LayoutId>;
-export const LAYOUT_IDS = ["Template-DemoSplit", "Template-DemoFull", "Template-GreenScreen", "Template-FaceBubble", "Template-LandscapeClip", "Template-TwoUp"] as const;
+export const LAYOUT_IDS = [
+  "Template-DemoSplit",
+  "Template-DemoFull",
+  "Template-GreenScreen",
+  "Template-FaceBubble",
+  "Template-LandscapeClip",
+  "Template-TwoUp",
+  "Template-Duet",
+  "Template-BeforeAfter",
+  "Template-BRoll",
+  "Template-PhoneDemo",
+  "Template-Listicle",
+] as const;
 type LayoutId = (typeof LAYOUT_IDS)[number];
 
 const entry = <S extends z.ZodType>(kind: "overlay" | "insert", component: React.FC<z.infer<S>>, schema: S, defaultProps: z.infer<S>, seconds: number) => ({
@@ -122,6 +148,18 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
   ),
   "Template-Stamp": entry("overlay", Stamp, stampSchema, { bg: "transparent", text: "Tested", tone: "green" }, 3),
   "Template-LoadingBar": entry("overlay", LoadingBar, loadingBarSchema, { bg: "transparent", label: "Uploading…", done: "Done", seconds: 2.4, stutter: true }, 4),
+  "Template-Countdown": entry("overlay", Countdown, countdownSchema, { bg: "transparent", from: 3, step: 0.8, go: "Go!", label: "Wait for it" }, 3.6),
+  "Template-LocationPin": entry("overlay", LocationPin, locationPinSchema, { bg: "transparent", place: "Lisbon, Portugal", detail: "Day 3" }, 3.5),
+  "Template-LinkSticker": entry("overlay", LinkSticker, linkStickerSchema, { bg: "transparent", text: "Link in bio" }, 3),
+  "Template-Versus": entry(
+    "overlay",
+    Versus,
+    versusSchema,
+    { bg: "transparent", left: { title: "By hand", detail: "3 hours" }, right: { title: "With the app", detail: "5 minutes" }, winner: "right", winnerAt: 1.8 },
+    4,
+  ),
+  "Template-Achievement": entry("overlay", Achievement, achievementSchema, { bg: "transparent", label: "Achievement unlocked", title: "First 1,000 followers" }, 3.5),
+  "Template-IconBurst": entry("overlay", IconBurst, iconBurstSchema, { bg: "transparent", icon: "heart", tone: "red", count: 16 }, 2),
 
   // ── Overlays for the SPLIT panel (also readable straight over footage) ─────────────────────
   "Template-Checklist": entry(
@@ -219,6 +257,49 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
     TagCloud,
     tagCloudSchema,
     { bg: "transparent", title: "What's inside", tags: ["Hooks", "*Scripts*", "Captions", "B-roll", "Thumbnails", "*Editing*", "Sound", "Posting times"], stagger: 0.18 },
+    4.5,
+  ),
+  "Template-Terminal": entry(
+    "overlay",
+    Terminal,
+    terminalSchema,
+    {
+      bg: "transparent",
+      title: "terminal",
+      lines: [
+        { at: 0.4, text: "npm run build", kind: "command" },
+        { at: 1.3, text: "Building 14 pages…", kind: "output" },
+        { at: 2.1, text: "Done in 3.2s", kind: "success" },
+        { at: 2.8, text: "npm run deploy", kind: "command" },
+      ],
+    },
+    4.5,
+  ),
+  "Template-Gauge": entry(
+    "overlay",
+    Gauge,
+    gaugeSchema,
+    { bg: "transparent", label: "Difficulty", value: 72, reading: "Harder than it looks", low: "Easy", high: "Hard" },
+    3.5,
+  ),
+  "Template-PriceBreakdown": entry(
+    "overlay",
+    PriceBreakdown,
+    priceBreakdownSchema,
+    {
+      bg: "transparent",
+      title: "What it costs to do it yourself",
+      items: [
+        { label: "Editing app", amount: 15 },
+        { label: "Caption tool", amount: 10 },
+        { label: "Stock music", amount: 17 },
+      ],
+      prefix: "$",
+      suffix: "/mo",
+      decimals: 0,
+      totalLabel: "Total",
+      stagger: 0.45,
+    },
     4.5,
   ),
   "Template-SearchBar": entry(
@@ -406,6 +487,83 @@ export const LANDSCAPE_CLIP_DEFAULTS: LandscapeClipProps = {
   progress: true,
   zooms: [{ at: 4.8, seconds: 3, x: 0.5, y: 0.3, scale: 1.25 }],
   captions: "",
+  seconds: 0,
+};
+
+export const DUET_DEFAULTS: DuetProps = {
+  face: { src: "", focusY: 0.3, zoom: 1.15 },
+  side: "left",
+  you: "Me",
+  clip: { src: "", label: "@creator", focusX: 0.5, focusY: 0.3, zoom: 1.15, start: 0, speed: 1, sound: false },
+  title: "Wait for *the ending*",
+  captions: "",
+  seconds: 0,
+};
+
+export const BEFORE_AFTER_DEFAULTS: BeforeAfterProps = {
+  sfx: true,
+  before: { src: "", label: "Before", focusX: 0.5, focusY: 0.5 },
+  after: { src: "", label: "After", focusX: 0.5, focusY: 0.5 },
+  start: 1,
+  slides: [
+    { at: 2.2, x: 0.5, seconds: 1.2 },
+    { at: 4.8, x: 0, seconds: 1 },
+    { at: 7.8, x: 0.5, seconds: 0.8 },
+  ],
+  voice: "",
+  hook: { text: "Same room, *one weekend*", seconds: 2 },
+  captions: "",
+  captionTop: 1300,
+  seconds: 0,
+};
+
+export const B_ROLL_DEFAULTS: BRollProps = {
+  sfx: true,
+  face: { src: "", focusY: 0.3, zoom: 1 },
+  cutaways: [
+    { at: 2.2, seconds: 2.4, src: "", style: "split", motion: "in", label: "Your B-roll here" },
+    { at: 4.8, seconds: 2.6, src: "", style: "full", motion: "left", label: "" },
+    { at: 7.8, seconds: 2.0, src: "", style: "split", motion: "out", label: "" },
+  ],
+  hook: { text: "How it *started*", seconds: 2 },
+  captions: "",
+  captionTop: 880,
+  seconds: 0,
+};
+
+// The sample scroll and tap land on the stand-in page: its plans section is at the bottom.
+export const PHONE_DEMO_DEFAULTS: PhoneDemoProps = {
+  sfx: true,
+  face: { src: "", focusY: 0.3, zoom: 1.4 },
+  screen: { src: "", focusY: 0, start: 0, speed: 1, sound: false },
+  shows: [{ from: 2.2, to: 7.6 }],
+  side: "right",
+  scroll: [
+    { at: 3.6, y: 0.5, seconds: 1 },
+    { at: 5.4, y: 1, seconds: 1 },
+  ],
+  zooms: [],
+  taps: [{ at: 6.6, x: 0.73, y: 0.84 }],
+  hook: { text: "The app I *can't stop using*", seconds: 2 },
+  captions: "",
+  captionTop: 1290,
+  seconds: 0,
+};
+
+export const LISTICLE_DEFAULTS: ListicleProps = {
+  sfx: true,
+  face: { src: "", focusY: 0.3, zoom: 1 },
+  title: "3 edits that *keep people watching*",
+  titleSeconds: 2,
+  items: [
+    { at: 2.2, text: "Cut the first second" },
+    { at: 4.8, text: "Caption everything" },
+    { at: 7.8, text: "End on a question" },
+  ],
+  countdown: false,
+  itemTop: 960,
+  captions: "",
+  captionTop: 1150,
   seconds: 0,
 };
 

@@ -3,7 +3,12 @@ import { Composition, Folder } from "remotion";
 import { GraphicFolders } from "../shared/register";
 import { FPS, HEIGHT, WIDTH } from "../shared/theme";
 import { Ad15, ad15Schema, calcAd15 } from "./Ad15";
+import { BRoll, bRollSchema, calcBRoll } from "./layouts/BRoll";
+import { BeforeAfter, beforeAfterSchema, calcBeforeAfter } from "./layouts/BeforeAfter";
 import { DemoSplit, calcDemoSplit, demoSplitSchema } from "./layouts/DemoSplit";
+import { Duet, calcDuet, duetSchema } from "./layouts/Duet";
+import { Listicle, calcListicle, listicleSchema } from "./layouts/Listicle";
+import { PhoneDemo, calcPhoneDemo, phoneDemoSchema } from "./layouts/PhoneDemo";
 import { FaceBubble, calcFaceBubble, faceBubbleSchema } from "./layouts/FaceBubble";
 import { GreenScreen, calcGreenScreen, greenScreenSchema } from "./layouts/GreenScreen";
 import { LandscapeClip, calcLandscapeClip, landscapeClipSchema } from "./layouts/LandscapeClip";
@@ -11,11 +16,16 @@ import { TwoUp, calcTwoUp, twoUpSchema } from "./layouts/TwoUp";
 import { TemplatePreview, templatePreviewSchema } from "./Preview";
 import {
   AD15_DEFAULTS,
+  BEFORE_AFTER_DEFAULTS,
+  B_ROLL_DEFAULTS,
   DEMO_FULL_DEFAULTS,
   DEMO_SPLIT_DEFAULTS,
+  DUET_DEFAULTS,
   FACE_BUBBLE_DEFAULTS,
   GREEN_SCREEN_DEFAULTS,
   LANDSCAPE_CLIP_DEFAULTS,
+  LISTICLE_DEFAULTS,
+  PHONE_DEMO_DEFAULTS,
   TEMPLATES,
   TWO_UP_DEFAULTS,
   TemplateId,
@@ -101,6 +111,61 @@ export const TemplateCompositions: React.FC = () => (
         schema={twoUpSchema}
         defaultProps={TWO_UP_DEFAULTS}
         calculateMetadata={calcTwoUp}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-Duet"
+        component={Duet}
+        schema={duetSchema}
+        defaultProps={DUET_DEFAULTS}
+        calculateMetadata={calcDuet}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-BeforeAfter"
+        component={BeforeAfter}
+        schema={beforeAfterSchema}
+        defaultProps={BEFORE_AFTER_DEFAULTS}
+        calculateMetadata={calcBeforeAfter}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-BRoll"
+        component={BRoll}
+        schema={bRollSchema}
+        defaultProps={B_ROLL_DEFAULTS}
+        calculateMetadata={calcBRoll}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-PhoneDemo"
+        component={PhoneDemo}
+        schema={phoneDemoSchema}
+        defaultProps={PHONE_DEMO_DEFAULTS}
+        calculateMetadata={calcPhoneDemo}
+        durationInFrames={10 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="Template-Listicle"
+        component={Listicle}
+        schema={listicleSchema}
+        defaultProps={LISTICLE_DEFAULTS}
+        calculateMetadata={calcListicle}
         durationInFrames={10 * FPS}
         fps={FPS}
         width={WIDTH}
