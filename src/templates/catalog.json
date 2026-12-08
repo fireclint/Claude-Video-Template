@@ -1,0 +1,596 @@
+{
+  "Template-Ad15": {
+    "name": "15-second ad",
+    "kind": "ad",
+    "about": "A complete ad with no filming: hook, old way vs new way, proof, offer, call to action. Each scene swipes up into the next, with a whoosh.",
+    "props": [
+      "hook",
+      "compare",
+      "proof",
+      "offer",
+      "end",
+      "seconds per scene",
+      "sfx"
+    ],
+    "poster": 11,
+    "scenes": [
+      {
+        "key": "hook",
+        "name": "Hook",
+        "what": "The problem or the payoff, already on screen at frame 0",
+        "seconds": 2.3
+      },
+      {
+        "key": "compare",
+        "name": "Old way vs new way",
+        "what": "The problems crossed out, the fixes ticked in",
+        "seconds": 3.9
+      },
+      {
+        "key": "proof",
+        "name": "Proof",
+        "what": "A number you can stand behind, with its source",
+        "seconds": 2.6
+      },
+      {
+        "key": "offer",
+        "name": "Offer",
+        "what": "Product, old price struck, new price, what's included",
+        "seconds": 3.9
+      },
+      {
+        "key": "end",
+        "name": "The ask",
+        "what": "Your name and the button, tapped once",
+        "seconds": 2.3
+      }
+    ]
+  },
+  "Template-DemoSplit": {
+    "name": "Demo + face (windowed)",
+    "kind": "layout",
+    "poster": 7.4,
+    "about": "Your screen recording in a browser-style window on top, you talking below. A hook on screen from the first frame, numbered steps, zooms into the screen, tap ripples and captions. Point it at your two files and it sizes itself to them.",
+    "props": [
+      "face video",
+      "screen recording",
+      "hook",
+      "steps (text + at)",
+      "zooms",
+      "taps",
+      "captions",
+      "seam"
+    ]
+  },
+  "Template-DemoFull": {
+    "name": "Demo + face (full bleed)",
+    "kind": "layout",
+    "poster": 7.4,
+    "about": "The same, with your screen recording filling the top edge to edge, cropped to fit. Pick which side of a wide recording to keep, and zoom in where it matters.",
+    "props": [
+      "face video",
+      "screen recording",
+      "focus x / y",
+      "hook",
+      "steps",
+      "zooms",
+      "taps",
+      "captions",
+      "seam"
+    ]
+  },
+  "Template-GreenScreen": {
+    "name": "Green screen",
+    "kind": "layout",
+    "poster": 5.6,
+    "about": "You, cut out of your own background, talking in front of what you're talking about: a screenshot, a page, a chart or a video. Tall screenshots scroll as you talk. No green screen needed: the cutout comes from your normal footage.",
+    "props": [
+      "cutout + footage",
+      "background (picture or video)",
+      "scale / position",
+      "scroll",
+      "zooms",
+      "taps",
+      "hook",
+      "captions"
+    ]
+  },
+  "Template-FaceBubble": {
+    "name": "Face bubble",
+    "kind": "layout",
+    "poster": 6.4,
+    "about": "What you're showing fills the frame, and you talk over it from a round bubble in a corner that can glide out of the way. For phone screen recordings, walkthroughs and reactions.",
+    "props": [
+      "face video",
+      "content (recording or picture)",
+      "bubble size / shape / corner",
+      "moves",
+      "scroll",
+      "zooms",
+      "taps",
+      "steps",
+      "hook",
+      "captions"
+    ]
+  },
+  "Template-LandscapeClip": {
+    "name": "Landscape clip",
+    "kind": "layout",
+    "poster": 3.0,
+    "about": "A horizontal clip (podcast, interview, YouTube) made vertical: full width in the middle over a blurred copy of itself, a title above, captions below and a progress bar.",
+    "props": [
+      "clip",
+      "shape",
+      "title",
+      "label",
+      "backdrop",
+      "punch-ins",
+      "progress",
+      "captions"
+    ]
+  },
+  "Template-TwoUp": {
+    "name": "Two-up",
+    "kind": "layout",
+    "poster": 6.0,
+    "about": "Two people stacked for podcast and interview clips. Name tags, and whoever is talking gets the accent while the other dims. Two camera files, or one wide shot cropped twice.",
+    "props": [
+      "top / bottom video",
+      "names",
+      "focus x / y + zoom",
+      "speakers (who + at)",
+      "dim",
+      "hook",
+      "captions",
+      "seam"
+    ]
+  },
+  "Template-LowerThird": {
+    "name": "Lower third",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A name tag that slides out of an accent bar. Introduce yourself, a guest or a product.",
+    "props": [
+      "name",
+      "title",
+      "y"
+    ]
+  },
+  "Template-Sticker": {
+    "name": "Sticker",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A tilted label that slaps on: Part 2, New, Wait for it.",
+    "props": [
+      "text",
+      "tone",
+      "x",
+      "y",
+      "rotate",
+      "size"
+    ]
+  },
+  "Template-CtaButton": {
+    "name": "Call-to-action button",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A button that rises in and gets tapped once. Match its words to the platform's button.",
+    "props": [
+      "label",
+      "sub",
+      "y",
+      "pressAt"
+    ]
+  },
+  "Template-Callout": {
+    "name": "Callout",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "Points at something in the frame (a product in your hand, a button on screen) with a dot, a line and a label.",
+    "props": [
+      "x",
+      "y",
+      "label",
+      "side",
+      "rise"
+    ]
+  },
+  "Template-WordSlam": {
+    "name": "Word slam",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "One loud word drops onto the screen, hits with a shake and a burst of lines, and holds. For the beat that needs a punch.",
+    "props": [
+      "text",
+      "tone",
+      "y"
+    ]
+  },
+  "Template-Spotlight": {
+    "name": "Spotlight",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "Everything but one spot goes dark, a ring draws round it and a label says what to look at. For pointing at a detail on screen.",
+    "props": [
+      "x",
+      "y",
+      "radius",
+      "label",
+      "label side"
+    ]
+  },
+  "Template-DayCounter": {
+    "name": "Day counter",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "\"Day 12 of 30\" for a series: the past days fill in, then today lights up. Sits at the top, above you.",
+    "props": [
+      "day",
+      "total",
+      "label",
+      "top"
+    ]
+  },
+  "Template-Stopwatch": {
+    "name": "Stopwatch",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A running timer in the corner that stops on the real time it took, then turns into a tick. Fast-forwards if you want.",
+    "props": [
+      "label",
+      "from",
+      "to",
+      "count seconds",
+      "top"
+    ]
+  },
+  "Template-CommentReply": {
+    "name": "Comment reply",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "The comment you're answering, as a speech bubble above you. Real comments only, word for word.",
+    "props": [
+      "label",
+      "username",
+      "text",
+      "top",
+      "rotate"
+    ]
+  },
+  "Template-FollowPrompt": {
+    "name": "Follow prompt",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "Your name and handle on a card that rises in, and a Follow button that gets pressed.",
+    "props": [
+      "name",
+      "handle",
+      "avatar",
+      "button",
+      "done",
+      "press at",
+      "top"
+    ]
+  },
+  "Template-PriceTag": {
+    "name": "Price tag",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A price tag that drops in on its string and swings to a stop, with the old price struck through if there really was one.",
+    "props": [
+      "price",
+      "was",
+      "label",
+      "tone",
+      "x",
+      "y"
+    ]
+  },
+  "Template-Rating": {
+    "name": "Star rating",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "The score counts up while five stars fill to the exact fraction. Real ratings only, with where they're from.",
+    "props": [
+      "score",
+      "label",
+      "source",
+      "top"
+    ]
+  },
+  "Template-ArrowPoint": {
+    "name": "Hand-drawn arrow",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A label writes itself on in marker and an arrow draws from it to the point you're talking about.",
+    "props": [
+      "label",
+      "from",
+      "to",
+      "bow",
+      "tone",
+      "size"
+    ]
+  },
+  "Template-Stamp": {
+    "name": "Rubber stamp",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A stamp that comes down hard and lands with a jolt: Tested, Approved, Myth.",
+    "props": [
+      "text",
+      "tone",
+      "x",
+      "y",
+      "rotate",
+      "size"
+    ]
+  },
+  "Template-LoadingBar": {
+    "name": "Loading bar",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A progress bar that fills in fits and starts, then turns green with a tick.",
+    "props": [
+      "label",
+      "done",
+      "seconds",
+      "stutter",
+      "top"
+    ]
+  },
+  "Template-Checklist": {
+    "name": "Checklist",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "Benefits or what's included, each ticked off as you say it. Sits on the split panel above you.",
+    "props": [
+      "title",
+      "items (text + at)",
+      "top"
+    ]
+  },
+  "Template-StatReveal": {
+    "name": "Stat reveal",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "A big number counts up and lands, with its label and source line. Proof before the ask.",
+    "props": [
+      "to",
+      "from",
+      "prefix",
+      "suffix",
+      "decimals",
+      "label",
+      "source",
+      "color"
+    ]
+  },
+  "Template-QuoteCard": {
+    "name": "Quote card",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "A real review or press quote, word for word: stars fill in, then the words, then who said it.",
+    "props": [
+      "quote",
+      "name",
+      "detail",
+      "stars",
+      "readSeconds"
+    ]
+  },
+  "Template-Steps": {
+    "name": "How it works",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "Numbered steps joined by a line that fills as you reach each one.",
+    "props": [
+      "title",
+      "steps (text + at)",
+      "top"
+    ]
+  },
+  "Template-ChatBubbles": {
+    "name": "Chat bubbles",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "A text conversation, typing dots and all, for story-led hooks.",
+    "props": [
+      "messages (from + text + at)",
+      "top",
+      "bottom"
+    ]
+  },
+  "Template-Notifications": {
+    "name": "Notification stack",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "Phone-style notifications drop in one after another, pushing the older ones down. Use real ones only.",
+    "props": [
+      "app",
+      "items (title + body + at)",
+      "top"
+    ]
+  },
+  "Template-Poll": {
+    "name": "Poll",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "\"This or that?\": the choices appear, then the results fill in and the winner gets a tick. Percentages from a real poll only.",
+    "props": [
+      "question",
+      "options (text + percent)",
+      "reveal at",
+      "top"
+    ]
+  },
+  "Template-TagCloud": {
+    "name": "Tag cloud",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "Keywords pop in one after another as pills and settle into rows. *Starred* ones fill with the accent.",
+    "props": [
+      "title",
+      "tags",
+      "stagger",
+      "top"
+    ]
+  },
+  "Template-SearchBar": {
+    "name": "Search bar",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "A search box types itself and drops its suggestions. A hook for what everyone's searching for.",
+    "props": [
+      "query",
+      "suggestions",
+      "type seconds",
+      "top"
+    ]
+  },
+  "Template-BlockWipe": {
+    "name": "Block wipe",
+    "kind": "overlay",
+    "preview": "transition",
+    "poster": 0.28,
+    "about": "Slanted color bands sweep across and off again. Fully covered from 0.27 to 0.7 seconds: cut at 0.5.",
+    "props": [
+      "direction"
+    ]
+  },
+  "Template-IrisWipe": {
+    "name": "Iris wipe",
+    "kind": "overlay",
+    "preview": "transition",
+    "poster": 0.3,
+    "about": "A circle closes in from any point and opens again, trailing an accent ring. Fully covered at 0.5 seconds: cut there.",
+    "props": [
+      "x",
+      "y"
+    ]
+  },
+  "Template-Headline": {
+    "name": "Headline",
+    "kind": "insert",
+    "about": "A full-screen line popping in word by word, with accent, red and green boxes. Opens an ad or breaks up a talk.",
+    "props": [
+      "text",
+      "sub",
+      "landed"
+    ]
+  },
+  "Template-Comparison": {
+    "name": "Old way vs new way",
+    "kind": "insert",
+    "about": "Two columns: the problems crossed out, then the fixes ticked in.",
+    "props": [
+      "title",
+      "left (label + items)",
+      "right (label + items)",
+      "stagger"
+    ]
+  },
+  "Template-Offer": {
+    "name": "Offer",
+    "kind": "insert",
+    "about": "The product, a struck-through old price, the new price slamming in, what's included, and the button.",
+    "props": [
+      "eyebrow",
+      "product",
+      "price",
+      "was",
+      "note",
+      "features",
+      "cta",
+      "pressAt"
+    ]
+  },
+  "Template-BarChart": {
+    "name": "Bar chart",
+    "kind": "insert",
+    "about": "Bars grow one after another with their values counting, the one that matters in your accent.",
+    "props": [
+      "title",
+      "bars (label + value + highlight)",
+      "prefix",
+      "suffix",
+      "decimals",
+      "source"
+    ]
+  },
+  "Template-ListicleNumber": {
+    "name": "Countdown number",
+    "kind": "insert",
+    "about": "For top-5 videos: the number slams onto an accent block, then the title.",
+    "props": [
+      "number",
+      "total",
+      "title",
+      "sub"
+    ]
+  },
+  "Template-DonutChart": {
+    "name": "Donut chart",
+    "kind": "insert",
+    "about": "One percentage as a ring that fills while the number counts up in its middle, with a source line.",
+    "props": [
+      "title",
+      "percent",
+      "label",
+      "source"
+    ]
+  },
+  "Template-LineChart": {
+    "name": "Line chart",
+    "kind": "insert",
+    "about": "A line draws itself from zero through each point, and the latest value gets called out. For growth over time.",
+    "props": [
+      "title",
+      "points (label + value)",
+      "prefix",
+      "suffix",
+      "source"
+    ]
+  },
+  "Template-MythFact": {
+    "name": "Myth vs fact",
+    "kind": "insert",
+    "about": "A card states the myth, then flips over to the fact.",
+    "props": [
+      "myth",
+      "fact",
+      "flip at",
+      "source"
+    ]
+  },
+  "Template-Timeline": {
+    "name": "Timeline",
+    "kind": "insert",
+    "about": "A line runs down the screen and each moment lands on it in turn, ending on where things stand now.",
+    "props": [
+      "title",
+      "events (date + text)",
+      "stagger"
+    ]
+  },
+  "Template-Ranking": {
+    "name": "Top 5 ranking",
+    "kind": "insert",
+    "about": "A ranked list filled in from the bottom up, saving number one for last.",
+    "props": [
+      "title",
+      "items (best first)",
+      "stagger"
+    ]
+  },
+  "Template-ChapterTitle": {
+    "name": "Chapter title",
+    "kind": "insert",
+    "about": "A title card between sections: a huge outlined number rises behind \"Part 2\" and the chapter's name.",
+    "props": [
+      "label",
+      "number",
+      "title"
+    ]
+  }
+}

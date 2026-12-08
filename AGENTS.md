@@ -37,6 +37,8 @@ node scripts/track-face.mjs <video>              # where the face is (macOS), fo
 node scripts/sharpest-frames.mjs <video>         # crispest frames, for thumbnails
 node scripts/contact-sheet.mjs <file> <out.png> <columns> <width> <seconds…>  # grid of frames
 node scripts/capture-page.mjs <url> <out.png>    # screenshot of a web page, for on-screen sources
+./render.sh templates [<id>]                     # the template library: the 15-second ad, the layouts, every overlay and scene
+node scripts/template-gallery.mjs [<id>|--page]  # preview videos of the templates and a gallery page, in out/templates/gallery/
 ```
 
 ## Layout
@@ -48,6 +50,7 @@ One name per video, used everywhere:
 - `src/<video>/`: `plan.ts` (timing, layouts, graphics, camera, sound effects), `graphics/`, `data/` (generated)
 - `out/<video>/`: finished files
 - `public/sfx/`: sound effects
+- `src/templates/`: ready-made templates for ads, Shorts and Reels (see "Templates")
 - `src/shared/`: `theme.ts` (the look), `layout.tsx` (FACE/SPLIT/FULL), the pieces below, `fx.tsx` (camera moves, footage, cutout layer), `cues.ts`, `MarkerCaptions.tsx`, `Kinetic.tsx`, `cover.tsx`, `faces.tsx`, and the paint-pen kit in `ink.tsx` and `ScribbleWipe.tsx`
 
 `src/starter/` is the template: a 10-second video that shows every piece and all three layouts. Its footage is a generated silhouette (with the macOS `say` voice), made by `npm run starter`, so it holds nothing real. `render.sh` makes it if it's missing.
@@ -73,6 +76,29 @@ The pieces, all in `src/shared/`:
 - `ScreenInsert`: a full-screen screen recording, muted and sped up to fit, with a label.
 - `Receipts`: two cropped screenshots (from `capture-page.mjs`) with an underline and highlights, for showing a source.
 - `ScribbleWipe`: a marker scribble that covers the frame, to hide a cut.
+
+## Templates
+
+`src/templates/` is a library of ready-made graphics for ads, Shorts and Reels, in Studio's `templates` folder. Each has a zod schema, so its words and numbers can be edited in Studio's right-hand panel and rendered with its Render button. They all read `theme.ts`.
+
+- **Overlays** (transparent, with a `bg` prop like the pieces above): `LowerThird`, `Sticker`, `CtaButton`, `Callout`, `WordSlam`, `Spotlight`, `DayCounter`, `Stopwatch`, `CommentReply`, `FollowPrompt`, `PriceTag`, `Rating`, `ArrowPoint` (a hand-drawn marker arrow from a label to a point), `Stamp` and `LoadingBar` sit over the speaker. `Checklist`, `StatReveal`, `QuoteCard`, `Steps`, `ChatBubbles`, `Notifications`, `Poll`, `SearchBar` and `TagCloud` fill the SPLIT panel (mark them `split: true` in a plan) and stay readable straight over footage too. `Spotlight` dims only on transparent renders; its green-screen version is just the ring and label.
+- **Transitions** (overlays, in `transitions/`): `BlockWipe` and `IrisWipe` run one second and cover the frame completely at frame 15, so a cut between two clips placed there can't be seen. Start one 0.5 s before the cut.
+- **Scenes** (full-screen inserts): `Headline`, `Comparison`, `Offer`, `BarChart`, `ListicleNumber`, `DonutChart`, `LineChart`, `MythFact`, `Timeline`, `Ranking`, `ChapterTitle`. Their text stays inside `ZONE` in `kit.tsx`, the platforms' safe area.
+- **`Ad15`** (`Template-Ad15`): a complete 15-second ad with no footage, built from the same pieces: hook (on screen at frame 0) → old way vs new way → proof → offer → the ask, each scene swiping up into the next. Each scene's length is a prop, and the composition's length follows.
+- **Layouts** (`templates-Layouts`): the user's own footage, framed, as a finished video. Each takes file paths in `public/` and its `calculateMetadata` reads their length and shape, so the video runs as long as the main footage (or `seconds`). With empty paths they use stand-ins (the starter's footage and cutout, `DemoStandIn`, `PageStandIn`), and their sample times are timed to those. They share `layouts/kit.tsx`: a `hook` on screen at frame 0, numbered `steps`, `zooms` and `taps` whose `x`/`y` run 0-1 across the picture (so they hold however it's cropped), `scroll` for tall screenshots, and `captions`, a word-timed `.json` in `public/` (copy the video's checked `captions.json` there). Take times from cues, and zoom and tap times from the recording itself. Check any screen recording for secrets before it goes in `public/`.
+  - `DemoSplit` (`Template-DemoSplit`): a screen recording on top in a browser-style window, the speaker below. A phone recording fills the top instead (`fit: "auto"`).
+  - `DemoFull` (`Template-DemoFull`): the same component with `fit: "fill"`: the recording fills the top edge to edge, cropped; `demo.focusX`/`focusY` pick which part stays.
+  - `GreenScreen` (`Template-GreenScreen`): the speaker's cutout (`person.cutout`, from `scripts/cutout.mjs`) over a picture or video (`background.src`), with `person.footage` for the voice and length. `scale`, `x` and `y` place the person; `scroll` moves a tall screenshot as they talk. macOS only, since the cutout is.
+  - `FaceBubble` (`Template-FaceBubble`): a recording or picture fills the frame (`content.src`) and the speaker talks from a round (or rounded) bubble in a corner; `moves` glides it to another corner on a cue so it doesn't cover what's being shown.
+  - `LandscapeClip` (`Template-LandscapeClip`): a horizontal clip full width in the middle over a blurred copy of itself, a `title` and `label` above (the title is the hook, landed at frame 0), captions below, a progress bar, and `zooms` as punch-ins. For podcast, interview and YouTube clips. Only clips the user owns or has the rights to.
+  - `TwoUp` (`Template-TwoUp`): two people stacked with name tags; `speakers` says who's talking from when, and the other dims. Two camera files, or one wide shot of both with the same `src` in each half and different `focusX` and `zoom`. `sound` picks whose recording's audio plays.
+
+Using them:
+
+- **In a video,** a template goes in that video's `plan.ts` like any graphic: its component, schema and props. Times inside props (`items[].at`, `steps[].at`, `messages[].at`, `pressAt`) are seconds into the clip, so take them from cues: `at("phrase") - start`.
+- **Their props in `registry.ts` are samples** that only show what fits. Replace every word and number with the user's own before rendering anything to post: their script, their real figures with a source, real reviews quoted word for word in `QuoteCard`. Never invent a review, a previous price (`Offer`'s `was`), a statistic, a poll result (`Poll`'s percentages), a notification (`Notifications`), a time (`Stopwatch`), a comment (`CommentReply`), a rating (`Rating`) or a previous price (`PriceTag`'s `was`).
+- **Adding or changing one:** `catalog.json` holds each template's name, kind, description and preview layout (`face`, `split` or `transition`) (and the ad's scene lengths); `registry.ts` lists the same ids with their components, which `tsc` checks. Add a new template to both, then run `node scripts/template-gallery.mjs <id>`.
+- **The gallery** (`node scripts/template-gallery.mjs`) renders a half-size preview of each template, overlays and layouts over the starter's stand-in footage, and builds `out/templates/gallery/index.html` in the theme's colors and fonts. To share or view it as an artifact, publish that folder's files (`index.html`, `video/`, `poster/`), republishing to the same artifact after changes.
 
 ## How a video is put together
 

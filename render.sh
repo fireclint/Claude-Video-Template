@@ -4,6 +4,7 @@
 #   ./render.sh starter               everything for that video
 #   ./render.sh starter final         just the finished video and its thumbnail
 #   ./render.sh starter Starter-Hook  one graphic (any id in that video's Studio folder)
+#   ./render.sh templates            the template library: the 15-second ad, the layouts, every overlay and scene
 #
 # out/<video>/<Name>-FINAL.mp4       the finished video, ready to post (plus a version without captions)
 # out/<video>/<Name>-thumbnail.png   the thumbnail
@@ -35,6 +36,31 @@ case "$VIDEO" in
       render Starter-Final "$OUT/Starter-FINAL-nocaptions.mp4" --props='{"captions":false}' --crf=16
       still Starter-Thumbnail "$OUT/Starter-thumbnail.png"
     }
+    ;;
+  templates)
+    # The template library (src/templates), with whatever props it has in registry.ts. To render one
+    # with your own words, edit them in Studio's right-hand panel and press Render there, or ask Claude
+    # to change them in registry.ts first.
+    if [[ ! -f public/sfx/whoosh.wav ]]; then
+      node scripts/make-starter.mjs
+    fi
+    ids() { node -p "Object.entries(require('./src/templates/catalog.json')).filter(([, t]) => t.kind === '$1').map(([id]) => id).join(' ')"; }
+    read -r -a OVERLAYS <<< "$(ids overlay)"
+    read -r -a INSERTS <<< "$(ids insert)"
+    read -r -a LAYOUTS <<< "$(ids layout)"
+    finals() {
+      render Template-Ad15 "$OUT/Template-Ad15.mp4" --crf=16
+      render Template-Ad15 "$OUT/Template-Ad15-nosfx.mp4" --props='{"sfx":false}' --crf=16
+      for id in ${LAYOUTS[@]+"${LAYOUTS[@]}"}; do render "$id" "$OUT/$id.mp4" --crf=16; done
+    }
+    # One full video on its own (./render.sh templates Template-DemoSplit) renders just that one.
+    for id in Template-Ad15 ${LAYOUTS[@]+"${LAYOUTS[@]}"}; do
+      if [[ "$ONLY" == "$id" ]]; then
+        PICK="$id"
+        finals() { render "$PICK" "$OUT/$PICK.mp4" --crf=16; }
+        ONLY=final
+      fi
+    done
     ;;
   *)
     echo "Unknown video: $VIDEO. Add a case for it in render.sh (copy the starter's)." >&2

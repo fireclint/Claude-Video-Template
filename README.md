@@ -87,6 +87,23 @@ listen for.
 
 Re-cut a video later? Export it again to `inbox/` and tell Claude Code: `I re-cut <name>: inbox/<file>. Re-sync it and fix anything that moved.`
 
+## Templates
+
+`src/templates/` holds ready-made graphics for ads, Shorts and Reels, all in your theme:
+
+- **Overlays** that sit on your footage: a lower third, a sticker, a call-to-action button, a callout, a word slam, a spotlight, a day counter, a stopwatch, a checklist, a stat that counts up, a quote card, "how it works" steps, chat bubbles, a notification stack, a poll, a search bar, a comment reply, a follow prompt, a price tag, a star rating, a hand-drawn arrow, a rubber stamp, a loading bar and a tag cloud.
+- **Transitions** that hide a cut between two clips: a block wipe and an iris wipe.
+- **Full-screen scenes:** a headline, old way vs new way, an offer with its price, a bar chart, a countdown number, a donut chart, a line chart, myth vs fact, a timeline, a top-5 ranking and a chapter title.
+- **A complete 15-second ad** built from them, with no filming: hook, comparison, proof, offer and call to action.
+- **Layouts for your own footage**, each with a hook, captions and zooms, sized to the files you give it:
+  - your screen recording on top and you below, in a window or full bleed;
+  - you cut out in front of a screenshot or video (a green screen without one);
+  - your recording full screen with you in a corner bubble;
+  - a horizontal clip made vertical, with a title;
+  - two people stacked, for podcasts and interviews.
+
+Open them in Studio (`npm run dev`, then the `templates` folder), change the words in the right-hand panel and press Render. Or ask Claude Code to use one in a video, on the words you say. `./render.sh templates` exports them all as files for CapCut, Premiere or Resolve, and `node scripts/template-gallery.mjs` builds a page of looping previews you can publish as an artifact. Their words and numbers are samples: put in your own real ones before you post.
+
 ## Using another AI agent
 
 The template was built around Claude Code, but its instructions are in `AGENTS.md`, a plain-text file that most AI coding agents read on their own. To use a different one, open it in this folder and paste the same prompts:

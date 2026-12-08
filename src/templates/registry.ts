@@ -1,0 +1,428 @@
+import type React from "react";
+import { z } from "zod";
+import { CHANNEL_NAME } from "../shared/theme";
+import type { Ad15Props } from "./Ad15";
+import type { DemoSplitProps } from "./layouts/DemoSplit";
+import type { FaceBubbleProps } from "./layouts/FaceBubble";
+import type { GreenScreenProps } from "./layouts/GreenScreen";
+import type { LandscapeClipProps } from "./layouts/LandscapeClip";
+import type { TwoUpProps } from "./layouts/TwoUp";
+import catalog from "./catalog.json";
+import { ArrowPoint, arrowPointSchema } from "./overlays/ArrowPoint";
+import { Callout, calloutSchema } from "./overlays/Callout";
+import { ChatBubbles, chatBubblesSchema } from "./overlays/ChatBubbles";
+import { Checklist, checklistSchema } from "./overlays/Checklist";
+import { CommentReply, commentReplySchema } from "./overlays/CommentReply";
+import { CtaButton, ctaButtonSchema } from "./overlays/CtaButton";
+import { FollowPrompt, followPromptSchema } from "./overlays/FollowPrompt";
+import { LoadingBar, loadingBarSchema } from "./overlays/LoadingBar";
+import { LowerThird, lowerThirdSchema } from "./overlays/LowerThird";
+import { PriceTag, priceTagSchema } from "./overlays/PriceTag";
+import { QuoteCard, quoteCardSchema } from "./overlays/QuoteCard";
+import { Rating, ratingSchema } from "./overlays/Rating";
+import { StatReveal, statRevealSchema } from "./overlays/StatReveal";
+import { Steps, stepsSchema } from "./overlays/Steps";
+import { DayCounter, dayCounterSchema } from "./overlays/DayCounter";
+import { Notifications, notificationsSchema } from "./overlays/Notifications";
+import { Poll, pollSchema } from "./overlays/Poll";
+import { SearchBar, searchBarSchema } from "./overlays/SearchBar";
+import { Spotlight, spotlightSchema } from "./overlays/Spotlight";
+import { Stamp, stampSchema } from "./overlays/Stamp";
+import { Sticker, stickerSchema } from "./overlays/Sticker";
+import { Stopwatch, stopwatchSchema } from "./overlays/Stopwatch";
+import { TagCloud, tagCloudSchema } from "./overlays/TagCloud";
+import { WordSlam, wordSlamSchema } from "./overlays/WordSlam";
+import { BarChart, barChartSchema } from "./scenes/BarChart";
+import { ChapterTitle, chapterTitleSchema } from "./scenes/ChapterTitle";
+import { Comparison, comparisonSchema } from "./scenes/Comparison";
+import { DonutChart, donutChartSchema } from "./scenes/DonutChart";
+import { Headline, headlineSchema } from "./scenes/Headline";
+import { LineChart, lineChartSchema } from "./scenes/LineChart";
+import { ListicleNumber, listicleNumberSchema } from "./scenes/ListicleNumber";
+import { MythFact, mythFactSchema } from "./scenes/MythFact";
+import { Offer, offerSchema } from "./scenes/Offer";
+import { Ranking, rankingSchema } from "./scenes/Ranking";
+import { Timeline, timelineSchema } from "./scenes/Timeline";
+import { BLOCK_WIPE, BlockWipe, blockWipeSchema } from "./transitions/BlockWipe";
+import { IRIS_WIPE, IrisWipe, irisWipeSchema } from "./transitions/IrisWipe";
+
+// Every template, with sample props. The sample words and numbers only show what fits: replace them
+// with the user's own (their script, their real numbers, their real reviews) before anything is posted.
+//
+// overlay: transparent, to stack over footage (or on the SPLIT panel). Renders as alpha .mov and green screen.
+// insert:  a full-screen scene with its own background. Renders as .mp4.
+//
+// To use one in a video, put it in that video's plan.ts like any other graphic:
+//   "MyVideo-Steps": { kind: "overlay", layer: "front", split: true, start: at("first"), seconds: 4,
+//     component: Steps, schema: stepsSchema, defaultProps: { bg: "transparent", steps: [...] } }
+
+// The overlays and scenes. The full videos (the ad and the layouts) have their own compositions.
+export type TemplateId = Exclude<keyof typeof catalog, "Template-Ad15" | LayoutId>;
+export const LAYOUT_IDS = ["Template-DemoSplit", "Template-DemoFull", "Template-GreenScreen", "Template-FaceBubble", "Template-LandscapeClip", "Template-TwoUp"] as const;
+type LayoutId = (typeof LAYOUT_IDS)[number];
+
+const entry = <S extends z.ZodType>(kind: "overlay" | "insert", component: React.FC<z.infer<S>>, schema: S, defaultProps: z.infer<S>, seconds: number) => ({
+  kind,
+  component: component as unknown,
+  schema,
+  defaultProps: defaultProps as Record<string, unknown>,
+  seconds,
+});
+
+const SAMPLE_SOURCE = "Source: replace with yours";
+
+const COMPARE = {
+  title: "Stop doing it *the hard way*",
+  left: { label: "Old way", items: ["Hours of setup", "Hidden fees", "Stuck on hold"] },
+  right: { label: "New way", items: ["Ready in minutes", "One clear price", "Real people, fast"] },
+};
+
+const OFFER = {
+  eyebrow: "Starter plan",
+  product: "Your Product",
+  price: "$29",
+  was: "$49",
+  note: "per month, cancel anytime",
+  features: ["Everything in one place", "Set up in 5 minutes", "Real support"],
+  cta: "Start free trial",
+};
+
+export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
+  // ── Overlays over the speaker ──────────────────────────────────────────────────────────────
+  "Template-LowerThird": entry("overlay", LowerThird, lowerThirdSchema, { bg: "transparent", name: CHANNEL_NAME, title: "Founder, Your Brand" }, 4),
+  "Template-Sticker": entry("overlay", Sticker, stickerSchema, { bg: "transparent", text: "Part 2", tone: "highlight" }, 3),
+  "Template-CtaButton": entry("overlay", CtaButton, ctaButtonSchema, { bg: "transparent", label: "Shop now", sub: "Tap the button below", pressAt: 1.1 }, 3.5),
+  "Template-Callout": entry("overlay", Callout, calloutSchema, { bg: "transparent", x: 380, y: 980, label: "Fits in a pocket", side: "right", rise: 150 }, 3.5),
+  "Template-WordSlam": entry("overlay", WordSlam, wordSlamSchema, { bg: "transparent", text: "Wait.", tone: "highlight" }, 2.5),
+  "Template-Spotlight": entry("overlay", Spotlight, spotlightSchema, { bg: "transparent", x: 540, y: 565, radius: 260, label: "Watch this spot", labelSide: "below" }, 3.5),
+  "Template-DayCounter": entry("overlay", DayCounter, dayCounterSchema, { bg: "transparent", day: 12, total: 30, label: "30-day challenge" }, 3.5),
+  "Template-Stopwatch": entry("overlay", Stopwatch, stopwatchSchema, { bg: "transparent", label: "Done in", from: 0, to: 47.3, countSeconds: 2.5 }, 4),
+  "Template-CommentReply": entry(
+    "overlay",
+    CommentReply,
+    commentReplySchema,
+    { bg: "transparent", label: "Reply to", username: "@viewer_name", text: "Paste a real comment here, word for word" },
+    4,
+  ),
+  "Template-FollowPrompt": entry(
+    "overlay",
+    FollowPrompt,
+    followPromptSchema,
+    { bg: "transparent", name: CHANNEL_NAME, handle: "@yourhandle", avatar: "", button: "Follow", done: "Following", pressAt: 1.4 },
+    3.5,
+  ),
+  "Template-PriceTag": entry("overlay", PriceTag, priceTagSchema, { bg: "transparent", price: "$29", was: "$49", label: "Launch price", tone: "highlight" }, 3.5),
+  "Template-Rating": entry("overlay", Rating, ratingSchema, { bg: "transparent", score: 4.8, label: "from 2,314 reviews", source: SAMPLE_SOURCE }, 4),
+  "Template-ArrowPoint": entry(
+    "overlay",
+    ArrowPoint,
+    arrowPointSchema,
+    { bg: "transparent", label: "Watch this", from: { x: 250, y: 1100 }, to: { x: 370, y: 640 }, bow: 70, tone: "highlight" },
+    3,
+  ),
+  "Template-Stamp": entry("overlay", Stamp, stampSchema, { bg: "transparent", text: "Tested", tone: "green" }, 3),
+  "Template-LoadingBar": entry("overlay", LoadingBar, loadingBarSchema, { bg: "transparent", label: "Uploading…", done: "Done", seconds: 2.4, stutter: true }, 4),
+
+  // ── Overlays for the SPLIT panel (also readable straight over footage) ─────────────────────
+  "Template-Checklist": entry(
+    "overlay",
+    Checklist,
+    checklistSchema,
+    {
+      bg: "transparent",
+      title: "What you get",
+      items: [
+        { at: 0.6, text: "Set up in *5 minutes*" },
+        { at: 1.4, text: "Works on any phone" },
+        { at: 2.2, text: "Cancel anytime" },
+      ],
+    },
+    4.5,
+  ),
+  "Template-StatReveal": entry(
+    "overlay",
+    StatReveal,
+    statRevealSchema,
+    { bg: "transparent", to: 12000, suffix: "+", label: "hours saved by customers", source: SAMPLE_SOURCE },
+    4,
+  ),
+  "Template-QuoteCard": entry(
+    "overlay",
+    QuoteCard,
+    quoteCardSchema,
+    { bg: "transparent", quote: "Paste a real review here, *word for word.* Short ones hit hardest.", name: "Customer name", detail: "Where it was posted", stars: 5 },
+    5,
+  ),
+  "Template-Steps": entry(
+    "overlay",
+    Steps,
+    stepsSchema,
+    {
+      bg: "transparent",
+      title: "How it works",
+      steps: [
+        { at: 0.5, text: "Pick your plan" },
+        { at: 1.7, text: "Answer *3 quick* questions" },
+        { at: 2.9, text: "Get it at your door" },
+      ],
+    },
+    5,
+  ),
+  "Template-ChatBubbles": entry(
+    "overlay",
+    ChatBubbles,
+    chatBubblesSchema,
+    {
+      bg: "transparent",
+      messages: [
+        { at: 0.9, from: "them", text: "did you try it yet?" },
+        { at: 2.0, from: "me", text: "yeah. took me 5 minutes" },
+        { at: 3.4, from: "them", text: "wait, that's it??" },
+        { at: 4.5, from: "me", text: "that's it." },
+      ],
+    },
+    6,
+  ),
+
+  "Template-Notifications": entry(
+    "overlay",
+    Notifications,
+    notificationsSchema,
+    {
+      bg: "transparent",
+      app: "Your App",
+      items: [
+        { at: 0.3, title: "New sign-up", body: "Someone just joined from your link" },
+        { at: 1.3, title: "New message", body: "Can you send me the link?" },
+        { at: 2.3, title: "New order", body: "Swap these for your real ones" },
+      ],
+    },
+    4.5,
+  ),
+  "Template-Poll": entry(
+    "overlay",
+    Poll,
+    pollSchema,
+    {
+      bg: "transparent",
+      question: "Which would you pick?",
+      options: [
+        { text: "Doing it by hand", percent: 24 },
+        { text: "Letting the app do it", percent: 76 },
+      ],
+      revealAt: 2,
+    },
+    4.5,
+  ),
+  "Template-TagCloud": entry(
+    "overlay",
+    TagCloud,
+    tagCloudSchema,
+    { bg: "transparent", title: "What's inside", tags: ["Hooks", "*Scripts*", "Captions", "B-roll", "Thumbnails", "*Editing*", "Sound", "Posting times"], stagger: 0.18 },
+    4.5,
+  ),
+  "Template-SearchBar": entry(
+    "overlay",
+    SearchBar,
+    searchBarSchema,
+    { bg: "transparent", query: "how to edit videos", suggestions: ["how to edit videos fast", "how to edit videos on your phone", "how to edit videos for shorts"] },
+    4.5,
+  ),
+
+  // ── Transitions: solid at their midpoint, so a cut hides under them ────────────────────────
+  "Template-BlockWipe": entry("overlay", BlockWipe, blockWipeSchema, { bg: "transparent", direction: "right" }, BLOCK_WIPE.frames / 30),
+  "Template-IrisWipe": entry("overlay", IrisWipe, irisWipeSchema, { bg: "transparent", x: 540, y: 565 }, IRIS_WIPE.frames / 30),
+
+  // ── Full-screen scenes ─────────────────────────────────────────────────────────────────────
+  "Template-Headline": entry("insert", Headline, headlineSchema, { text: "Still doing it *by hand?*", sub: "There's a faster way" }, 3),
+  "Template-Comparison": entry("insert", Comparison, comparisonSchema, COMPARE, 5),
+  "Template-Offer": entry("insert", Offer, offerSchema, { ...OFFER, pressAt: 2.6 }, 4.5),
+  "Template-BarChart": entry(
+    "insert",
+    BarChart,
+    barChartSchema,
+    {
+      title: "Hours a week on *busywork*",
+      bars: [
+        { label: "Spreadsheets", value: 6.5 },
+        { label: "Email", value: 4 },
+        { label: "With Your Product", value: 1, highlight: true },
+      ],
+      suffix: " h",
+      decimals: 1,
+      source: SAMPLE_SOURCE,
+    },
+    4.5,
+  ),
+  "Template-ListicleNumber": entry("insert", ListicleNumber, listicleNumberSchema, { number: 3, total: 5, title: "The tool *nobody* talks about", sub: "Save this for later" }, 3.5),
+  "Template-DonutChart": entry("insert", DonutChart, donutChartSchema, { title: "*Most* people get this wrong", percent: 68, label: "said they'd do it again", source: SAMPLE_SOURCE }, 4.5),
+  "Template-LineChart": entry(
+    "insert",
+    LineChart,
+    lineChartSchema,
+    {
+      title: "Sign-ups *took off*",
+      points: [
+        { label: "Jan", value: 120 },
+        { label: "Feb", value: 180 },
+        { label: "Mar", value: 260 },
+        { label: "Apr", value: 410 },
+        { label: "May", value: 640 },
+        { label: "Jun", value: 980 },
+      ],
+      source: SAMPLE_SOURCE,
+    },
+    5,
+  ),
+  "Template-MythFact": entry(
+    "insert",
+    MythFact,
+    mythFactSchema,
+    { myth: "You need expensive gear to make good videos.", fact: "Your phone is enough. Good light matters more than the camera.", flipAt: 1.8 },
+    5,
+  ),
+  "Template-Timeline": entry(
+    "insert",
+    Timeline,
+    timelineSchema,
+    {
+      title: "How we *got here*",
+      events: [
+        { date: "2021", text: "Started in a spare room" },
+        { date: "2023", text: "First 100 customers" },
+        { date: "2025", text: "Launched the app" },
+        { date: "Today", text: "Your next milestone" },
+      ],
+    },
+    5,
+  ),
+  "Template-Ranking": entry(
+    "insert",
+    Ranking,
+    rankingSchema,
+    { title: "My top 5 *time savers*", items: ["Batch your filming", "Write the hook first", "Film in one take, cut later", "Reuse your best formats", "Caption everything"] },
+    5,
+  ),
+  "Template-ChapterTitle": entry("insert", ChapterTitle, chapterTitleSchema, { label: "Part", number: 2, title: "The *setup*" }, 3),
+};
+
+// Each scene's length comes from catalog.json, so the gallery page's timeline always matches the ad.
+const sceneSeconds = (key: string) => {
+  const scene = catalog["Template-Ad15"].scenes.find((s) => s.key === key);
+  if (!scene) throw new Error(`catalog.json's Template-Ad15 has no "${key}" scene`);
+  return scene.seconds;
+};
+
+export const AD15_DEFAULTS: Ad15Props = {
+  sfx: true,
+  hook: { text: "Still doing it *by hand?*", sub: "There's a faster way", landed: true, seconds: sceneSeconds("hook") },
+  compare: { ...COMPARE, seconds: sceneSeconds("compare") },
+  proof: { to: 12000, suffix: "+", label: "hours saved by customers", source: SAMPLE_SOURCE, countSeconds: 1, seconds: sceneSeconds("proof") },
+  offer: { ...OFFER, pressAt: 2.5, seconds: sceneSeconds("offer") },
+  end: { cta: "Start free trial", sub: "Tap the button below", seconds: sceneSeconds("end") },
+};
+
+// ── Layouts ─────────────────────────────────────────────────────────────────────────────────
+// Their samples are timed to the stand-ins: the starter's voice starts new sentences at 2.2s, 4.8s and
+// 7.8s. With real files, set every time to the real moments (from cues, or the recording itself).
+
+// The sample taps and zooms land on the stand-in recording (layouts/DemoStandIn.tsx): the field at
+// 2.0s, the button at 4.3s, the results from 6.2s. With a real recording, set them to its moments.
+export const DEMO_SPLIT_DEFAULTS: DemoSplitProps = {
+  sfx: true,
+  face: { src: "", focusY: 0.3, zoom: 1 },
+  demo: { src: "", fit: "auto", title: "yourapp.example", start: 0, speed: 1, focusX: 0.5, focusY: 0.5, sound: false },
+  seam: 1040,
+  hook: { text: "Here's how it *actually works*", seconds: 2 },
+  steps: [
+    { at: 2.0, text: "Paste your link" },
+    { at: 4.3, text: "Press generate" },
+    { at: 6.3, text: "Pick a result" },
+  ],
+  zooms: [
+    { at: 2.0, seconds: 1.9, x: 0.41, y: 0.4, scale: 1.45 },
+    { at: 6.5, seconds: 3.2, x: 0.5, y: 0.73, scale: 1.4 },
+  ],
+  taps: [
+    { at: 2.0, x: 0.35, y: 0.4 },
+    { at: 4.3, x: 0.681, y: 0.4 },
+  ],
+  captions: "",
+  seconds: 0,
+};
+
+// The same, with the recording filling the top edge to edge.
+export const DEMO_FULL_DEFAULTS: DemoSplitProps = {
+  ...DEMO_SPLIT_DEFAULTS,
+  demo: { ...DEMO_SPLIT_DEFAULTS.demo, fit: "fill", title: "" },
+  seam: 1100,
+  zooms: [
+    { at: 2.0, seconds: 1.9, x: 0.41, y: 0.4, scale: 1.35 },
+    { at: 6.5, seconds: 3.2, x: 0.5, y: 0.73, scale: 1.3 },
+  ],
+};
+
+export const GREEN_SCREEN_DEFAULTS: GreenScreenProps = {
+  sfx: true,
+  person: { cutout: "", footage: "", scale: 0.62, x: 0, y: 0 },
+  background: { src: "", focusX: 0.5, focusY: 0, start: 0, speed: 1, dim: 0 },
+  scroll: [
+    { at: 2.2, y: 0.45, seconds: 1.2 },
+    { at: 4.8, y: 0.85, seconds: 1.2 },
+  ],
+  zooms: [{ at: 7.8, seconds: 2.4, x: 0.5, y: 0.86, scale: 1.3 }],
+  taps: [],
+  hook: { text: "Read *this* first", seconds: 2 },
+  captions: "",
+  captionTop: 1330,
+  seconds: 0,
+};
+
+export const FACE_BUBBLE_DEFAULTS: FaceBubbleProps = {
+  sfx: true,
+  face: { src: "", focusY: 0.3, zoom: 1.5 },
+  content: { src: "", focusX: 0.5, focusY: 0, start: 0, speed: 1, sound: false },
+  bubble: { size: 380, shape: "circle", corner: "bottom-left" },
+  moves: [{ at: 7.8, corner: "top-right" }],
+  scroll: [
+    { at: 2.2, y: 0.45, seconds: 1 },
+    { at: 4.8, y: 0.9, seconds: 1 },
+  ],
+  zooms: [],
+  taps: [{ at: 6.0, x: 0.73, y: 0.84 }],
+  steps: [],
+  hook: { text: "Watch me *fix this page*", seconds: 2 },
+  captions: "",
+  captionTop: 1070,
+  seconds: 0,
+};
+
+export const LANDSCAPE_CLIP_DEFAULTS: LandscapeClipProps = {
+  clip: { src: "", shape: "auto", focusX: 0.5, focusY: 0.3, start: 0, speed: 1 },
+  backdrop: "blur",
+  y: 880,
+  title: "The part *nobody* tells you",
+  label: "Your show · Episode 12",
+  progress: true,
+  zooms: [{ at: 4.8, seconds: 3, x: 0.5, y: 0.3, scale: 1.25 }],
+  captions: "",
+  seconds: 0,
+};
+
+export const TWO_UP_DEFAULTS: TwoUpProps = {
+  top: { src: "", name: "Host", focusX: 0.5, focusY: 0.3, zoom: 1 },
+  bottom: { src: "", name: "Guest", focusX: 0.5, focusY: 0.3, zoom: 1 },
+  sound: "top",
+  seam: 960,
+  speakers: [
+    { at: 0, who: "top" },
+    { at: 4.8, who: "bottom" },
+    { at: 7.8, who: "top" },
+  ],
+  dim: 0.3,
+  hook: { text: "The answer *nobody* expected", seconds: 2 },
+  captions: "",
+  seconds: 0,
+};
+
+export const CATALOG = catalog;

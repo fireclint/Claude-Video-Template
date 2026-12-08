@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video templates</title>
+<meta name="claude:search" content="A gallery of Remotion templates for vertical ads, YouTube Shorts and Reels. Each template plays as a looping 9:16 preview in a phone-shaped frame, with what it is for, the props you can edit and a button that copies its render command. A complete 15-second ad plays at the top beside a clickable scene timeline. Dark editing-suite look; like a motion graphics template library or a storyboard wall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="__FONTS_URL__" rel="stylesheet">
+<style>
+/* VOICE everyday creative tool: quick, confident, practical
+   IDEA an editor's storyboard wall, every template a phone-shaped frame that is playing
+   PICTURE the complete 15-second ad playing large in a phone, beside its five scenes as a clickable timeline
+   COLOUR the videos' own theme: near-black ground, white ink, the accent for actions, highlight kept for the price
+   TYPE the theme's headline face for everything read, its mono face only for ids and commands
+   LAYOUT title across the top; ad phone and timeline side by side (stacked under 760px); a grid of phones per section */
+__THEME_CSS__
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--font),system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-light)}
+code,.mono{font-family:var(--mono),ui-monospace,Menlo,monospace}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{padding-bottom:8px}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.05;letter-spacing:-.025em;font-weight:900;margin:0;text-wrap:balance}
+.lede{font-size:18px;color:var(--muted);max-width:62ch;margin:14px 0 0}
+.lede b{color:var(--text);font-weight:700}
+h2{font-size:30px;line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0;text-wrap:balance}
+h3{font-size:19px;line-height:1.2;font-weight:800;margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.phone{position:relative;aspect-ratio:9/16;border-radius:22px;padding:5px;background:var(--raised);box-shadow:0 0 0 1px var(--line)}
+.phone video{display:block;width:100%;height:100%;object-fit:cover;border-radius:17px;background:#000}
+.hero .phone{border-radius:34px;padding:8px}
+.hero .phone video{border-radius:26px}
+.story p{color:var(--muted);margin:10px 0 0;max-width:58ch}
+.timeline{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px}
+.timeline button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:3.2em minmax(0,1fr);column-gap:14px;row-gap:2px;width:100%;padding:12px 16px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;min-height:44px}
+.timeline button:hover{border-color:var(--muted)}
+.timeline button:focus-visible{outline:3px solid var(--accent-light);outline-offset:2px}
+.timeline .t{grid-row:span 2;font-family:var(--mono),monospace;font-size:14px;color:var(--muted);padding-top:2px;white-space:nowrap}
+.timeline .nm{font-weight:800;font-size:17px}
+.timeline .wh{font-size:14px;color:var(--muted)}
+.timeline .bar{position:absolute;left:0;bottom:0;height:4px;width:var(--w);background:var(--line)}
+.timeline .on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.timeline .on .bar{background:var(--accent)}
+.timeline .on .t{color:var(--accent-light)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:800;font-size:15px;background:var(--accent);color:var(--text)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:700}
+.btn:focus-visible,.copy:focus-visible{outline:3px solid var(--accent-light);outline-offset:2px}
+.note{font-size:14px;color:var(--muted);margin-top:16px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px;padding-top:28px;border-top:1px solid var(--line)}
+.sec-head p{margin:0;color:var(--muted);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,218px),1fr));gap:34px 22px}
+.card{display:flex;flex-direction:column;gap:10px}
+.card .meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:6px}
+.where{font-size:13px;color:var(--accent-light);white-space:nowrap}
+.card p{margin:0;font-size:15px;color:var(--muted)}
+.props{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.props li{font-family:var(--mono),monospace;font-size:13px;padding:3px 8px;border-radius:6px;background:var(--card);border:1px solid var(--line);color:var(--text)}
+.copy{all:unset;box-sizing:border-box;cursor:pointer;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.copy:hover{border-color:var(--muted)}
+.copy code{font-size:13px;overflow-wrap:anywhere}
+.copy span{font-size:13px;font-weight:700;color:var(--accent-light);white-space:nowrap}
+footer{color:var(--muted);font-size:14px;padding-top:0}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero .phone{max-width:300px;margin:0 auto;width:100%}}
+@media(prefers-reduced-motion:reduce){.timeline button,.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top wrap">
+  <h1>Video templates</h1>
+  <p class="lede"><b><span id="count">Fifteen</span> Remotion templates for ads, Shorts and Reels</b>, drawn in your theme. Every preview here is the real render, at half size. Edit the words in Studio, use them in a video, or export them for any editor.</p>
+</header>
+
+<section class="band wrap hero" aria-label="The 15-second ad">
+  <div class="phone"><video id="ad" src="video/Template-Ad15.mp4" poster="poster/Template-Ad15.jpg" muted playsinline loop autoplay controls preload="metadata"></video></div>
+  <div class="story">
+    <h2>A complete 15-second ad, with no filming</h2>
+    <p id="ad-about"></p>
+    <ol class="timeline" id="timeline"></ol>
+    <div class="row">
+      <button class="btn" id="sound" type="button">Play with sound</button>
+      <button class="btn ghost copy-cmd" type="button" data-cmd="./render.sh templates final">Copy render command</button>
+    </div>
+    <p class="note">The words and numbers are samples that show what fits. Swap in your own real ones, with a source for every number, before anything runs.</p>
+  </div>
+</section>
+
+<section class="band wrap">
+  <div class="sec-head"><h2>Layouts</h2><p>Your own footage, framed. Point one at your files and it sizes itself to them; the previews use stand-ins.</p></div>
+  <div class="grid" id="layouts"></div>
+</section>
+
+<section class="band wrap">
+  <div class="sec-head"><h2>Overlays</h2><p>Transparent, so they sit on your footage: over you, or on the split panel above you. Export as a transparent .mov or a green-screen .mp4.</p></div>
+  <div class="grid" id="overlays"></div>
+</section>
+
+<section class="band wrap">
+  <div class="sec-head"><h2>Transitions</h2><p>Cover the frame completely at their midpoint, so a cut between two clips hides under them. Transparent, for your editor's timeline.</p></div>
+  <div class="grid" id="transitions"></div>
+</section>
+
+<section class="band wrap">
+  <div class="sec-head"><h2>Full-screen scenes</h2><p>Cutaways with their own background, inside the platforms' safe area. Use one to hide a cut, or chain them into an ad.</p></div>
+  <div class="grid" id="scenes"></div>
+</section>
+
+
+<footer class="band wrap">Rebuild this page after changing a template or your theme: <code>node scripts/template-gallery.mjs</code></footer>
+
+<script>
+{
+  const CATALOG = __CATALOG__;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const fmt = (s) => `0:${String(Math.floor(s)).padStart(2, "0")}`;
+  const WHERE = { face: "Over you", split: "On the split panel", transition: "Between two clips" };
+  const where = (t) => (t.kind === "overlay" ? WHERE[t.preview] || "Overlay" : t.kind === "layout" ? "Your footage" : "Full screen");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const entries = Object.entries(CATALOG);
+
+  const card = ([id, t]) => `<article class="card">
+    <div class="phone"><video muted playsinline loop preload="none" poster="poster/${esc(id)}.jpg" data-src="video/${esc(id)}.mp4" aria-label="${esc(t.name)} preview"></video></div>
+    <div class="meta"><h3>${esc(t.name)}</h3><span class="where">${esc(where(t))}</span></div>
+    <p>${esc(t.about)}</p>
+    <ul class="props">${t.props.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+    <button class="copy copy-cmd" type="button" data-cmd="./render.sh templates ${esc(id)}" title="Copy the command that renders this template"><code>${esc(id)}</code><span>Copy</span></button>
+  </article>`;
+
+  document.getElementById("layouts").innerHTML = entries.filter(([, t]) => t.kind === "layout").map(card).join("");
+  document.getElementById("overlays").innerHTML = entries.filter(([, t]) => t.kind === "overlay" && t.preview !== "transition").map(card).join("");
+  document.getElementById("transitions").innerHTML = entries.filter(([, t]) => t.preview === "transition").map(card).join("");
+  document.getElementById("scenes").innerHTML = entries.filter(([, t]) => t.kind === "insert").map(card).join("");
+  const words = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
+  document.getElementById("count").textContent = words[entries.length] || String(entries.length);
+
+  const ad = CATALOG["Template-Ad15"];
+  const video = document.getElementById("ad");
+  document.getElementById("ad-about").textContent = ad.about;
+  const total = ad.scenes.reduce((a, s) => a + s.seconds, 0);
+  let t0 = 0;
+  document.getElementById("timeline").innerHTML = ad.scenes
+    .map((s) => {
+      const start = t0;
+      t0 += s.seconds;
+      return `<li><button type="button" data-start="${start}" data-end="${t0}"><span class="t">${fmt(start)}</span><span class="nm">${esc(s.name)}</span><span class="wh">${esc(s.what)}</span><span class="bar" style="--w:${((s.seconds / total) * 100).toFixed(1)}%"></span></button></li>`;
+    })
+    .join("");
+  const steps = [...document.querySelectorAll("#timeline button")];
+  const mark = () => {
+    const t = video.currentTime;
+    for (const b of steps) b.classList.toggle("on", t >= +b.dataset.start && t < +b.dataset.end);
+  };
+  video.addEventListener("timeupdate", mark);
+  for (const b of steps) {
+    b.addEventListener("click", () => {
+      video.currentTime = +b.dataset.start + 0.05;
+      video.play().catch(() => {});
+      mark();
+    });
+  }
+  if (reduce) video.removeAttribute("autoplay");
+  const sound = document.getElementById("sound");
+  sound.addEventListener("click", () => {
+    video.muted = !video.muted;
+    if (!video.muted) {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+    sound.textContent = video.muted ? "Play with sound" : "Mute";
+  });
+  video.addEventListener("volumechange", () => (sound.textContent = video.muted ? "Play with sound" : "Mute"));
+
+  // Grid previews load and play only while on screen. With reduced motion they wait for a click.
+  const clips = [...document.querySelectorAll(".grid video")];
+  const load = (v) => {
+    if (!v.src) v.src = v.dataset.src;
+  };
+  if (reduce) {
+    for (const v of clips) {
+      v.controls = true;
+      v.preload = "none";
+      v.addEventListener("play", () => load(v), { once: true });
+    }
+  } else if ("IntersectionObserver" in window) {
+    const watcher = new IntersectionObserver(
+      (items) => {
+        for (const it of items) {
+          const v = it.target;
+          if (it.isIntersecting) {
+            load(v);
+            v.play().catch(() => {});
+          } else v.pause();
+        }
+      },
+      { rootMargin: "120px 0px" },
+    );
+    for (const v of clips) watcher.observe(v);
+  } else {
+    for (const v of clips) {
+      load(v);
+      v.autoplay = true;
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".copy-cmd");
+    if (!b) return;
+    const label = b.querySelector("span") || b;
+    const before = label.textContent;
+    const done = (msg) => {
+      label.textContent = msg;
+      setTimeout(() => (label.textContent = before), 1400);
+    };
+    try {
+      navigator.clipboard.writeText(b.dataset.cmd).then(() => done("Copied"), () => done(b.dataset.cmd));
+    } catch {
+      done(b.dataset.cmd);
+    }
+  });
+}
+</script>
+</body>
+</html>

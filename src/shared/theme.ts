@@ -6,8 +6,8 @@
 
 // PLACEHOLDER fonts. Any Google Font works: swap the two import lines for your own
 // (e.g. "@remotion/google-fonts/Montserrat") and list only weights that font actually has.
-import { loadFont as loadHeadline } from "@remotion/google-fonts/Inter"; // PLACEHOLDER: headlines and captions
-import { loadFont as loadMono } from "@remotion/google-fonts/RobotoMono"; // PLACEHOLDER: numbers, code and labels
+import { loadFont as loadHeadline } from "@remotion/google-fonts/Montserrat"; // PLACEHOLDER: headlines and captions
+import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono"; // PLACEHOLDER: numbers, code and labels
 
 // PLACEHOLDER: the name on the end card.
 export const CHANNEL_NAME = "Your Name";
@@ -25,14 +25,14 @@ export const { fontFamily: MONO } = loadMono("normal", {
 
 export const C = {
   // PLACEHOLDER. Backgrounds, panels, cards, and the outline around text over footage.
-  bg: "#111111",
+  bg: "#0B1020",
   // PLACEHOLDER. Text on the background.
   text: "#FFFFFF",
   // PLACEHOLDER. The accent: emphasis, highlights, the word being spoken. White text sits on it,
   // so pick one dark enough for that.
-  accent: "#FF5A36",
+  accent: "#2F6BFF",
   // PLACEHOLDER. A lighter accent for small text on the background (labels, source lines).
-  accentLight: "#FF9C85",
+  accentLight: "#8FB0FF",
   // PLACEHOLDER. Rare: only "it worked" or money moments.
   highlight: "#FFD23F",
   // States such as errors, success and warnings.
@@ -40,10 +40,10 @@ export const C = {
   green: "#22C55E",
   amber: "#F59E0B",
   // Neutrals for cards, borders and quiet text. Keep them close to `bg`.
-  card: "#1C1C1C",
-  cardRaised: "#262626",
-  line: "#333333",
-  muted: "#9A9A9A",
+  card: "#141B30",
+  cardRaised: "#1C2440",
+  line: "#2A3352",
+  muted: "#8A93AD",
   // The green-screen background for graphics rendered on green. Leave it.
   chroma: "#00FF00",
 };

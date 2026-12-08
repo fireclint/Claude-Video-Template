@@ -31,7 +31,7 @@ const charWidth = (ch: string) => {
   if (/[a-z]/.test(ch)) return 0.56;
   return 0.62;
 };
-const widthEm = (s: string) => [...s].reduce((a, ch) => a + charWidth(ch), 0);
+export const widthEm = (s: string) => [...s].reduce((a, ch) => a + charWidth(ch), 0);
 
 const MAX_WIDTH = 940;
 const MAX_HEIGHT = 660;
