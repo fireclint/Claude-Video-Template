@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition, Folder } from "remotion";
+import { LIGHT_MUSIC, Music, NO_MUSIC } from "../shared/Music";
 import { GraphicFolders } from "../shared/register";
 import { FPS, HEIGHT, WIDTH } from "../shared/theme";
 import { Ad15, ad15Schema, calcAd15 } from "./Ad15";
@@ -9,7 +10,7 @@ import { Captions, calcCaptions, captionsSchema } from "./layouts/Captions";
 import { ChatStory, calcChatStory, chatStorySchema } from "./layouts/ChatStory";
 import { DayInLife, calcDayInLife, dayInLifeSchema } from "./layouts/DayInLife";
 import { FacelessStory, calcFacelessStory, facelessStorySchema } from "./layouts/FacelessStory";
-import { FreezeFrame, calcFreezeFrame, freezeFrameSchema } from "./layouts/FreezeFrame";
+import { FreezeFrame, calcFreezeFrame, freezeFrameSchema, shiftByFreezes } from "./layouts/FreezeFrame";
 import { HowTo, calcHowTo, howToSchema } from "./layouts/HowTo";
 import { PhotoDump, calcPhotoDump, photoDumpSchema } from "./layouts/PhotoDump";
 import { Quiz, calcQuiz, quizSchema } from "./layouts/Quiz";
@@ -25,10 +26,18 @@ import { FaceBubble, calcFaceBubble, faceBubbleSchema } from "./layouts/FaceBubb
 import { GreenScreen, calcGreenScreen, greenScreenSchema } from "./layouts/GreenScreen";
 import { LandscapeClip, calcLandscapeClip, landscapeClipSchema } from "./layouts/LandscapeClip";
 import { TwoUp, calcTwoUp, twoUpSchema } from "./layouts/TwoUp";
+import { BackdropSwap, backdropSwapSchema, calcBackdropSwap } from "./layouts/BackdropSwap";
+import { ClipCarousel, calcClipCarousel, clipCarouselSchema } from "./layouts/ClipCarousel";
+import { GridDive, calcGridDive, gridDiveSchema } from "./layouts/GridDive";
+import { PickOne, calcPickOne, pickOneSchema } from "./layouts/PickOne";
 import { TemplatePreview, templatePreviewSchema } from "./Preview";
 import {
   AD15_DEFAULTS,
   AUDIOGRAM_DEFAULTS,
+  BACKDROP_SWAP_DEFAULTS,
+  CLIP_CAROUSEL_DEFAULTS,
+  GRID_DIVE_DEFAULTS,
+  PICK_ONE_DEFAULTS,
   CAPTIONS_DEFAULTS,
   CAPTION_IDS,
   CHAT_STORY_DEFAULTS,
@@ -55,284 +64,89 @@ import {
   TWO_UP_DEFAULTS,
   TemplateId,
 } from "./registry";
+import { withMusic } from "./withMusic";
 
 const overlayIds = (Object.keys(TEMPLATES) as TemplateId[]).filter((id) => TEMPLATES[id].kind === "overlay");
+
+// The background music each full video starts with (see shared/Music.tsx). Set `music.src` to ""
+// in Studio for none. Clips that bring their own sound (podcasts, someone else's video, a meme clip,
+// an audio clip) start without.
+const CALM = LIGHT_MUSIC;
+const LOFI: Music = { ...LIGHT_MUSIC, src: "music/lofi.wav" };
+const BRIGHT: Music = { ...LIGHT_MUSIC, src: "music/bright.wav" };
+
+// Each full video, wrapped so it takes a `music` prop.
+const ad15 = withMusic(ad15Schema, Ad15, calcAd15, { alone: () => true });
+const demoSplit = withMusic(demoSplitSchema, DemoSplit, calcDemoSplit);
+const greenScreen = withMusic(greenScreenSchema, GreenScreen, calcGreenScreen);
+const faceBubble = withMusic(faceBubbleSchema, FaceBubble, calcFaceBubble);
+const landscapeClip = withMusic(landscapeClipSchema, LandscapeClip, calcLandscapeClip);
+const twoUp = withMusic(twoUpSchema, TwoUp, calcTwoUp);
+const duet = withMusic(duetSchema, Duet, calcDuet);
+const beforeAfter = withMusic(beforeAfterSchema, BeforeAfter, calcBeforeAfter);
+const bRoll = withMusic(bRollSchema, BRoll, calcBRoll);
+const phoneDemo = withMusic(phoneDemoSchema, PhoneDemo, calcPhoneDemo);
+const listicle = withMusic(listicleSchema, Listicle, calcListicle);
+const facelessStory = withMusic(facelessStorySchema, FacelessStory, calcFacelessStory);
+const chatStory = withMusic(chatStorySchema, ChatStory, calcChatStory, { alone: (p) => !p.voice });
+const audiogram = withMusic(audiogramSchema, Audiogram, calcAudiogram, {
+  speech: (p) => p.measured?.captions.map((w) => ({ startMs: w.startMs - p.start * 1000, endMs: w.endMs - p.start * 1000 })),
+});
+const topCaption = withMusic(topCaptionSchema, TopCaption, calcTopCaption);
+const dayInLife = withMusic(dayInLifeSchema, DayInLife, calcDayInLife);
+const howTo = withMusic(howToSchema, HowTo, calcHowTo);
+const workout = withMusic(workoutSchema, Workout, calcWorkout);
+const tierList = withMusic(tierListSchema, TierList, calcTierList);
+const quiz = withMusic(quizSchema, Quiz, calcQuiz);
+const freezeFrame = withMusic(freezeFrameSchema, FreezeFrame, calcFreezeFrame, { speech: (p) => shiftByFreezes(p.measured?.captions ?? [], p.freezes) });
+// The two built from your pictures and clips, with no talking head, play their music fuller when there's no voiceover.
+const clipCarousel = withMusic(clipCarouselSchema, ClipCarousel, calcClipCarousel, { alone: (p) => !p.voice });
+const backdropSwap = withMusic(backdropSwapSchema, BackdropSwap, calcBackdropSwap);
+const gridDive = withMusic(gridDiveSchema, GridDive, calcGridDive, { alone: (p) => !p.voice });
+const pickOne = withMusic(pickOneSchema, PickOne, calcPickOne);
+const captions = withMusic(captionsSchema, Captions, calcCaptions);
+
+const SIZE = { durationInFrames: 10 * FPS, fps: FPS, width: WIDTH, height: HEIGHT };
 
 // The template library in Studio: open any one, edit its words and numbers in the right-hand panel,
 // and render it on its own (./render.sh templates <id>) or use it in a video's plan.ts.
 export const TemplateCompositions: React.FC = () => (
   <Folder name="templates">
-    <Composition
-      id="Template-Ad15"
-      component={Ad15}
-      schema={ad15Schema}
-      defaultProps={AD15_DEFAULTS}
-      calculateMetadata={calcAd15}
-      durationInFrames={15 * FPS}
-      fps={FPS}
-      width={WIDTH}
-      height={HEIGHT}
-    />
+    <Composition id="Template-Ad15" {...ad15} defaultProps={{ ...AD15_DEFAULTS, music: BRIGHT }} {...SIZE} durationInFrames={15 * FPS} />
     {/* Layouts: your own footage, framed. They size themselves to the files they're given. */}
     <Folder name="templates-Layouts">
-      <Composition
-        id="Template-DemoSplit"
-        component={DemoSplit}
-        schema={demoSplitSchema}
-        defaultProps={DEMO_SPLIT_DEFAULTS}
-        calculateMetadata={calcDemoSplit}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-DemoFull"
-        component={DemoSplit}
-        schema={demoSplitSchema}
-        defaultProps={DEMO_FULL_DEFAULTS}
-        calculateMetadata={calcDemoSplit}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-GreenScreen"
-        component={GreenScreen}
-        schema={greenScreenSchema}
-        defaultProps={GREEN_SCREEN_DEFAULTS}
-        calculateMetadata={calcGreenScreen}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-FaceBubble"
-        component={FaceBubble}
-        schema={faceBubbleSchema}
-        defaultProps={FACE_BUBBLE_DEFAULTS}
-        calculateMetadata={calcFaceBubble}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-LandscapeClip"
-        component={LandscapeClip}
-        schema={landscapeClipSchema}
-        defaultProps={LANDSCAPE_CLIP_DEFAULTS}
-        calculateMetadata={calcLandscapeClip}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-TwoUp"
-        component={TwoUp}
-        schema={twoUpSchema}
-        defaultProps={TWO_UP_DEFAULTS}
-        calculateMetadata={calcTwoUp}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-Duet"
-        component={Duet}
-        schema={duetSchema}
-        defaultProps={DUET_DEFAULTS}
-        calculateMetadata={calcDuet}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-BeforeAfter"
-        component={BeforeAfter}
-        schema={beforeAfterSchema}
-        defaultProps={BEFORE_AFTER_DEFAULTS}
-        calculateMetadata={calcBeforeAfter}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-BRoll"
-        component={BRoll}
-        schema={bRollSchema}
-        defaultProps={B_ROLL_DEFAULTS}
-        calculateMetadata={calcBRoll}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-PhoneDemo"
-        component={PhoneDemo}
-        schema={phoneDemoSchema}
-        defaultProps={PHONE_DEMO_DEFAULTS}
-        calculateMetadata={calcPhoneDemo}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-Listicle"
-        component={Listicle}
-        schema={listicleSchema}
-        defaultProps={LISTICLE_DEFAULTS}
-        calculateMetadata={calcListicle}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-FacelessStory"
-        component={FacelessStory}
-        schema={facelessStorySchema}
-        defaultProps={FACELESS_STORY_DEFAULTS}
-        calculateMetadata={calcFacelessStory}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-ChatStory"
-        component={ChatStory}
-        schema={chatStorySchema}
-        defaultProps={CHAT_STORY_DEFAULTS}
-        calculateMetadata={calcChatStory}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-Audiogram"
-        component={Audiogram}
-        schema={audiogramSchema}
-        defaultProps={AUDIOGRAM_DEFAULTS}
-        calculateMetadata={calcAudiogram}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-TopCaption"
-        component={TopCaption}
-        schema={topCaptionSchema}
-        defaultProps={TOP_CAPTION_DEFAULTS}
-        calculateMetadata={calcTopCaption}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-PhotoDump"
-        component={PhotoDump}
-        schema={photoDumpSchema}
-        defaultProps={PHOTO_DUMP_DEFAULTS}
-        calculateMetadata={calcPhotoDump}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-DayInLife"
-        component={DayInLife}
-        schema={dayInLifeSchema}
-        defaultProps={DAY_IN_LIFE_DEFAULTS}
-        calculateMetadata={calcDayInLife}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-HowTo"
-        component={HowTo}
-        schema={howToSchema}
-        defaultProps={HOW_TO_DEFAULTS}
-        calculateMetadata={calcHowTo}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-Workout"
-        component={Workout}
-        schema={workoutSchema}
-        defaultProps={WORKOUT_DEFAULTS}
-        calculateMetadata={calcWorkout}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-TierList"
-        component={TierList}
-        schema={tierListSchema}
-        defaultProps={TIER_LIST_DEFAULTS}
-        calculateMetadata={calcTierList}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-Quiz"
-        component={Quiz}
-        schema={quizSchema}
-        defaultProps={QUIZ_DEFAULTS}
-        calculateMetadata={calcQuiz}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="Template-FreezeFrame"
-        component={FreezeFrame}
-        schema={freezeFrameSchema}
-        defaultProps={FREEZE_FRAME_DEFAULTS}
-        calculateMetadata={calcFreezeFrame}
-        durationInFrames={10 * FPS}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-      />
+      <Composition id="Template-DemoSplit" {...demoSplit} defaultProps={{ ...DEMO_SPLIT_DEFAULTS, music: CALM }} {...SIZE} />
+      <Composition id="Template-DemoFull" {...demoSplit} defaultProps={{ ...DEMO_FULL_DEFAULTS, music: CALM }} {...SIZE} />
+      <Composition id="Template-GreenScreen" {...greenScreen} defaultProps={{ ...GREEN_SCREEN_DEFAULTS, music: CALM }} {...SIZE} />
+      <Composition id="Template-FaceBubble" {...faceBubble} defaultProps={{ ...FACE_BUBBLE_DEFAULTS, music: CALM }} {...SIZE} />
+      <Composition id="Template-LandscapeClip" {...landscapeClip} defaultProps={{ ...LANDSCAPE_CLIP_DEFAULTS, music: NO_MUSIC }} {...SIZE} />
+      <Composition id="Template-TwoUp" {...twoUp} defaultProps={{ ...TWO_UP_DEFAULTS, music: NO_MUSIC }} {...SIZE} />
+      <Composition id="Template-Duet" {...duet} defaultProps={{ ...DUET_DEFAULTS, music: NO_MUSIC }} {...SIZE} />
+      <Composition id="Template-BeforeAfter" {...beforeAfter} defaultProps={{ ...BEFORE_AFTER_DEFAULTS, music: CALM }} {...SIZE} />
+      <Composition id="Template-BRoll" {...bRoll} defaultProps={{ ...B_ROLL_DEFAULTS, music: CALM }} {...SIZE} />
+      <Composition id="Template-PhoneDemo" {...phoneDemo} defaultProps={{ ...PHONE_DEMO_DEFAULTS, music: CALM }} {...SIZE} />
+      <Composition id="Template-Listicle" {...listicle} defaultProps={{ ...LISTICLE_DEFAULTS, music: BRIGHT }} {...SIZE} />
+      <Composition id="Template-FacelessStory" {...facelessStory} defaultProps={{ ...FACELESS_STORY_DEFAULTS, music: CALM }} {...SIZE} />
+      <Composition id="Template-ChatStory" {...chatStory} defaultProps={{ ...CHAT_STORY_DEFAULTS, music: LOFI }} {...SIZE} />
+      <Composition id="Template-Audiogram" {...audiogram} defaultProps={{ ...AUDIOGRAM_DEFAULTS, music: NO_MUSIC }} {...SIZE} />
+      <Composition id="Template-TopCaption" {...topCaption} defaultProps={{ ...TOP_CAPTION_DEFAULTS, music: NO_MUSIC }} {...SIZE} />
+      {/* The photo dump has its own `music` (a song, to cut on its beats), so it isn't wrapped. */}
+      <Composition id="Template-PhotoDump" component={PhotoDump} schema={photoDumpSchema} defaultProps={PHOTO_DUMP_DEFAULTS} calculateMetadata={calcPhotoDump} {...SIZE} />
+      <Composition id="Template-DayInLife" {...dayInLife} defaultProps={{ ...DAY_IN_LIFE_DEFAULTS, music: LOFI }} {...SIZE} />
+      <Composition id="Template-HowTo" {...howTo} defaultProps={{ ...HOW_TO_DEFAULTS, music: LOFI }} {...SIZE} />
+      <Composition id="Template-Workout" {...workout} defaultProps={{ ...WORKOUT_DEFAULTS, music: BRIGHT }} {...SIZE} />
+      <Composition id="Template-TierList" {...tierList} defaultProps={{ ...TIER_LIST_DEFAULTS, music: BRIGHT }} {...SIZE} />
+      <Composition id="Template-Quiz" {...quiz} defaultProps={{ ...QUIZ_DEFAULTS, music: BRIGHT }} {...SIZE} />
+      <Composition id="Template-FreezeFrame" {...freezeFrame} defaultProps={{ ...FREEZE_FRAME_DEFAULTS, music: CALM }} {...SIZE} />
+      <Composition id="Template-ClipCarousel" {...clipCarousel} defaultProps={{ ...CLIP_CAROUSEL_DEFAULTS, music: BRIGHT }} {...SIZE} />
+      <Composition id="Template-BackdropSwap" {...backdropSwap} defaultProps={{ ...BACKDROP_SWAP_DEFAULTS, music: CALM }} {...SIZE} />
+      <Composition id="Template-GridDive" {...gridDive} defaultProps={{ ...GRID_DIVE_DEFAULTS, music: LOFI }} {...SIZE} />
+      <Composition id="Template-PickOne" {...pickOne} defaultProps={{ ...PICK_ONE_DEFAULTS, music: BRIGHT }} {...SIZE} />
     </Folder>
     {/* Caption looks: the same clip with each style. Any layout with captions takes a `look`. */}
     <Folder name="templates-Captions">
       {CAPTION_IDS.map((id) => (
-        <Composition
-          key={id}
-          id={id}
-          component={Captions}
-          schema={captionsSchema}
-          defaultProps={CAPTIONS_DEFAULTS[id]}
-          calculateMetadata={calcCaptions}
-          durationInFrames={10 * FPS}
-          fps={FPS}
-          width={WIDTH}
-          height={HEIGHT}
-        />
+        <Composition key={id} id={id} {...captions} defaultProps={{ ...CAPTIONS_DEFAULTS[id], music: CALM }} {...SIZE} />
       ))}
     </Folder>
     <GraphicFolders video="templates" gfx={TEMPLATES} />

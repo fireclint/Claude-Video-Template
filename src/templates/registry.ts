@@ -24,8 +24,18 @@ import type { FaceBubbleProps } from "./layouts/FaceBubble";
 import type { GreenScreenProps } from "./layouts/GreenScreen";
 import type { LandscapeClipProps } from "./layouts/LandscapeClip";
 import type { TwoUpProps } from "./layouts/TwoUp";
+import type { BackdropSwapProps } from "./layouts/BackdropSwap";
+import type { ClipCarouselProps } from "./layouts/ClipCarousel";
+import type { GridDiveProps } from "./layouts/GridDive";
+import type { PickOneProps } from "./layouts/PickOne";
 import catalog from "./catalog.json";
 import { Achievement, achievementSchema } from "./overlays/Achievement";
+import { Bento, bentoSchema } from "./overlays/Bento";
+import { CursorClick, cursorClickSchema } from "./overlays/CursorClick";
+import { EchoWord, echoWordSchema } from "./overlays/EchoWord";
+import { ModeToggle, modeToggleSchema } from "./overlays/ModeToggle";
+import { ProfileCard, profileCardSchema } from "./overlays/ProfileCard";
+import { StatusMorph, statusMorphSchema } from "./overlays/StatusMorph";
 import { AskMe, askMeSchema } from "./overlays/AskMe";
 import { ArrowPoint, arrowPointSchema } from "./overlays/ArrowPoint";
 import { Callout, calloutSchema } from "./overlays/Callout";
@@ -77,6 +87,9 @@ import { Ranking, rankingSchema } from "./scenes/Ranking";
 import { Timeline, timelineSchema } from "./scenes/Timeline";
 import { BLOCK_WIPE, BlockWipe, blockWipeSchema } from "./transitions/BlockWipe";
 import { IRIS_WIPE, IrisWipe, irisWipeSchema } from "./transitions/IrisWipe";
+import { BLINDS, Blinds, blindsSchema } from "./transitions/Blinds";
+import { TEXT_WALL, TextWall, textWallSchema } from "./transitions/TextWall";
+import { TILE_WIPE, TileWipe, tileWipeSchema } from "./transitions/TileWipe";
 
 // Every template, with sample props. The sample words and numbers only show what fits: replace them
 // with the user's own (their script, their real numbers, their real reviews) before anything is posted.
@@ -115,6 +128,10 @@ export const LAYOUT_IDS = [
   "Template-TierList",
   "Template-Quiz",
   "Template-FreezeFrame",
+  "Template-ClipCarousel",
+  "Template-BackdropSwap",
+  "Template-GridDive",
+  "Template-PickOne",
   ...CAPTION_IDS,
 ] as const;
 type LayoutId = (typeof LAYOUT_IDS)[number];
@@ -227,6 +244,66 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
       ],
     },
     7,
+  ),
+  "Template-StatusMorph": entry(
+    "overlay",
+    StatusMorph,
+    statusMorphSchema,
+    {
+      bg: "transparent",
+      states: [
+        { at: 0, text: "Generate", icon: "arrow", tone: "accent" },
+        { at: 1.1, text: "", icon: "spinner", tone: "dark" },
+        { at: 2.3, text: "", icon: "check", tone: "green" },
+        { at: 2.9, text: "Saved", icon: "check", tone: "dark" },
+      ],
+      place: "center",
+    },
+    4.5,
+  ),
+  "Template-EchoWord": entry("overlay", EchoWord, echoWordSchema, { bg: "transparent", text: "Again.", tone: "accent", copies: 2 }, 2.5),
+  "Template-ProfileCard": entry(
+    "overlay",
+    ProfileCard,
+    profileCardSchema,
+    {
+      bg: "transparent",
+      name: CHANNEL_NAME,
+      title: "Editor · Coffee first",
+      number: "No. 01",
+      type: "Creator",
+      stats: [
+        { label: "Editing", value: 92 },
+        { label: "Coffee", value: 100 },
+        { label: "Sleep", value: 34 },
+      ],
+      statsAt: 0.6,
+      window: { top: 300, height: 500 },
+    },
+    4.5,
+  ),
+  "Template-CursorClick": entry(
+    "overlay",
+    CursorClick,
+    cursorClickSchema,
+    {
+      bg: "transparent",
+      points: [
+        { at: 0, x: 820, y: 1180, click: false },
+        { at: 0.8, x: 560, y: 1000, click: true },
+        { at: 2.0, x: 300, y: 1130, click: true },
+      ],
+      pointer: "arrow",
+      size: 1.4,
+    },
+    3.5,
+  ),
+  "Template-ModeToggle": entry(
+    "overlay",
+    ModeToggle,
+    modeToggleSchema,
+    { bg: "transparent", label: "Honest mode", off: "OFF", on: "ON", at: 0.9, tone: "green" },
+    3,
   ),
 
   // ── Overlays for the SPLIT panel (also readable straight over footage) ─────────────────────
@@ -391,6 +468,22 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
     },
     4.5,
   ),
+  "Template-Bento": entry(
+    "overlay",
+    Bento,
+    bentoSchema,
+    {
+      bg: "transparent",
+      title: "What's *inside*",
+      cards: [
+        { at: 0.4, title: "Made for vertical", big: "9:16", wide: true },
+        { at: 1.1, title: "Edit any word", big: "", wide: false },
+        { at: 1.7, title: "Export", big: "HD", wide: false },
+        { at: 2.4, title: "Captions in *one tap*", big: "", wide: true },
+      ],
+    },
+    4.5,
+  ),
   "Template-SearchBar": entry(
     "overlay",
     SearchBar,
@@ -402,6 +495,9 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
   // ── Transitions: solid at their midpoint, so a cut hides under them ────────────────────────
   "Template-BlockWipe": entry("overlay", BlockWipe, blockWipeSchema, { bg: "transparent", direction: "right" }, BLOCK_WIPE.frames / 30),
   "Template-IrisWipe": entry("overlay", IrisWipe, irisWipeSchema, { bg: "transparent", x: 540, y: 565 }, IRIS_WIPE.frames / 30),
+  "Template-TextWall": entry("overlay", TextWall, textWallSchema, { bg: "transparent", word: CHANNEL_NAME }, TEXT_WALL.frames / 30),
+  "Template-TileWipe": entry("overlay", TileWipe, tileWipeSchema, { bg: "transparent", x: 540, y: 565 }, TILE_WIPE.frames / 30),
+  "Template-Blinds": entry("overlay", Blinds, blindsSchema, { bg: "transparent", direction: "horizontal" }, BLINDS.frames / 30),
 
   // ── Full-screen scenes ─────────────────────────────────────────────────────────────────────
   "Template-Headline": entry("insert", Headline, headlineSchema, { text: "Still doing it *by hand?*", sub: "There's a faster way" }, 3),
@@ -867,6 +963,78 @@ export const FREEZE_FRAME_DEFAULTS: FreezeFrameProps = {
   captions: "",
   captionTop: 1150,
   labelTop: 1050,
+};
+
+export const CLIP_CAROUSEL_DEFAULTS: ClipCarouselProps = {
+  sfx: true,
+  clips: [1, 2, 3, 4, 5, 6].map((n) => ({ src: "", label: `Take ${n}` })),
+  shows: [
+    { at: 2.2, clip: 2, seconds: 2.4, sound: false },
+    { at: 5.6, clip: 4, seconds: 2.4, sound: false },
+  ],
+  hook: { text: "Six takes. *One keeper.*", seconds: 1.8 },
+  voice: "",
+  captions: "",
+  look: "marker",
+  captionTop: 1150,
+  seconds: 0,
+};
+
+// The stand-in's words: "This is the starter video. It can split the screen, or take it over. Every graphic
+// is timed to a spoken word. Copy this folder to start a real one."
+export const BACKDROP_SWAP_DEFAULTS: BackdropSwapProps = {
+  sfx: true,
+  person: { cutout: "", footage: "", scale: 0.8, x: 0, y: 0, headY: 0.29 },
+  worlds: [
+    { at: 0, style: "rays", tone: "accent", word: "", bubble: "", src: "" },
+    { at: 2.19, style: "comic", tone: "light", word: "", bubble: "It can split the screen!", src: "" },
+    { at: 4.8, style: "plain", tone: "dark", word: "Timed", bubble: "", src: "" },
+    { at: 7.78, style: "dots", tone: "dark", word: "Copy", bubble: "", src: "" },
+  ],
+  wordY: 690,
+  hook: { text: "Same me. *New world.*", seconds: 2 },
+  captions: "",
+  look: "marker",
+  captionTop: 1300,
+  seconds: 0,
+};
+
+export const GRID_DIVE_DEFAULTS: GridDiveProps = {
+  sfx: true,
+  items: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ src: "", label: `Project ${n}` })),
+  columns: 3,
+  dives: [
+    { at: 2.0, item: 4, seconds: 2.4, sound: false },
+    { at: 5.4, item: 2, seconds: 2.4, sound: false },
+  ],
+  hook: { text: "A year of *work*", seconds: 1.8 },
+  voice: "",
+  captions: "",
+  look: "marker",
+  captionTop: 1150,
+  seconds: 0,
+};
+
+export const PICK_ONE_DEFAULTS: PickOneProps = {
+  sfx: true,
+  face: STAND_IN_FACE,
+  options: [
+    { src: "", label: "", at: 2.4 },
+    { src: "", label: "", at: 3.0 },
+    { src: "", label: "", at: 3.6 },
+    { src: "", label: "", at: 4.2 },
+  ],
+  gridAt: 2.19,
+  spotlights: [
+    { at: 5.2, option: 0, seconds: 1 },
+    { at: 6.3, option: 2, seconds: 1 },
+  ],
+  ask: { text: "Which one? *Comment a number*", at: 7.8 },
+  hook: { text: "Help me *pick one*", seconds: 1.8 },
+  captions: "",
+  look: "marker",
+  captionTop: 1150,
+  seconds: 0,
 };
 
 export const CATALOG = catalog;

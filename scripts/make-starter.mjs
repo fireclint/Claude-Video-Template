@@ -6,7 +6,8 @@
 // word timings in src/starter/data/captions.json, so the starter's captions and cues line up without
 // running Whisper. Without `say` (not on a Mac) the footage is silent.
 // Also writes public/sfx/{marker,whip,whoosh,scribble,ding,pop,tick,shutter}.wav, synthesized with ffmpeg, so they carry
-// no license. Swap in your own sounds whenever you like.
+// no license, and three light background tracks in public/music/ (scripts/make-music.mjs). Swap in
+// your own sounds whenever you like.
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -240,4 +241,7 @@ for (const [name, [source, filter]] of Object.entries(SFX)) {
 fs.rmSync(work, { recursive: true, force: true });
 console.log("Wrote public/starter/aroll.mp4, aroll-last.png, cutout.webm");
 console.log(`Wrote public/sfx/${Object.keys(SFX).join(".wav, ")}.wav`);
+
+// ---- Background music: three light tracks, also synthesized (see make-music.mjs).
+execFileSync("node", [path.join(root, "scripts", "make-music.mjs")], { stdio: "inherit" });
 console.log("Next: npm run dev to open the Studio, or ./render.sh starter final");

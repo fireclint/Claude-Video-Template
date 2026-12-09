@@ -3,6 +3,7 @@ import { EndCard, endCardSchema } from "../shared/EndCard";
 import type { Camera } from "../shared/fx";
 import { HookText, hookTextSchema } from "../shared/HookText";
 import { Layout, runs } from "../shared/layout";
+import { LIGHT_MUSIC, Music } from "../shared/Music";
 import { ScribbleWipe, scribbleWipeSchema } from "../shared/ScribbleWipe";
 import { SourceTag, sourceTagSchema } from "../shared/SourceTag";
 import { C } from "../shared/theme";
@@ -154,6 +155,11 @@ export const CAPTIONS_OFF = [
   ...runs(LAYOUT, "full", TOTAL).map((r) => ({ from: r.from - 0.02, to: r.to })),
   { from: T.copy - 0.02, to: TOTAL },
 ];
+
+// Light background music under the whole video, dipping while you talk (see shared/Music.tsx).
+// src: "music/calm.wav", "music/lofi.wav", "music/bright.wav", your own from scripts/prep-music.mjs,
+// or "" for none. volume: 0.2 is light, 0.1 barely there, 0.35 clearly there.
+export const MUSIC: Music = LIGHT_MUSIC;
 
 export const SFX = [
   { file: "marker", at: T.this, volume: 0.35 },

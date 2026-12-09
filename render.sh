@@ -26,7 +26,7 @@ still() { echo "→ $2"; npx remotion still build "$@" "$BROWSER" --log=error; }
 case "$VIDEO" in
   starter)
     # The starter's stand-in footage and sound effects are generated on your machine, not shipped.
-    if [[ ! -f public/starter/aroll.mp4 || ! -f public/sfx/shutter.wav ]]; then
+    if [[ ! -f public/starter/aroll.mp4 || ! -f public/music/bright.wav ]]; then
       node scripts/make-starter.mjs
     fi
     OVERLAYS=(Starter-Ring Starter-Hook Starter-Count Starter-Source Starter-WipeIn Starter-WipeOut Starter-End)
@@ -41,7 +41,7 @@ case "$VIDEO" in
     # The template library (src/templates), with whatever props it has in registry.ts. To render one
     # with your own words, edit them in Studio's right-hand panel and press Render there, or ask Claude
     # to change them in registry.ts first.
-    if [[ ! -f public/sfx/shutter.wav ]]; then
+    if [[ ! -f public/music/bright.wav ]]; then
       node scripts/make-starter.mjs
     fi
     ids() { node -p "Object.entries(require('./src/templates/catalog.json')).filter(([, t]) => t.kind === '$1').map(([id]) => id).join(' ')"; }

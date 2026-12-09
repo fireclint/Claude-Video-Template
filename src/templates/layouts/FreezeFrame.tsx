@@ -46,6 +46,13 @@ export type FreezeFrameProps = z.infer<typeof freezeFrameSchema>;
 
 const sorted = (p: FreezeFrameProps) => [...p.freezes].sort((a, b) => a.at - b.at);
 
+// The transcript moved later by every freeze that comes before each word.
+export const shiftByFreezes = <W extends { startMs: number; endMs: number }>(words: W[], freezes: FreezeFrameProps["freezes"]) => {
+  const zs = [...freezes].sort((a, b) => a.at - b.at);
+  const shiftMs = (ms: number) => ms + zs.filter((z) => z.at * 1000 <= ms).reduce((a, z) => a + z.seconds * 1000, 0);
+  return words.map((w) => ({ ...w, startMs: shiftMs(w.startMs), endMs: shiftMs(w.endMs) }));
+};
+
 // The video runs as long as the footage plus every freeze.
 export const calcFreezeFrame: CalculateMetadataFunction<FreezeFrameProps> = async ({ props }) => {
   const standIn = props.face.src === "";
@@ -128,8 +135,6 @@ export const FreezeFrame: React.FC<FreezeFrameProps> = (p) => {
   const zs = sorted(p);
   // The transcript, moved later by every freeze before each word, and off while frozen.
   const { captions, off } = useMemo(() => {
-    const words = m?.captions ?? [];
-    const shiftMs = (ms: number) => ms + zs.filter((z) => z.at * 1000 <= ms).reduce((a, z) => a + z.seconds * 1000, 0);
     let before = 0;
     const offs = zs.map((z) => {
       const from = z.at + before;
@@ -137,7 +142,7 @@ export const FreezeFrame: React.FC<FreezeFrameProps> = (p) => {
       return { from, to: from + z.seconds };
     });
     if (p.hook.text) offs.push({ from: 0, to: p.hook.seconds });
-    return { captions: words.map((w) => ({ ...w, startMs: shiftMs(w.startMs), endMs: shiftMs(w.endMs) })), off: offs };
+    return { captions: shiftByFreezes(m?.captions ?? [], zs), off: offs };
   }, [m?.captions, zs, p.hook.text, p.hook.seconds]);
 
   return (

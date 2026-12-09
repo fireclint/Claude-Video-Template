@@ -7,6 +7,7 @@ import { EASE_IN, EASE_OUT, EXIT, OVERSHOOT, ramp } from "../../shared/anim";
 import { Kinetic, parseMarkup } from "../../shared/Kinetic";
 import { C, MONO, SAFE_TOP, WIDTH } from "../../shared/theme";
 import starterCaptions from "../../starter/data/captions.json";
+import { PhotoStandIn } from "./PhotoStandIn";
 
 // Shared pieces for the layouts: the templates that frame the user's own footage. Each layout is a
 // finished video that sizes itself to the files it's given (calculateMetadata reads their length and
@@ -224,6 +225,30 @@ export const Media: React.FC<{
     <HoldAtEnd end={end}>
       <OffthreadVideo src={staticFile(src)} trimBefore={Math.round(start * fps)} playbackRate={speed} muted={muted} transparent={transparent} style={fill} />
     </HoldAtEnd>
+  );
+};
+
+// One of the user's pictures or clips covering w×h, or a numbered stand-in when there's no file yet. A clip
+// plays (with its sound if `sound`) when `live`, and otherwise holds a still from about a second in.
+export const Shot: React.FC<{ src: string; file: FileShape | null; w: number; h: number; i: number; live?: boolean; sound?: boolean; focusY?: number; kind?: string }> = ({
+  src,
+  file,
+  w,
+  h,
+  i,
+  live = false,
+  sound = false,
+  focusY = 0.4,
+  kind = "clip",
+}) => {
+  const { fps } = useVideoConfig();
+  if (!src || !file) return <PhotoStandIn width={w} height={h} variant={i} label={`Stand-in · ${kind} ${i + 1}`} />;
+  const box = cover(file.width, file.height, w, h, focusY, focusY);
+  const media = <Media src={src} w={box.width} h={box.height} seconds={file.seconds} muted={!sound} />;
+  return (
+    <div style={{ position: "absolute", ...box }}>
+      {live || !isVideo(src) ? media : <Freeze frame={Math.min(fps, Math.max(0, Math.floor(file.seconds * fps) - 1))}>{media}</Freeze>}
+    </div>
   );
 };
 

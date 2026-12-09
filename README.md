@@ -1,6 +1,6 @@
 # Claude Video Template
 
-Turn a selfie video and a script into a finished vertical video, with animated graphics, captions, sound effects and a thumbnail. Use it for TikToks, Reels and YouTube Shorts, or for ads.
+Turn a selfie video and a script into a finished vertical video, with animated graphics, captions, sound effects, light background music and a thumbnail. Use it for TikToks, Reels and YouTube Shorts, or for ads.
 
 You film yourself reading your script and cut out the mistakes in any editor. [Claude Code](https://claude.com/claude-code) does the rest. It transcribes your words, pitches you a plan, then builds everything on top as code with [Remotion](https://www.remotion.dev), each graphic timed to the exact word you say it on. If you re-cut the video later, everything re-syncs itself.
 
@@ -9,6 +9,7 @@ You film yourself reading your script and cut out the mistakes in any editor. [C
 - **Word-level transcription** with Whisper, run on your own computer. No uploads, no accounts.
 - **Three layouts** a video switches between: you full-screen, a split screen with a graphic panel above you, and full-screen inserts such as screen recordings.
 - **A kit of animated pieces:** huge hook words, number counters, fact cards, source lines, an end card with your call to action, screen-recording inserts, captions that highlight the word you're saying, scribble wipes that hide your cuts, and hand-drawn circles that sit *behind* you.
+- **Light background music** that dips while you talk and comes up in the pauses. Three tracks come with it, made on your computer so they're free to use, or bring your own.
 - **A starter video** that shows every piece, using a generated silhouette instead of real footage.
 - **`AGENTS.md`**, the step-by-step instructions your AI agent follows, from your script to the finished render, including the checks it runs before it calls a video done. `CLAUDE.md` points Claude Code to the same file.
 
@@ -34,7 +35,7 @@ You film yourself reading your script and cut out the mistakes in any editor. [C
 
    ```bash
    npm install
-   npm run starter   # builds the starter's demo footage and its eight sound effects
+   npm run starter   # builds the starter's demo footage, its eight sound effects and three music tracks
    npm run dev       # opens Remotion Studio in your browser
    ```
 
@@ -91,8 +92,8 @@ Re-cut a video later? Export it again to `inbox/` and tell Claude Code: `I re-cu
 
 `src/templates/` holds ready-made graphics and formats for TikToks, Reels, Shorts and ads, all in your theme:
 
-- **Overlays** that sit on your footage: a lower third, a sticker, a call-to-action button, a callout, a word slam, a spotlight, a day counter, a stopwatch, a checklist, a stat that counts up, a quote card, "how it works" steps, chat bubbles, a notification stack, a poll, a search bar, a comment reply, a follow prompt, a price tag, a star rating, a hand-drawn arrow, a rubber stamp, a loading bar, a tag cloud, a 3-2-1 countdown, a terminal, a location pin, a link-in-bio sticker, an A-vs-B slam, a gauge, a price breakdown, an achievement toast, a burst of hearts or stars, a "next part" teaser, a street-interview question banner, an "ask me" question sticker, a progress bar with chapters, a streak calendar crossed off in marker, and a travel route line.
-- **Transitions** that hide a cut between two clips: a block wipe and an iris wipe.
+- **Overlays** that sit on your footage: a lower third, a sticker, a call-to-action button, a callout, a word slam, a spotlight, a day counter, a stopwatch, a checklist, a stat that counts up, a quote card, "how it works" steps, chat bubbles, a notification stack, a poll, a search bar, a comment reply, a follow prompt, a price tag, a star rating, a hand-drawn arrow, a rubber stamp, a loading bar, a tag cloud, a 3-2-1 countdown, a terminal, a location pin, a link-in-bio sticker, an A-vs-B slam, a gauge, a price breakdown, an achievement toast, a burst of hearts or stars, a "next part" teaser, a street-interview question banner, an "ask me" question sticker, a progress bar with chapters, a streak calendar crossed off in marker, a travel route line, a status pill that morphs from button to spinner to check, a word that slams down with echoes stacked around it, a collectible profile card framing you with stat bars, a cursor that glides and clicks, a mode switch that flips ON, and a bento grid of feature cards.
+- **Transitions** that hide a cut between two clips: a block wipe, an iris wipe, a wall of your name in sliding rows, popping tiles and closing blinds.
 - **Full-screen scenes:** a headline, old way vs new way, an offer with its price, a bar chart, a countdown number, a donut chart, a line chart, myth vs fact, a timeline, a top-5 ranking and a chapter title.
 - **A complete 15-second ad** built from them, with no filming: hook, comparison, proof, offer and call to action.
 - **Layouts for your own footage**, each with a hook, captions and zooms, sized to the files you give it:
@@ -116,10 +117,16 @@ Re-cut a video later? Export it again to `inbox/` and tell Claude Code: `I re-cu
   - a workout with interval timers;
   - a tier list you fill in as you talk;
   - a quiz with a countdown and the answer reveal;
-  - a freeze frame that stops on a moment with a label, for comedy.
+  - a freeze frame that stops on a moment with a label, for comedy;
+  - a carousel of your clips on a turning ring, each swinging out to play full screen;
+  - you cut out while the world behind you changes: a sunburst, a comic panel, halftone dots, a huge word behind you;
+  - a wall of your pictures and clips that the camera dives into, one at a time;
+  - "which one?": your options in a numbered grid, with you in a bubble asking viewers to vote.
 - **Six caption styles** (marker, pop, box, karaoke, one big word, bold), and every layout with captions can use any of them.
 
 Open them in Studio (`npm run dev`, then the `templates` folder), change the words in the right-hand panel and press Render. Or ask Claude Code to use one in a video, on the words you say. `./render.sh templates` exports them all as files for CapCut, Premiere or Resolve, and `node scripts/template-gallery.mjs` builds a page of looping previews you can publish as an artifact. Their words and numbers are samples: put in your own real ones before you post.
+
+Every finished video, from the starter's to the templates', has a music setting: the calm, lo-fi or bright track, your own (tell Claude Code `use inbox/my-song.mp3 as the music`, and it evens out its loudness first), or none. It's quiet by default, about 20 dB under your voice. Only use songs you have the rights to: an ad needs a licensed track, and a popular song can get a post muted.
 
 ## Using another AI agent
 
@@ -158,7 +165,7 @@ The code in this template is MIT licensed: see [LICENSE](LICENSE).
 
 **Remotion has its own license.** It's free for individuals and for companies of up to 3 people. Bigger companies need a company license from Remotion. Read [remotion.dev/license](https://www.remotion.dev/license) before you use this for a business.
 
-Whisper and its model download the first time you transcribe a video, under their own licenses. Fonts come from Google Fonts. The starter's sound effects are synthesized on your machine by `npm run starter`. If you add your own sounds or music, check each one's license before you publish, especially in an ad.
+Whisper and its model download the first time you transcribe a video, under their own licenses. Fonts come from Google Fonts. The starter's sound effects and music tracks are synthesized on your machine by `npm run starter`. If you add your own sounds or music, check each one's license before you publish, especially in an ad.
 
 This is a community template. It isn't made or endorsed by Anthropic (the makers of Claude) or by Remotion.
 

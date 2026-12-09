@@ -5,13 +5,16 @@ import { z } from "zod";
 import { ARoll, CameraFx, PersonOnTop } from "../shared/fx";
 import { PanelSlide, SPLIT_SHIFT, SplitPanel, SplitShift, captionTop } from "../shared/layout";
 import { MarkerCaptions } from "../shared/MarkerCaptions";
+import { MusicBed } from "../shared/Music";
 import { C, fontFamily } from "../shared/theme";
 import { CAPTIONS, FOOTAGE } from "./cues";
-import { CAMERA, CAPTIONS_OFF, CAPTION_TOP, Gfx, LAYOUT, SFX, STARTER_GFX, StarterGfxId } from "./plan";
+import { CAMERA, CAPTIONS_OFF, CAPTION_TOP, Gfx, LAYOUT, MUSIC, SFX, STARTER_GFX, StarterGfxId } from "./plan";
 
 export const starterFinalSchema = z.object({
   captions: z.boolean(),
   sfx: z.boolean(),
+  // The background music set in plan.ts. Off = none, for a platform where you'll add a sound yourself.
+  music: z.boolean(),
 });
 
 const ids = Object.keys(STARTER_GFX) as StarterGfxId[];
@@ -20,7 +23,7 @@ const ids = Object.keys(STARTER_GFX) as StarterGfxId[];
 // SPLIT panel and what's on it, front overlays, captions, full-screen (FULL) inserts, then the "top"
 // layer: source lines, wipes, and any split graphic that must stay up while an insert comes in under it.
 // The footage and the cutout slide down together in SPLIT, and take the same camera moves.
-export const StarterFinal: React.FC<z.infer<typeof starterFinalSchema>> = ({ captions, sfx }) => {
+export const StarterFinal: React.FC<z.infer<typeof starterFinalSchema>> = ({ captions, sfx, music }) => {
   const { fps } = useVideoConfig();
 
   const layer = (match: (g: Gfx) => boolean) =>
@@ -59,6 +62,7 @@ export const StarterFinal: React.FC<z.infer<typeof starterFinalSchema>> = ({ cap
       <PanelSlide layout={LAYOUT}>{layer((g) => g.layer === "top" && Boolean(g.split))}</PanelSlide>
       {layer((g) => g.layer === "top" && !g.split)}
 
+      {music ? <MusicBed music={MUSIC} speech={CAPTIONS} /> : null}
       {sfx
         ? SFX.map((s, i) => (
             <Sequence key={i} name={`sfx ${s.file}`} from={Math.max(0, Math.round(s.at * fps))} layout="none">

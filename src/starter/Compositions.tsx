@@ -12,7 +12,7 @@ export const StarterCompositions: React.FC = () => (
       id="Starter-Final"
       component={StarterFinal}
       schema={starterFinalSchema}
-      defaultProps={{ captions: true, sfx: true }}
+      defaultProps={{ captions: true, sfx: true, music: true }}
       durationInFrames={Math.round(TOTAL * FPS)}
       fps={FPS}
       width={WIDTH}

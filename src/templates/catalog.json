@@ -374,6 +374,62 @@
       "captions"
     ]
   },
+  "Template-ClipCarousel": {
+    "name": "Clip carousel",
+    "kind": "layout",
+    "poster": 1.2,
+    "about": "Your vertical clips stand on a turning ring. On each cue the ring brings one round to the front and it swings out to fill the frame and play, then drops back in. For highlight reels, several takes of one idea, or customers' clips shown with their permission.",
+    "props": [
+      "clips (+ label)",
+      "shows (at, clip, seconds, sound)",
+      "hook",
+      "voice",
+      "captions + look"
+    ]
+  },
+  "Template-BackdropSwap": {
+    "name": "Backdrop swap",
+    "kind": "layout",
+    "poster": 3.4,
+    "about": "You, cut out of your own background, while the world behind you changes on each cue: a sunburst, a comic panel (you in black and white, with speech lines and a bubble), halftone dots, a grid, a flat color with a huge word behind you, or your own picture. Each new world opens out from behind your head. macOS only, like the cutout.",
+    "props": [
+      "cutout + footage",
+      "worlds (at, style, tone, word, bubble, src)",
+      "scale / position",
+      "word height",
+      "hook",
+      "captions + look"
+    ]
+  },
+  "Template-GridDive": {
+    "name": "Grid dive",
+    "kind": "layout",
+    "poster": 1.9,
+    "about": "A wall of your pictures and clips. On each cue the camera dives into one until it fills the frame (a clip plays from its start), then pulls back out to the wall. For your work, a product range or a month of posts.",
+    "props": [
+      "items (+ label)",
+      "columns",
+      "dives (at, item, seconds, sound)",
+      "hook",
+      "voice",
+      "captions + look"
+    ]
+  },
+  "Template-PickOne": {
+    "name": "Pick one",
+    "kind": "layout",
+    "poster": 8.6,
+    "about": "You talk, then shrink into a bubble while your options land in a numbered grid as you name them. Spotlight each in turn, then ask viewers to comment a number. For outfits, thumbnails, designs and names.",
+    "props": [
+      "face video",
+      "options (src, label, at)",
+      "grid start",
+      "spotlights",
+      "ask",
+      "hook",
+      "captions + look"
+    ]
+  },
   "Template-CaptionsMarker": {
     "name": "Marker captions",
     "kind": "captions",
@@ -768,6 +824,67 @@
       "chapters (at + label)"
     ]
   },
+  "Template-StatusMorph": {
+    "name": "Status morph",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "One pill that changes on each cue: a button, a spinner, a check, a short status line. Its width, color and contents morph from one to the next, with a small press as each lands. Across the top, or on the chest.",
+    "props": [
+      "states (at, text, icon, tone)",
+      "top or center"
+    ]
+  },
+  "Template-EchoWord": {
+    "name": "Echo word",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "One loud word slams down in the middle while outline copies rush in from above and below and stack around it.",
+    "props": [
+      "text",
+      "tone",
+      "copies",
+      "y"
+    ]
+  },
+  "Template-ProfileCard": {
+    "name": "Profile card",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "You, framed as a collectible card: your footage shows through its window, with your name, a title and stat bars that fill one by one. The stats are yours, for fun: never present them as measured.",
+    "props": [
+      "name",
+      "title",
+      "number / type",
+      "stats",
+      "stats start",
+      "window"
+    ]
+  },
+  "Template-CursorClick": {
+    "name": "Cursor click",
+    "kind": "overlay",
+    "poster": 0.9,
+    "preview": "face",
+    "about": "A mouse pointer (or a fingertip dot, for a phone) glides from point to point and clicks, with a press and a ring. For pointing things out over a screen recording.",
+    "props": [
+      "points (at, x, y, click)",
+      "arrow or touch",
+      "size"
+    ]
+  },
+  "Template-ModeToggle": {
+    "name": "Mode toggle",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A label with a switch that flips on with a click: the knob slides, the track lights up and OFF rolls to ON. \"Honest mode: ON\".",
+    "props": [
+      "label",
+      "off / on",
+      "at",
+      "tone",
+      "y"
+    ]
+  },
   "Template-Checklist": {
     "name": "Checklist",
     "kind": "overlay",
@@ -944,6 +1061,17 @@
       "top"
     ]
   },
+  "Template-Bento": {
+    "name": "Bento grid",
+    "kind": "overlay",
+    "preview": "split",
+    "about": "Feature cards snap one by one into a grid of waiting slots as you name them, each with an optional big word or number. Sits on the split panel above you.",
+    "props": [
+      "title",
+      "cards (at, title, big, wide)",
+      "top / bottom"
+    ]
+  },
   "Template-BlockWipe": {
     "name": "Block wipe",
     "kind": "overlay",
@@ -963,6 +1091,37 @@
     "props": [
       "x",
       "y"
+    ]
+  },
+  "Template-TextWall": {
+    "name": "Text wall",
+    "kind": "overlay",
+    "preview": "transition",
+    "poster": 0.3,
+    "about": "Rows of one word (your name, say) slide in from alternate sides until they fill the frame, then carry on across and off. Fully covered from 0.43 to 0.57 seconds: cut at 0.5.",
+    "props": [
+      "word"
+    ]
+  },
+  "Template-TileWipe": {
+    "name": "Tile wipe",
+    "kind": "overlay",
+    "preview": "transition",
+    "poster": 0.27,
+    "about": "Squares pop in from any point, nearest first, until the frame is solid, then shrink away in the same order. Fully covered from 0.43 to 0.53 seconds: cut at 0.5.",
+    "props": [
+      "x",
+      "y"
+    ]
+  },
+  "Template-Blinds": {
+    "name": "Blinds",
+    "kind": "overlay",
+    "preview": "transition",
+    "poster": 0.2,
+    "about": "Slats close one after another like window blinds, each with an accent edge as it moves, then open onto the next clip. Across or down. Fully covered from 0.43 to 0.53 seconds: cut at 0.5.",
+    "props": [
+      "direction"
     ]
   },
   "Template-Headline": {
