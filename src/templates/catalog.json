@@ -458,6 +458,19 @@
       "captions + look"
     ]
   },
+  "Template-ZoomThrough": {
+    "name": "Zoom through",
+    "kind": "layout",
+    "poster": 3.0,
+    "about": "An endless zoom through your pictures and clips: each one waits as a small framed window inside the one before, and on its cue the camera zooms through it until it fills the frame, with its label. For a photo dump, your year, a trip or how a project grew.",
+    "props": [
+      "items (src, label, at, x, y)",
+      "window",
+      "hook",
+      "voice",
+      "captions + look"
+    ]
+  },
   "Template-CaptionsMarker": {
     "name": "Marker captions",
     "kind": "captions",
@@ -941,6 +954,60 @@
       "y"
     ]
   },
+  "Template-WordWheel": {
+    "name": "Word wheel",
+    "kind": "overlay",
+    "preview": "face",
+    "poster": 2.6,
+    "about": "A drum of words turning behind a window, an arrow marking the chosen one. On each cue it rolls to the next word under your lead line: \"By day I'm a → designer, editor, runner\".",
+    "props": [
+      "lead",
+      "words (at, text)",
+      "y"
+    ]
+  },
+  "Template-SplitFlap": {
+    "name": "Split-flap board",
+    "kind": "overlay",
+    "preview": "face",
+    "poster": 1.8,
+    "about": "Rows of flap tiles flip through the alphabet and land on your words, like a station departures board, then flip again to each new message on its cue. For \"Now boarding: part 2\", announcements and reveals.",
+    "props": [
+      "title",
+      "messages (at, rows)",
+      "y"
+    ]
+  },
+  "Template-OpinionSlider": {
+    "name": "Opinion slider",
+    "kind": "overlay",
+    "preview": "face",
+    "poster": 3.0,
+    "about": "A slider between two verdicts (\"Overrated ↔ Underrated\"). On each cue the knob glides to your answer, its face turning from a frown to a grin, and a word pops up over it. Several stops = changing your mind.",
+    "props": [
+      "question",
+      "left / right",
+      "from",
+      "stops (at, value, say)",
+      "y"
+    ]
+  },
+  "Template-Ticket": {
+    "name": "Ticket",
+    "kind": "overlay",
+    "preview": "face",
+    "poster": 1.6,
+    "about": "A ticket slides up (a route like \"LIS → TYO\", or an event name) with a few details, then its stub tears off along the perforation on cue and drops away. For travel vlogs, events and launches.",
+    "props": [
+      "kind",
+      "title",
+      "subtitle",
+      "fields (label, value)",
+      "stub (label, value)",
+      "at / tearAt",
+      "y"
+    ]
+  },
   "Template-Checklist": {
     "name": "Checklist",
     "kind": "overlay",
@@ -1178,6 +1245,17 @@
     "about": "Slats close one after another like window blinds, each with an accent edge as it moves, then open onto the next clip. Across or down. Fully covered from 0.43 to 0.53 seconds: cut at 0.5.",
     "props": [
       "direction"
+    ]
+  },
+  "Template-RingWipe": {
+    "name": "Ring wipe",
+    "kind": "overlay",
+    "preview": "transition",
+    "poster": 0.25,
+    "about": "Rings in your colors burst out of any point one after another until the last covers the frame, then open back out from the same point onto the next clip. Fully covered from 0.43 to 0.53 seconds: cut at 0.5.",
+    "props": [
+      "x",
+      "y"
     ]
   },
   "Template-Headline": {

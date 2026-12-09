@@ -32,6 +32,7 @@ import { GridDive, calcGridDive, gridDiveSchema } from "./layouts/GridDive";
 import { PickOne, calcPickOne, pickOneSchema } from "./layouts/PickOne";
 import { FactsReel, calcFactsReel, factsReelSchema } from "./layouts/FactsReel";
 import { NewsRecap, calcNewsRecap, newsRecapSchema } from "./layouts/NewsRecap";
+import { ZoomThrough, calcZoomThrough, zoomThroughSchema } from "./layouts/ZoomThrough";
 import { TemplatePreview, templatePreviewSchema } from "./Preview";
 import {
   AD15_DEFAULTS,
@@ -42,6 +43,7 @@ import {
   PICK_ONE_DEFAULTS,
   NEWS_RECAP_DEFAULTS,
   FACTS_REEL_DEFAULTS,
+  ZOOM_THROUGH_DEFAULTS,
   CAPTIONS_DEFAULTS,
   CAPTION_IDS,
   CHAT_STORY_DEFAULTS,
@@ -110,6 +112,7 @@ const gridDive = withMusic(gridDiveSchema, GridDive, calcGridDive, { alone: (p) 
 const pickOne = withMusic(pickOneSchema, PickOne, calcPickOne);
 const newsRecap = withMusic(newsRecapSchema, NewsRecap, calcNewsRecap);
 const factsReel = withMusic(factsReelSchema, FactsReel, calcFactsReel, { alone: (p) => !p.voice });
+const zoomThrough = withMusic(zoomThroughSchema, ZoomThrough, calcZoomThrough, { alone: (p) => !p.voice });
 const captions = withMusic(captionsSchema, Captions, calcCaptions);
 
 const SIZE = { durationInFrames: 10 * FPS, fps: FPS, width: WIDTH, height: HEIGHT };
@@ -150,6 +153,7 @@ export const TemplateCompositions: React.FC = () => (
       <Composition id="Template-PickOne" {...pickOne} defaultProps={{ ...PICK_ONE_DEFAULTS, music: BRIGHT }} {...SIZE} />
       <Composition id="Template-NewsRecap" {...newsRecap} defaultProps={{ ...NEWS_RECAP_DEFAULTS, music: LOFI }} {...SIZE} />
       <Composition id="Template-FactsReel" {...factsReel} defaultProps={{ ...FACTS_REEL_DEFAULTS, music: CALM }} {...SIZE} />
+      <Composition id="Template-ZoomThrough" {...zoomThrough} defaultProps={{ ...ZOOM_THROUGH_DEFAULTS, music: BRIGHT }} {...SIZE} />
     </Folder>
     {/* Caption looks: the same clip with each style. Any layout with captions takes a `look`. */}
     <Folder name="templates-Captions">

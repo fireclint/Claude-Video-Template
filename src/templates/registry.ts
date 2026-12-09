@@ -30,6 +30,7 @@ import type { GridDiveProps } from "./layouts/GridDive";
 import type { PickOneProps } from "./layouts/PickOne";
 import type { FactsReelProps } from "./layouts/FactsReel";
 import type { NewsRecapProps } from "./layouts/NewsRecap";
+import type { ZoomThroughProps } from "./layouts/ZoomThrough";
 import catalog from "./catalog.json";
 import { Achievement, achievementSchema } from "./overlays/Achievement";
 import { Bento, bentoSchema } from "./overlays/Bento";
@@ -38,6 +39,10 @@ import { EchoWord, echoWordSchema } from "./overlays/EchoWord";
 import { ModeToggle, modeToggleSchema } from "./overlays/ModeToggle";
 import { Odometer, odometerSchema } from "./overlays/Odometer";
 import { WordStack, wordStackSchema } from "./overlays/WordStack";
+import { OpinionSlider, opinionSliderSchema } from "./overlays/OpinionSlider";
+import { SplitFlap, splitFlapSchema } from "./overlays/SplitFlap";
+import { Ticket, ticketSchema } from "./overlays/Ticket";
+import { WordWheel, wordWheelSchema } from "./overlays/WordWheel";
 import { ProfileCard, profileCardSchema } from "./overlays/ProfileCard";
 import { StatusMorph, statusMorphSchema } from "./overlays/StatusMorph";
 import { AskMe, askMeSchema } from "./overlays/AskMe";
@@ -94,6 +99,7 @@ import { IRIS_WIPE, IrisWipe, irisWipeSchema } from "./transitions/IrisWipe";
 import { BLINDS, Blinds, blindsSchema } from "./transitions/Blinds";
 import { TEXT_WALL, TextWall, textWallSchema } from "./transitions/TextWall";
 import { TILE_WIPE, TileWipe, tileWipeSchema } from "./transitions/TileWipe";
+import { RING_WIPE, RingWipe, ringWipeSchema } from "./transitions/RingWipe";
 
 // Every template, with sample props. The sample words and numbers only show what fits: replace them
 // with the user's own (their script, their real numbers, their real reviews) before anything is posted.
@@ -138,6 +144,7 @@ export const LAYOUT_IDS = [
   "Template-PickOne",
   "Template-NewsRecap",
   "Template-FactsReel",
+  "Template-ZoomThrough",
   ...CAPTION_IDS,
 ] as const;
 type LayoutId = (typeof LAYOUT_IDS)[number];
@@ -336,6 +343,73 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
     { bg: "transparent", value: 10000, decimals: 0, prefix: "", suffix: "", label: "Followers", at: 0.4, seconds: 2.2 },
     4,
   ),
+  "Template-WordWheel": entry(
+    "overlay",
+    WordWheel,
+    wordWheelSchema,
+    {
+      bg: "transparent",
+      lead: "By day I'm a",
+      words: [
+        { at: 0.4, text: "designer" },
+        { at: 1.3, text: "editor" },
+        { at: 2.2, text: "runner" },
+        { at: 3.1, text: "night owl" },
+      ],
+    },
+    4.2,
+  ),
+  "Template-SplitFlap": entry(
+    "overlay",
+    SplitFlap,
+    splitFlapSchema,
+    {
+      bg: "transparent",
+      title: "Departures",
+      messages: [
+        { at: 0.3, rows: ["NOW BOARDING", "PART 2"] },
+        { at: 2.4, rows: ["NEXT STOP", "PART 3"] },
+      ],
+    },
+    4.5,
+  ),
+  "Template-OpinionSlider": entry(
+    "overlay",
+    OpinionSlider,
+    opinionSliderSchema,
+    {
+      bg: "transparent",
+      question: "Pineapple *on pizza*",
+      left: "Overrated",
+      right: "Underrated",
+      from: 0.5,
+      stops: [
+        { at: 0.6, value: 0.18, say: "Hmm..." },
+        { at: 2.0, value: 0.86, say: "Underrated!" },
+      ],
+    },
+    4,
+  ),
+  "Template-Ticket": entry(
+    "overlay",
+    Ticket,
+    ticketSchema,
+    {
+      bg: "transparent",
+      kind: "Boarding pass",
+      title: "LIS → TYO",
+      subtitle: "Lisbon to Tokyo",
+      fields: [
+        { label: "Date", value: "12 MAR" },
+        { label: "Gate", value: "B12" },
+        { label: "Board", value: "09:40" },
+      ],
+      stub: { label: "Seat", value: "14A" },
+      at: 0.2,
+      tearAt: 2.4,
+    },
+    4,
+  ),
 
   // ── Overlays for the SPLIT panel (also readable straight over footage) ─────────────────────
   "Template-Checklist": entry(
@@ -529,6 +603,7 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
   "Template-TextWall": entry("overlay", TextWall, textWallSchema, { bg: "transparent", word: CHANNEL_NAME }, TEXT_WALL.frames / 30),
   "Template-TileWipe": entry("overlay", TileWipe, tileWipeSchema, { bg: "transparent", x: 540, y: 565 }, TILE_WIPE.frames / 30),
   "Template-Blinds": entry("overlay", Blinds, blindsSchema, { bg: "transparent", direction: "horizontal" }, BLINDS.frames / 30),
+  "Template-RingWipe": entry("overlay", RingWipe, ringWipeSchema, { bg: "transparent", x: 540, y: 565 }, RING_WIPE.frames / 30),
 
   // ── Full-screen scenes ─────────────────────────────────────────────────────────────────────
   "Template-Headline": entry("insert", Headline, headlineSchema, { text: "Still doing it *by hand?*", sub: "There's a faster way" }, 3),
@@ -1102,6 +1177,25 @@ export const NEWS_RECAP_DEFAULTS: NewsRecapProps = {
   shift: 680,
   look: "marker",
   captions: "",
+  seconds: 0,
+};
+
+export const ZOOM_THROUGH_DEFAULTS: ZoomThroughProps = {
+  sfx: true,
+  items: [
+    { src: "", label: "January", at: 0, x: 0.5, y: 0.5 },
+    { src: "", label: "March", at: 3.2, x: 0.62, y: 0.5 },
+    { src: "", label: "May", at: 4.7, x: 0.4, y: 0.56 },
+    { src: "", label: "August", at: 6.2, x: 0.6, y: 0.46 },
+    { src: "", label: "October", at: 7.7, x: 0.42, y: 0.52 },
+    { src: "", label: "December", at: 9.2, x: 0.58, y: 0.5 },
+  ],
+  window: 0.34,
+  hook: { text: "My year in *six pictures*", seconds: 1.5 },
+  voice: "",
+  captions: "",
+  look: "marker",
+  captionTop: 1150,
   seconds: 0,
 };
 
