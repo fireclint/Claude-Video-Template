@@ -49,6 +49,9 @@ import { NewsTicker, newsTickerSchema } from "./overlays/NewsTicker";
 import { SpeechBubble, speechBubbleSchema } from "./overlays/SpeechBubble";
 import { SpeedLines, speedLinesSchema } from "./overlays/SpeedLines";
 import { SwipeDeck, swipeDeckSchema } from "./overlays/SwipeDeck";
+import { BarrelReel, barrelReelSchema } from "./overlays/BarrelReel";
+import { Coverflow, coverflowSchema } from "./overlays/Coverflow";
+import { PhotoMarquee, photoMarqueeSchema } from "./overlays/PhotoMarquee";
 import { TearCalendar, tearCalendarSchema } from "./overlays/TearCalendar";
 import { ProfileCard, profileCardSchema } from "./overlays/ProfileCard";
 import { StatusMorph, statusMorphSchema } from "./overlays/StatusMorph";
@@ -92,6 +95,8 @@ import { VideoProgress, videoProgressSchema } from "./overlays/VideoProgress";
 import { WordSlam, wordSlamSchema } from "./overlays/WordSlam";
 import { BarChart, barChartSchema } from "./scenes/BarChart";
 import { ChapterTitle, chapterTitleSchema } from "./scenes/ChapterTitle";
+import { PhotoHelix, photoHelixSchema } from "./scenes/PhotoHelix";
+import { TiltedWall, tiltedWallSchema } from "./scenes/TiltedWall";
 import { Comparison, comparisonSchema } from "./scenes/Comparison";
 import { DonutChart, donutChartSchema } from "./scenes/DonutChart";
 import { Headline, headlineSchema } from "./scenes/Headline";
@@ -693,6 +698,47 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
     },
     4,
   ),
+  "Template-PhotoMarquee": entry(
+    "overlay",
+    PhotoMarquee,
+    photoMarqueeSchema,
+    {
+      bg: "transparent",
+      items: Array.from({ length: 8 }, () => ({ src: "" })),
+      direction: "rows",
+      lanes: 2,
+      shape: "portrait",
+      speed: 90,
+      title: "A year of *making things*",
+    },
+    5,
+  ),
+  "Template-BarrelReel": entry(
+    "overlay",
+    BarrelReel,
+    barrelReelSchema,
+    {
+      bg: "transparent",
+      items: ["Tacos", "Ramen", "Pizza", "Curry", "Salad", "Dumplings"].map((label) => ({ src: "", label })),
+      spins: [
+        { at: 0.6, item: 2 },
+        { at: 2.6, item: 4 },
+      ],
+      seconds: 1.3,
+    },
+    4.5,
+  ),
+  "Template-Coverflow": entry(
+    "overlay",
+    Coverflow,
+    coverflowSchema,
+    {
+      bg: "transparent",
+      items: ["Living room", "Kitchen", "Bedroom", "Office", "Garden"].map((label, i) => ({ src: "", label, at: i * 1.1 })),
+      shape: "portrait",
+    },
+    5.5,
+  ),
   "Template-SearchBar": entry(
     "overlay",
     SearchBar,
@@ -783,6 +829,31 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
     5,
   ),
   "Template-ChapterTitle": entry("insert", ChapterTitle, chapterTitleSchema, { label: "Part", number: 2, title: "The *setup*" }, 3),
+  "Template-TiltedWall": entry(
+    "insert",
+    TiltedWall,
+    tiltedWallSchema,
+    {
+      items: ["Morning light", "The studio", "First sketch", "Night walk", "Market day", "The *finished* piece", "Road trip", "Rainy window", "Desk setup", "Sunday cooking"].map((label) => ({ src: "", label })),
+      columns: 4,
+      tilt: -14,
+      shape: "portrait",
+      speed: 70,
+      lifts: [
+        { at: 1.4, item: 5, seconds: 1.8 },
+        { at: 4.0, item: 2, seconds: 1.6 },
+      ],
+      title: "Things I *made* this year",
+    },
+    6.5,
+  ),
+  "Template-PhotoHelix": entry(
+    "insert",
+    PhotoHelix,
+    photoHelixSchema,
+    { items: Array.from({ length: 8 }, () => ({ src: "" })), perTurn: 9, speed: 1.2, shape: "portrait", title: "The year in *pictures*" },
+    5,
+  ),
 };
 
 // Each scene's length comes from catalog.json, so the gallery page's timeline always matches the ad.

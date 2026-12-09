@@ -1289,6 +1289,47 @@
       "y"
     ]
   },
+  "Template-PhotoMarquee": {
+    "name": "Photo marquee",
+    "kind": "overlay",
+    "preview": "split",
+    "poster": 2.0,
+    "about": "Lanes of your pictures sliding past forever, neighbouring lanes the opposite way: rows sideways or columns up and down, with an optional line over the middle. Sits on the split panel above you, or set top and bottom to fill more of the frame.",
+    "props": [
+      "items (src)",
+      "direction (rows / columns)",
+      "lanes",
+      "shape",
+      "speed",
+      "title",
+      "top / bottom"
+    ]
+  },
+  "Template-BarrelReel": {
+    "name": "Barrel reel",
+    "kind": "overlay",
+    "preview": "split",
+    "poster": 2.3,
+    "about": "A slot-machine reel of your pictures on a drum. On each cue it rolls at least a full turn and lands, with a bump, on the picture you name, and its label pops up. For \"what's for dinner\" or picking a winner. Sits on the split panel above you.",
+    "props": [
+      "items (src, label)",
+      "spins (at, item)",
+      "seconds",
+      "y"
+    ]
+  },
+  "Template-Coverflow": {
+    "name": "Coverflow row",
+    "kind": "overlay",
+    "preview": "split",
+    "poster": 1.6,
+    "about": "A sideways row of your pictures: the middle one faces the camera and the rest angle away. On each cue the row glides one along and the next turns to face you, with its label. For room tours, outfits and top picks. Sits on the split panel above you.",
+    "props": [
+      "items (src, label, at)",
+      "shape",
+      "y"
+    ]
+  },
   "Template-BlockWipe": {
     "name": "Block wipe",
     "kind": "overlay",
@@ -1506,6 +1547,34 @@
     "props": [
       "label",
       "number",
+      "title"
+    ]
+  },
+  "Template-TiltedWall": {
+    "name": "Tilted photo wall",
+    "kind": "insert",
+    "poster": 2.4,
+    "about": "An endless wall of your pictures, turned at an angle and panning slowly, with an optional line over it. On each cue the wall slows and dims, and one picture lifts out of its slot to fill the middle with its label, then drops back in.",
+    "props": [
+      "items (src, label)",
+      "columns",
+      "tilt",
+      "shape",
+      "speed",
+      "lifts (at, item, seconds)",
+      "title"
+    ]
+  },
+  "Template-PhotoHelix": {
+    "name": "Photo helix",
+    "kind": "insert",
+    "poster": 2.0,
+    "about": "Your pictures spiralling up a turning helix that climbs the whole frame, endlessly, with an optional line in front. It spins up fast and settles. A montage for intros and recaps.",
+    "props": [
+      "items (src)",
+      "perTurn",
+      "speed",
+      "shape",
       "title"
     ]
   }
