@@ -430,6 +430,34 @@
       "captions + look"
     ]
   },
+  "Template-NewsRecap": {
+    "name": "News recap",
+    "kind": "layout",
+    "poster": 6.6,
+    "about": "\"This week in…\": each story fills the panel above you as a card with its number, headline, picture and points that tick in as you say them, a progress bar across the top, then a numbered recap of every headline.",
+    "props": [
+      "face video",
+      "kicker",
+      "stories (title, tag, src, points)",
+      "recap",
+      "hook",
+      "shift",
+      "captions + look"
+    ]
+  },
+  "Template-FactsReel": {
+    "name": "Facts reel",
+    "kind": "layout",
+    "poster": 6.2,
+    "about": "The facts format: each number rolls up huge over your picture or clip, with a line under it and its source, and a heartbeat line sweeps across to bring in the next. Real facts only, each with its source.",
+    "props": [
+      "title",
+      "facts (value, prefix/suffix, line, source, src)",
+      "dim",
+      "voice",
+      "captions + look"
+    ]
+  },
   "Template-CaptionsMarker": {
     "name": "Marker captions",
     "kind": "captions",
@@ -882,6 +910,34 @@
       "off / on",
       "at",
       "tone",
+      "y"
+    ]
+  },
+  "Template-WordStack": {
+    "name": "Word stack",
+    "kind": "overlay",
+    "preview": "face",
+    "poster": 2.6,
+    "about": "A tight tower of words that reads top to bottom: each slams in at the bottom as it's said, sized to the same width as the rest so the edges line up, pushing the ones above it up. The last lands in the accent.",
+    "props": [
+      "words (at, text)",
+      "width",
+      "bottom",
+      "tone"
+    ]
+  },
+  "Template-Odometer": {
+    "name": "Odometer",
+    "kind": "overlay",
+    "preview": "face",
+    "about": "A number rolls into place like a mechanical counter, each digit's wheel spinning and settling in turn, then an accent bar underlines it. Followers, views, sales: real numbers only.",
+    "props": [
+      "value",
+      "decimals",
+      "prefix / suffix",
+      "label",
+      "at",
+      "seconds",
       "y"
     ]
   },

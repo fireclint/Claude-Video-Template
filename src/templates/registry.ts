@@ -28,12 +28,16 @@ import type { BackdropSwapProps } from "./layouts/BackdropSwap";
 import type { ClipCarouselProps } from "./layouts/ClipCarousel";
 import type { GridDiveProps } from "./layouts/GridDive";
 import type { PickOneProps } from "./layouts/PickOne";
+import type { FactsReelProps } from "./layouts/FactsReel";
+import type { NewsRecapProps } from "./layouts/NewsRecap";
 import catalog from "./catalog.json";
 import { Achievement, achievementSchema } from "./overlays/Achievement";
 import { Bento, bentoSchema } from "./overlays/Bento";
 import { CursorClick, cursorClickSchema } from "./overlays/CursorClick";
 import { EchoWord, echoWordSchema } from "./overlays/EchoWord";
 import { ModeToggle, modeToggleSchema } from "./overlays/ModeToggle";
+import { Odometer, odometerSchema } from "./overlays/Odometer";
+import { WordStack, wordStackSchema } from "./overlays/WordStack";
 import { ProfileCard, profileCardSchema } from "./overlays/ProfileCard";
 import { StatusMorph, statusMorphSchema } from "./overlays/StatusMorph";
 import { AskMe, askMeSchema } from "./overlays/AskMe";
@@ -132,6 +136,8 @@ export const LAYOUT_IDS = [
   "Template-BackdropSwap",
   "Template-GridDive",
   "Template-PickOne",
+  "Template-NewsRecap",
+  "Template-FactsReel",
   ...CAPTION_IDS,
 ] as const;
 type LayoutId = (typeof LAYOUT_IDS)[number];
@@ -304,6 +310,31 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
     modeToggleSchema,
     { bg: "transparent", label: "Honest mode", off: "OFF", on: "ON", at: 0.9, tone: "green" },
     3,
+  ),
+  "Template-WordStack": entry(
+    "overlay",
+    WordStack,
+    wordStackSchema,
+    {
+      bg: "transparent",
+      words: [
+        { at: 0, text: "Stop" },
+        { at: 0.45, text: "waiting" },
+        { at: 0.9, text: "to" },
+        { at: 1.35, text: "start." },
+      ],
+      width: 520,
+      bottom: 1260,
+      tone: "accent",
+    },
+    3.5,
+  ),
+  "Template-Odometer": entry(
+    "overlay",
+    Odometer,
+    odometerSchema,
+    { bg: "transparent", value: 10000, decimals: 0, prefix: "", suffix: "", label: "Followers", at: 0.4, seconds: 2.2 },
+    4,
   ),
 
   // ── Overlays for the SPLIT panel (also readable straight over footage) ─────────────────────
@@ -1034,6 +1065,61 @@ export const PICK_ONE_DEFAULTS: PickOneProps = {
   captions: "",
   look: "marker",
   captionTop: 1150,
+  seconds: 0,
+};
+
+// The stand-in's words: "This is the starter video. It can split the screen, or take it over. Every graphic
+// is timed to a spoken word. Copy this folder to start a real one."
+export const NEWS_RECAP_DEFAULTS: NewsRecapProps = {
+  sfx: true,
+  face: STAND_IN_FACE,
+  hook: { text: "This week, *in two minutes*", seconds: 2 },
+  kicker: "This week",
+  stories: [
+    {
+      at: 2.19,
+      title: "The panel can *split the screen*",
+      tag: "Layouts",
+      src: "",
+      points: [
+        { at: 2.6, text: "A card on top" },
+        { at: 3.02, text: "You, still talking below" },
+        { at: 3.8, text: "Or it takes it *over*" },
+      ],
+    },
+    {
+      at: 4.8,
+      title: "Every graphic is *timed to a word*",
+      tag: "Timing",
+      src: "",
+      points: [
+        { at: 5.23, text: "Cued off the transcript" },
+        { at: 6.0, text: "Re-cut? It re-syncs" },
+      ],
+    },
+  ],
+  recap: { title: "In *short*", at: 7.78 },
+  shift: 680,
+  look: "marker",
+  captions: "",
+  seconds: 0,
+};
+
+// Facts about this template itself, so the samples are true. Replace them with yours, each with its source.
+export const FACTS_REEL_DEFAULTS: FactsReelProps = {
+  sfx: true,
+  title: "This template, *by the numbers*",
+  titleSeconds: 1.8,
+  facts: [
+    { at: 2.0, value: 30, decimals: 0, prefix: "", suffix: "fps", line: "frames in *every second* of video", source: "theme.ts", src: "" },
+    { at: 4.6, value: 2073600, decimals: 0, prefix: "", suffix: "", line: "pixels in *every frame*, 1080 × 1920", source: "theme.ts", src: "" },
+    { at: 7.2, value: 8, decimals: 0, prefix: "", suffix: "", line: "sound effects, *made from code*", source: "npm run starter", src: "" },
+  ],
+  dim: 0.55,
+  voice: "",
+  captions: "",
+  look: "marker",
+  captionTop: 1300,
   seconds: 0,
 };
 

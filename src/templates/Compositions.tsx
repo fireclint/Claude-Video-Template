@@ -30,6 +30,8 @@ import { BackdropSwap, backdropSwapSchema, calcBackdropSwap } from "./layouts/Ba
 import { ClipCarousel, calcClipCarousel, clipCarouselSchema } from "./layouts/ClipCarousel";
 import { GridDive, calcGridDive, gridDiveSchema } from "./layouts/GridDive";
 import { PickOne, calcPickOne, pickOneSchema } from "./layouts/PickOne";
+import { FactsReel, calcFactsReel, factsReelSchema } from "./layouts/FactsReel";
+import { NewsRecap, calcNewsRecap, newsRecapSchema } from "./layouts/NewsRecap";
 import { TemplatePreview, templatePreviewSchema } from "./Preview";
 import {
   AD15_DEFAULTS,
@@ -38,6 +40,8 @@ import {
   CLIP_CAROUSEL_DEFAULTS,
   GRID_DIVE_DEFAULTS,
   PICK_ONE_DEFAULTS,
+  NEWS_RECAP_DEFAULTS,
+  FACTS_REEL_DEFAULTS,
   CAPTIONS_DEFAULTS,
   CAPTION_IDS,
   CHAT_STORY_DEFAULTS,
@@ -104,6 +108,8 @@ const clipCarousel = withMusic(clipCarouselSchema, ClipCarousel, calcClipCarouse
 const backdropSwap = withMusic(backdropSwapSchema, BackdropSwap, calcBackdropSwap);
 const gridDive = withMusic(gridDiveSchema, GridDive, calcGridDive, { alone: (p) => !p.voice });
 const pickOne = withMusic(pickOneSchema, PickOne, calcPickOne);
+const newsRecap = withMusic(newsRecapSchema, NewsRecap, calcNewsRecap);
+const factsReel = withMusic(factsReelSchema, FactsReel, calcFactsReel, { alone: (p) => !p.voice });
 const captions = withMusic(captionsSchema, Captions, calcCaptions);
 
 const SIZE = { durationInFrames: 10 * FPS, fps: FPS, width: WIDTH, height: HEIGHT };
@@ -142,6 +148,8 @@ export const TemplateCompositions: React.FC = () => (
       <Composition id="Template-BackdropSwap" {...backdropSwap} defaultProps={{ ...BACKDROP_SWAP_DEFAULTS, music: CALM }} {...SIZE} />
       <Composition id="Template-GridDive" {...gridDive} defaultProps={{ ...GRID_DIVE_DEFAULTS, music: LOFI }} {...SIZE} />
       <Composition id="Template-PickOne" {...pickOne} defaultProps={{ ...PICK_ONE_DEFAULTS, music: BRIGHT }} {...SIZE} />
+      <Composition id="Template-NewsRecap" {...newsRecap} defaultProps={{ ...NEWS_RECAP_DEFAULTS, music: LOFI }} {...SIZE} />
+      <Composition id="Template-FactsReel" {...factsReel} defaultProps={{ ...FACTS_REEL_DEFAULTS, music: CALM }} {...SIZE} />
     </Folder>
     {/* Caption looks: the same clip with each style. Any layout with captions takes a `look`. */}
     <Folder name="templates-Captions">
