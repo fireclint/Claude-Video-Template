@@ -43,6 +43,13 @@ import { OpinionSlider, opinionSliderSchema } from "./overlays/OpinionSlider";
 import { SplitFlap, splitFlapSchema } from "./overlays/SplitFlap";
 import { Ticket, ticketSchema } from "./overlays/Ticket";
 import { WordWheel, wordWheelSchema } from "./overlays/WordWheel";
+import { Celebrate, celebrateSchema } from "./overlays/Celebrate";
+import { CreditsRoll, creditsRollSchema } from "./overlays/CreditsRoll";
+import { NewsTicker, newsTickerSchema } from "./overlays/NewsTicker";
+import { SpeechBubble, speechBubbleSchema } from "./overlays/SpeechBubble";
+import { SpeedLines, speedLinesSchema } from "./overlays/SpeedLines";
+import { SwipeDeck, swipeDeckSchema } from "./overlays/SwipeDeck";
+import { TearCalendar, tearCalendarSchema } from "./overlays/TearCalendar";
 import { ProfileCard, profileCardSchema } from "./overlays/ProfileCard";
 import { StatusMorph, statusMorphSchema } from "./overlays/StatusMorph";
 import { AskMe, askMeSchema } from "./overlays/AskMe";
@@ -100,6 +107,9 @@ import { BLINDS, Blinds, blindsSchema } from "./transitions/Blinds";
 import { TEXT_WALL, TextWall, textWallSchema } from "./transitions/TextWall";
 import { TILE_WIPE, TileWipe, tileWipeSchema } from "./transitions/TileWipe";
 import { RING_WIPE, RingWipe, ringWipeSchema } from "./transitions/RingWipe";
+import { COMIC_BURST, ComicBurst, comicBurstSchema } from "./transitions/ComicBurst";
+import { PAPER_TEAR, PaperTear, paperTearSchema } from "./transitions/PaperTear";
+import { SHUTTER_WIPE, ShutterWipe, shutterWipeSchema } from "./transitions/ShutterWipe";
 
 // Every template, with sample props. The sample words and numbers only show what fits: replace them
 // with the user's own (their script, their real numbers, their real reviews) before anything is posted.
@@ -410,6 +420,86 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
     },
     4,
   ),
+  "Template-Celebrate": entry(
+    "overlay",
+    Celebrate,
+    celebrateSchema,
+    {
+      bg: "transparent",
+      kind: "confetti",
+      bursts: [
+        { at: 0.3, x: 200, y: 1450 },
+        { at: 0.45, x: 880, y: 1450 },
+      ],
+      count: 70,
+    },
+    3.5,
+  ),
+  "Template-SpeedLines": entry(
+    "overlay",
+    SpeedLines,
+    speedLinesSchema,
+    { bg: "transparent", x: 540, y: 580, radius: 330, at: 0.3, seconds: 2, tone: "dark" },
+    3,
+  ),
+  "Template-SpeechBubble": entry(
+    "overlay",
+    SpeechBubble,
+    speechBubbleSchema,
+    {
+      bg: "transparent",
+      kind: "think",
+      text: "Is it Friday yet?",
+      x: 850,
+      y: 440,
+      tail: { x: 690, y: 520 },
+      width: 300,
+      at: 0.3,
+      typing: 1.2,
+    },
+    3.5,
+  ),
+  "Template-CreditsRoll": entry(
+    "overlay",
+    CreditsRoll,
+    creditsRollSchema,
+    {
+      bg: "transparent",
+      title: "Credits",
+      credits: [
+        { role: "Written by", name: "Me" },
+        { role: "Camera", name: "My phone" },
+        { role: "Lighting", name: "The window" },
+        { role: "Catering", name: "Also me" },
+        { role: "Special thanks", name: "You" },
+      ],
+      closing: "Thanks for *watching*",
+    },
+    6,
+  ),
+  "Template-TearCalendar": entry(
+    "overlay",
+    TearCalendar,
+    tearCalendarSchema,
+    { bg: "transparent", from: "2026-03-09", to: "2026-03-13", label: "Drops *Friday*", at: 0.5, seconds: 1.6 },
+    4,
+  ),
+  "Template-NewsTicker": entry(
+    "overlay",
+    NewsTicker,
+    newsTickerSchema,
+    {
+      bg: "transparent",
+      tag: "Live",
+      headlines: [
+        { at: 0, text: "New videos *every Tuesday*" },
+        { at: 2.4, text: "Part 2 drops *this Friday*" },
+      ],
+      crawl: ["Replace these lines with your own", "Follow for part 2", "Comment your questions below"],
+      speed: 160,
+    },
+    4.5,
+  ),
 
   // ── Overlays for the SPLIT panel (also readable straight over footage) ─────────────────────
   "Template-Checklist": entry(
@@ -589,6 +679,20 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
     },
     4.5,
   ),
+  "Template-SwipeDeck": entry(
+    "overlay",
+    SwipeDeck,
+    swipeDeckSchema,
+    {
+      bg: "transparent",
+      cards: [
+        { src: "", label: "Standing desk", at: 0.9, verdict: "yes" },
+        { src: "", label: "Smart mug", at: 1.9, verdict: "no" },
+        { src: "", label: "Ring light", at: 2.9, verdict: "yes" },
+      ],
+    },
+    4,
+  ),
   "Template-SearchBar": entry(
     "overlay",
     SearchBar,
@@ -604,6 +708,9 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
   "Template-TileWipe": entry("overlay", TileWipe, tileWipeSchema, { bg: "transparent", x: 540, y: 565 }, TILE_WIPE.frames / 30),
   "Template-Blinds": entry("overlay", Blinds, blindsSchema, { bg: "transparent", direction: "horizontal" }, BLINDS.frames / 30),
   "Template-RingWipe": entry("overlay", RingWipe, ringWipeSchema, { bg: "transparent", x: 540, y: 565 }, RING_WIPE.frames / 30),
+  "Template-ShutterWipe": entry("overlay", ShutterWipe, shutterWipeSchema, { bg: "transparent", x: 540, y: 565 }, SHUTTER_WIPE.frames / 30),
+  "Template-PaperTear": entry("overlay", PaperTear, paperTearSchema, { bg: "transparent", direction: "right" }, PAPER_TEAR.frames / 30),
+  "Template-ComicBurst": entry("overlay", ComicBurst, comicBurstSchema, { bg: "transparent", x: 540, y: 700, word: "Wait" }, COMIC_BURST.frames / 30),
 
   // ── Full-screen scenes ─────────────────────────────────────────────────────────────────────
   "Template-Headline": entry("insert", Headline, headlineSchema, { text: "Still doing it *by hand?*", sub: "There's a faster way" }, 3),

@@ -1008,6 +1008,89 @@
       "y"
     ]
   },
+  "Template-Celebrate": {
+    "name": "Confetti / hearts",
+    "kind": "overlay",
+    "preview": "face",
+    "poster": 0.9,
+    "about": "A celebration on cue: flat confetti bursting up and fluttering down, or hearts rising and swaying like the likes on a live stream. One or more bursts, each from its own point.",
+    "props": [
+      "kind (confetti / hearts)",
+      "bursts (at, x, y)",
+      "count"
+    ]
+  },
+  "Template-SpeedLines": {
+    "name": "Speed lines",
+    "kind": "overlay",
+    "preview": "face",
+    "poster": 1.0,
+    "about": "Anime focus lines rush in from the edges toward your face on a cue and flicker there, leaving the middle clear, then rush back out. For a dramatic beat or a realisation.",
+    "props": [
+      "x / y",
+      "radius",
+      "at",
+      "seconds",
+      "tone"
+    ]
+  },
+  "Template-SpeechBubble": {
+    "name": "Speech bubble",
+    "kind": "overlay",
+    "preview": "face",
+    "poster": 2.0,
+    "about": "A comic bubble pops out beside you, its tail reaching for your head, and the words type in: say (rounded), think (a cloud with puffs) or shout (a jagged burst). For inner thoughts in skits.",
+    "props": [
+      "kind (say / think / shout)",
+      "text",
+      "x / y",
+      "tail",
+      "width",
+      "at",
+      "typing"
+    ]
+  },
+  "Template-CreditsRoll": {
+    "name": "Credits roll",
+    "kind": "overlay",
+    "preview": "face",
+    "poster": 2.6,
+    "about": "End-of-video credits rolling up over you, roles and names on a centre line (\"Lighting: the window\"), then a closing line lands. The roll takes the whole clip, so a longer clip rolls slower.",
+    "props": [
+      "title",
+      "credits (role, name)",
+      "closing",
+      "top / bottom"
+    ]
+  },
+  "Template-TearCalendar": {
+    "name": "Tear-off calendar",
+    "kind": "overlay",
+    "preview": "face",
+    "poster": 3.0,
+    "about": "A desk calendar whose pages tear off one after another, faster and faster, until it lands on your date, with a line under it: \"Drops Friday\", a launch countdown, how long something took.",
+    "props": [
+      "from / to (YYYY-MM-DD)",
+      "label",
+      "at",
+      "seconds",
+      "y"
+    ]
+  },
+  "Template-NewsTicker": {
+    "name": "News ticker",
+    "kind": "overlay",
+    "preview": "face",
+    "poster": 2.0,
+    "about": "A news band across the frame: a tag with a blinking dot, a headline that can change on cues, and a strip of text crawling along under it, round and round.",
+    "props": [
+      "tag",
+      "headlines (at, text)",
+      "crawl",
+      "speed",
+      "y"
+    ]
+  },
   "Template-Checklist": {
     "name": "Checklist",
     "kind": "overlay",
@@ -1195,6 +1278,17 @@
       "top / bottom"
     ]
   },
+  "Template-SwipeDeck": {
+    "name": "Swipe deck",
+    "kind": "overlay",
+    "preview": "split",
+    "poster": 2.1,
+    "about": "A deck of cards, each a picture and a label. On each cue the top card flies off right with a heart or left with a cross, and the next rises. For hot takes and \"would I buy it again?\". Sits on the split panel above you.",
+    "props": [
+      "cards (src, label, at, verdict)",
+      "y"
+    ]
+  },
   "Template-BlockWipe": {
     "name": "Block wipe",
     "kind": "overlay",
@@ -1256,6 +1350,39 @@
     "props": [
       "x",
       "y"
+    ]
+  },
+  "Template-ShutterWipe": {
+    "name": "Shutter wipe",
+    "kind": "overlay",
+    "preview": "transition",
+    "poster": 0.4,
+    "about": "Camera aperture blades turn and close to a solid frame, then open onto the next clip. Add the shutter sound on the cut. Fully covered from 0.43 to 0.53 seconds: cut at 0.5.",
+    "props": [
+      "x",
+      "y"
+    ]
+  },
+  "Template-PaperTear": {
+    "name": "Paper tear",
+    "kind": "overlay",
+    "preview": "transition",
+    "poster": 0.3,
+    "about": "A sheet of paper with a ragged torn edge sweeps across and covers the frame, then its torn back edge sweeps on and off, white fibres along both tears. Any direction. Fully covered from 0.43 to 0.53 seconds: cut at 0.5.",
+    "props": [
+      "direction"
+    ]
+  },
+  "Template-ComicBurst": {
+    "name": "Comic burst",
+    "kind": "overlay",
+    "preview": "transition",
+    "poster": 0.45,
+    "about": "A jagged comic starburst explodes from a point with a word in it (\"WAIT\", \"POW\"), fills the frame, then snaps back to the point. Fully covered from 0.43 to 0.53 seconds: cut at 0.5.",
+    "props": [
+      "x",
+      "y",
+      "word"
     ]
   },
   "Template-Headline": {
