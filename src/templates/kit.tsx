@@ -124,3 +124,25 @@ export const pressAmount = (frame: number, at: number) => {
   const p = frame - at;
   return p >= 0 && p <= 8 ? Math.sin((p / 8) * Math.PI) : 0;
 };
+
+let measureCtx: CanvasRenderingContext2D | null = null;
+// The lines `text` wraps into at a font (weight, size, family) within maxWidth, measured the way the
+// browser draws it, so a card can be sized to its words before they're shown. *Markup* is ignored.
+export const wrapText = (text: string, weight: number, size: number, family: string, maxWidth: number): string[] => {
+  const words = text.replace(/[*!+]/g, "").split(/\s+/).filter(Boolean);
+  if (!measureCtx) measureCtx = document.createElement("canvas").getContext("2d");
+  const ctx = measureCtx;
+  const width = (s: string) => (ctx ? ctx.measureText(s).width : s.length * size * 0.56);
+  if (ctx) ctx.font = `${weight} ${size}px "${family}"`;
+  const lines: string[] = [];
+  let line = "";
+  for (const w of words) {
+    const next = line ? `${line} ${w}` : w;
+    if (line && width(next) > maxWidth) {
+      lines.push(line);
+      line = w;
+    } else line = next;
+  }
+  if (line) lines.push(line);
+  return lines.length ? lines : [""];
+};

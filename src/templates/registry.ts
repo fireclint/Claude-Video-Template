@@ -31,6 +31,7 @@ import type { PickOneProps } from "./layouts/PickOne";
 import type { FactsReelProps } from "./layouts/FactsReel";
 import type { NewsRecapProps } from "./layouts/NewsRecap";
 import type { ZoomThroughProps } from "./layouts/ZoomThrough";
+import type { QnAProps } from "./layouts/QnA";
 import catalog from "./catalog.json";
 import { Achievement, achievementSchema } from "./overlays/Achievement";
 import { Bento, bentoSchema } from "./overlays/Bento";
@@ -51,6 +52,9 @@ import { SpeedLines, speedLinesSchema } from "./overlays/SpeedLines";
 import { SwipeDeck, swipeDeckSchema } from "./overlays/SwipeDeck";
 import { BarrelReel, barrelReelSchema } from "./overlays/BarrelReel";
 import { Coverflow, coverflowSchema } from "./overlays/Coverflow";
+import { QuestionDeck, questionDeckSchema } from "./overlays/QuestionDeck";
+import { QuestionJar, questionJarSchema } from "./overlays/QuestionJar";
+import { FaqAccordion, faqAccordionSchema } from "./overlays/FaqAccordion";
 import { PhotoMarquee, photoMarqueeSchema } from "./overlays/PhotoMarquee";
 import { TearCalendar, tearCalendarSchema } from "./overlays/TearCalendar";
 import { ProfileCard, profileCardSchema } from "./overlays/ProfileCard";
@@ -160,6 +164,7 @@ export const LAYOUT_IDS = [
   "Template-NewsRecap",
   "Template-FactsReel",
   "Template-ZoomThrough",
+  "Template-QnA",
   ...CAPTION_IDS,
 ] as const;
 type LayoutId = (typeof LAYOUT_IDS)[number];
@@ -505,6 +510,23 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
     },
     4.5,
   ),
+  "Template-QuestionJar": entry(
+    "overlay",
+    QuestionJar,
+    questionJarSchema,
+    {
+      bg: "transparent",
+      label: "Questions",
+      questions: [
+        { at: 0.4, text: "Paste a real question here" },
+        { at: 2.4, text: "Word for word, as it was asked" },
+        { at: 4.4, text: "Swap these for your own" },
+      ],
+      jar: { x: 860, y: 1250 },
+      note: { x: 400, y: 940 },
+    },
+    6,
+  ),
 
   // ── Overlays for the SPLIT panel (also readable straight over footage) ─────────────────────
   "Template-Checklist": entry(
@@ -738,6 +760,37 @@ export const TEMPLATES: Record<TemplateId, ReturnType<typeof entry>> = {
       shape: "portrait",
     },
     5.5,
+  ),
+  "Template-QuestionDeck": entry(
+    "overlay",
+    QuestionDeck,
+    questionDeckSchema,
+    {
+      bg: "transparent",
+      label: "Your questions",
+      questions: [
+        { at: 0.5, text: "Paste a real question here, word for word", from: "from @viewer_name" },
+        { at: 2.3, text: "Then the next one you were asked", from: "" },
+        { at: 4.1, text: "Only questions people really sent you", from: "from @viewer_name" },
+      ],
+    },
+    5.8,
+  ),
+  "Template-FaqAccordion": entry(
+    "overlay",
+    FaqAccordion,
+    faqAccordionSchema,
+    {
+      bg: "transparent",
+      title: "FAQ",
+      items: [
+        { q: "How do I add my own questions?", a: "Type them into the items in Studio's right-hand panel.", at: 0.6 },
+        { q: "When does each one open?", a: "At its time, in seconds into the clip. The one before closes.", at: 2.1 },
+        { q: "How long can an answer be?", a: "A line or two, so it can be read before the next one opens.", at: 3.6 },
+        { q: "Where does the list sit?", a: "In the SPLIT panel, or wherever top and bottom say.", at: 5.1 },
+      ],
+    },
+    6.8,
   ),
   "Template-SearchBar": entry(
     "overlay",
@@ -1371,6 +1424,21 @@ export const ZOOM_THROUGH_DEFAULTS: ZoomThroughProps = {
   window: 0.34,
   hook: { text: "My year in *six pictures*", seconds: 1.5 },
   voice: "",
+  captions: "",
+  look: "marker",
+  captionTop: 1150,
+  seconds: 0,
+};
+
+export const QNA_DEFAULTS: QnAProps = {
+  face: { src: "", focusY: 0.3, zoom: 1 },
+  questions: [
+    { at: 0, text: "Paste a real question here, word for word", from: "" },
+    { at: 3.6, text: "Then the next one you were asked", from: "" },
+    { at: 7.0, text: "Only questions people really sent you", from: "" },
+  ],
+  top: 820,
+  ask: { text: "Ask yours in the *comments*", at: 9.6 },
   captions: "",
   look: "marker",
   captionTop: 1150,

@@ -471,6 +471,20 @@
       "captions + look"
     ]
   },
+  "Template-QnA": {
+    "name": "Q&A",
+    "kind": "layout",
+    "poster": 1.5,
+    "about": "A plain Q&A for answering your followers' questions: the question you're on sits in a simple box under your chin while you answer, with captions below, and each question just replaces the one before. A last line asks for more questions.",
+    "props": [
+      "face video",
+      "questions (at, text, from)",
+      "top",
+      "ask",
+      "captions + look"
+    ]
+  },
+
   "Template-CaptionsMarker": {
     "name": "Marker captions",
     "kind": "captions",
@@ -1091,6 +1105,19 @@
       "y"
     ]
   },
+  "Template-QuestionJar": {
+    "name": "Question jar",
+    "kind": "overlay",
+    "preview": "face",
+    "poster": 1.6,
+    "about": "A jar of folded paper slips: on each cue the lid pops, a slip flies out and unfolds into a note with the question on it, and the last one is crumpled away. For answering followers' questions, \"pick a question\" games and AMAs.",
+    "props": [
+      "label",
+      "questions (at, text)",
+      "jar (x, y)",
+      "note (x, y)"
+    ]
+  },
   "Template-Checklist": {
     "name": "Checklist",
     "kind": "overlay",
@@ -1328,6 +1355,30 @@
       "items (src, label, at)",
       "shape",
       "y"
+    ]
+  },
+  "Template-QuestionDeck": {
+    "name": "Question deck",
+    "kind": "overlay",
+    "preview": "split",
+    "poster": 1.4,
+    "about": "A deck of question cards, face down: on each cue the top card flips over to show a question (and who asked), and on the next it's tossed aside as the next one flips. Sits on the split panel above you.",
+    "props": [
+      "label",
+      "questions (at, text, from)",
+      "y"
+    ]
+  },
+  "Template-FaqAccordion": {
+    "name": "FAQ accordion",
+    "kind": "overlay",
+    "preview": "split",
+    "poster": 2.9,
+    "about": "A list of questions that opens one at a time like an FAQ page: on each cue a question slides open to show its short answer while the one before closes. For the questions people always ask about your product, service or routine. Sits on the split panel above you.",
+    "props": [
+      "title",
+      "items (q, a, at)",
+      "top / bottom"
     ]
   },
   "Template-BlockWipe": {

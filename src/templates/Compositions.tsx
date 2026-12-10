@@ -33,6 +33,7 @@ import { PickOne, calcPickOne, pickOneSchema } from "./layouts/PickOne";
 import { FactsReel, calcFactsReel, factsReelSchema } from "./layouts/FactsReel";
 import { NewsRecap, calcNewsRecap, newsRecapSchema } from "./layouts/NewsRecap";
 import { ZoomThrough, calcZoomThrough, zoomThroughSchema } from "./layouts/ZoomThrough";
+import { QnA, calcQnA, qnaSchema } from "./layouts/QnA";
 import { TemplatePreview, templatePreviewSchema } from "./Preview";
 import {
   AD15_DEFAULTS,
@@ -44,6 +45,7 @@ import {
   NEWS_RECAP_DEFAULTS,
   FACTS_REEL_DEFAULTS,
   ZOOM_THROUGH_DEFAULTS,
+  QNA_DEFAULTS,
   CAPTIONS_DEFAULTS,
   CAPTION_IDS,
   CHAT_STORY_DEFAULTS,
@@ -113,6 +115,7 @@ const pickOne = withMusic(pickOneSchema, PickOne, calcPickOne);
 const newsRecap = withMusic(newsRecapSchema, NewsRecap, calcNewsRecap);
 const factsReel = withMusic(factsReelSchema, FactsReel, calcFactsReel, { alone: (p) => !p.voice });
 const zoomThrough = withMusic(zoomThroughSchema, ZoomThrough, calcZoomThrough, { alone: (p) => !p.voice });
+const qna = withMusic(qnaSchema, QnA, calcQnA);
 const captions = withMusic(captionsSchema, Captions, calcCaptions);
 
 const SIZE = { durationInFrames: 10 * FPS, fps: FPS, width: WIDTH, height: HEIGHT };
@@ -154,6 +157,7 @@ export const TemplateCompositions: React.FC = () => (
       <Composition id="Template-NewsRecap" {...newsRecap} defaultProps={{ ...NEWS_RECAP_DEFAULTS, music: LOFI }} {...SIZE} />
       <Composition id="Template-FactsReel" {...factsReel} defaultProps={{ ...FACTS_REEL_DEFAULTS, music: CALM }} {...SIZE} />
       <Composition id="Template-ZoomThrough" {...zoomThrough} defaultProps={{ ...ZOOM_THROUGH_DEFAULTS, music: BRIGHT }} {...SIZE} />
+      <Composition id="Template-QnA" {...qna} defaultProps={{ ...QNA_DEFAULTS, music: LOFI }} {...SIZE} />
     </Folder>
     {/* Caption looks: the same clip with each style. Any layout with captions takes a `look`. */}
     <Folder name="templates-Captions">
